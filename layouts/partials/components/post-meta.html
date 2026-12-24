@@ -16,27 +16,24 @@
     {{ if $.Params.displayCategory | default $.Site.Params.displayCategory }}
         {{ $icon := partial "utils/icon.html" (dict "$" $ "name" $.Site.Params.categoryIcon "class" "post-meta-icon") }}
         {{ if and (eq $.Site.Params.categoryBy "sections") (in $.Site.Params.mainSections $.Section) }}
-            {{ $sections := split (strings.TrimSuffix "/" ($.File.Dir | default $.Section)) "/" }}
-            {{ with $sections }}
-                {{ $.Scratch.Delete "sectionsDirMeta" }}
-                {{ $.Scratch.Delete "sectionsMeta" }}
-                {{ $.Scratch.Set "index" 0 }}
-                {{ range $sections }}
-                    {{ $section := . }}
-                    {{ $.Scratch.Add "sectionsDirMeta" (printf `/%s` $section) }}
-                    {{ with $.Site.GetPage ($.Scratch.Get "sectionsDirMeta") }}
-                        {{ if (eq .Kind "section") }}
-                            {{ $.Scratch.SetInMap "sectionsMeta" (printf `%s/%s` (string ($.Scratch.Get "index")) .RelPermalink) (.LinkTitle | default $section) }}
-                            {{ $.Scratch.Set "index" (add ($.Scratch.Get "index") 1) }}
-                        {{ end }}
+            {{ $sections := split (strings.TrimSuffix "/" (replace ($.File.Dir | default $.Section) "\\" "/")) "/" }}
+            {{ $sectionsMeta := dict }}
+            {{ $sectionsDirMeta := "" }}
+            {{ $sectionIndex := 0 }}
+            {{ range $sections }}
+                {{ $section := . }}
+                {{ $sectionsDirMeta = printf `%s/%s` $sectionsDirMeta $section }}
+                {{ with $.Site.GetPage $sectionsDirMeta }}
+                    {{ if (eq .Kind "section") }}
+                        {{ $sectionsMeta = merge $sectionsMeta (dict (printf `%s/%s` (string $sectionIndex) .RelPermalink) (.LinkTitle | default $section)) }}
+                        {{ $sectionIndex = add $sectionIndex 1 }}
                     {{ end }}
                 {{ end }}
             {{ end }}
-            {{ $sections := $.Scratch.Get "sectionsMeta" }}
-            {{ with $sections }}
+            {{ with $sectionsMeta }}
                 <span class="post-meta-item category">
                     {{- $icon -}}&nbsp;
-                    {{- range $link, $title := $sections -}}
+                    {{- range $link, $title := $sectionsMeta -}}
                         {{- $index := $link | replaceRE `(\d+)/.+` `$1` | int -}}
                         {{- if ne $index 0 }}
                             {{- $.Site.Params.categoryDelimiter | default "/" -}}

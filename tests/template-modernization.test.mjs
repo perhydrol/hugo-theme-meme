@@ -470,6 +470,57 @@ algoliaIndexName = "escape-index"
     }
 });
 
+test("section tree helpers return local data without sharing page state", () => {
+    const site = buildSite({
+        ...richTemplateSite(),
+        overrides: [
+            ...richTemplateSite().overrides,
+            `[params]
+categoryBy = "sections"
+displayPosts = true
+displayPostsCount = true
+`,
+        ],
+        layouts: {
+            "_default/single.html":
+                '{{ define "main" }}{{ partial "pages/tree-sections.html" . }}{{ end }}',
+        },
+    });
+    try {
+        const tree = site.read("posts/alpha/index.html");
+        assert.match(tree, /href="\/posts\/" class="category-item">posts<\/a>/);
+        assert.match(tree, /href="\/posts\/guides\/" class="category-item">Guides<\/a>/);
+        assert.match(tree, /href="\/posts\/guides\/deep\/" class="category-item">Deep Guides<\/a>/);
+        assert.match(tree, /class="list-posts"/);
+        assert.match(tree, /class="category-count">\(/);
+    } finally {
+        site.cleanup();
+    }
+
+    const meta = buildSite({
+        ...richTemplateSite(),
+        overrides: [
+            ...richTemplateSite().overrides,
+            `[params]
+categoryBy = "sections"
+`,
+        ],
+    });
+    try {
+        const guide = meta.read("posts/guides/deep/guide/index.html");
+        const links = [
+            ...guide.matchAll(/<a href="([^"]+)" class="category-link p-category">([^<]+)<\/a>/g),
+        ].map((match) => [match[1], match[2]]);
+        assert.deepEqual(links, [
+            ["/posts/", "posts"],
+            ["/posts/guides/", "Guides"],
+            ["/posts/guides/deep/", "Deep Guides"],
+        ]);
+    } finally {
+        meta.cleanup();
+    }
+});
+
 test("local and Algolia search indexes preserve selection, order, fields, types and formats", () => {
     const site = buildSite(richTemplateSite());
     try {

@@ -28,7 +28,7 @@
                         {{- end -}}
                     {{- end -}}
                 {{ else }}
-                    {{ $pathParts := split (strings.TrimSuffix "/" ($.File.Dir | default $.Section)) "/" }}
+                    {{ $pathParts := split (strings.TrimSuffix "/" (replace ($.File.Dir | default $.Section) "\\" "/")) "/" }}
                     {{ $sections := dict }}
                     {{ with $pathParts }}
                         {{ range $index, $section := $pathParts }}

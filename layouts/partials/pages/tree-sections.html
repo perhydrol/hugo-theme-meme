@@ -6,9 +6,9 @@
             {{ end }}
             <div class="tree">
                 <ul class="list-categories">
-                    {{ partial "utils/tree-sections.html" . }}
-                    {{ $sections := .Scratch.Get "sections" }}
-                    {{ $pages := .Scratch.Get "pages" }}
+                    {{ $tree := partial "utils/tree-sections.html" . }}
+                    {{ $sections := $tree.sections }}
+                    {{ $pages := $tree.pages }}
                     {{ range $index, $page := $pages }}
                         {{ $depth := (len (split (strings.TrimPrefix "/" $page) "/")) }}
 
@@ -38,26 +38,24 @@
                             <a href="{{ .RelPermalink }}" class="category-item">{{ .LinkTitle | default $name }}</a>
                             {{ if $.Site.Params.displayPostsCount }}
                                 {{ $sectionPage := .CurrentSection }}
-                                {{ $.Scratch.Delete "pages" }}
+                                {{ $sectionPages := slice }}
                                 {{ range $.Site.RegularPages }}
                                     {{ if (.IsDescendant $sectionPage) }}
-                                        {{ $.Scratch.Add "pages" (slice .) }}
+                                        {{ $sectionPages = $sectionPages | append . }}
                                     {{ end }}
                                 {{ end }}
-                                {{ $pages := $.Scratch.Get "pages" }}
-                                <span class="category-count">{{ printf "(%d)" (len $pages) }}</span>
+                                <span class="category-count">{{ printf "(%d)" (len $sectionPages) }}</span>
                             {{ end }}
 
                             {{ if $.Site.Params.displayPosts }}
                                 {{ $sectionPage := .CurrentSection }}
-                                {{ $.Scratch.Delete "pages" }}
+                                {{ $sectionPosts := slice }}
                                 {{ range $.Site.RegularPages }}
                                     {{ if (.InSection $sectionPage) }}
-                                        {{ $.Scratch.Add "pages" (slice .) }}
+                                        {{ $sectionPosts = $sectionPosts | append . }}
                                     {{ end }}
                                 {{ end }}
-                                {{ $pages := $.Scratch.Get "pages" }}
-                                {{ partial "utils/limit-tree-posts.html" (dict "$" $ "pages" $pages "linkTarget" $linkTarget) }}
+                                {{ partial "utils/limit-tree-posts.html" (dict "$" $ "pages" $sectionPosts "linkTarget" $linkTarget) }}
                             {{ end }}
 
                             {{ if and (gt $depth $depthNext) (ne $index (sub (len $pages) 1)) }}

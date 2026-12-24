@@ -1,0 +1,26 @@
+{{- $ := index . "$" -}}
+{{- $path := .path -}}
+{{- $contentDir := $.Site.Params.contentDir -}}
+{{- $sections := slice -}}
+{{- $pages := slice -}}
+{{- range (readDir $path) -}}
+    {{- $fileName := .Name -}}
+    {{- if .IsDir -}}
+        {{- $childPath := printf `%s/%s` $path $fileName -}}
+        {{- $pagePath := (cond hugo.IsMultilingual (strings.TrimPrefix (printf `./%s` $contentDir) $childPath) (strings.TrimPrefix "./content" $childPath)) -}}
+        {{- with $.Site.GetPage $pagePath -}}
+            {{- if and (eq .Kind "section") (in $.Site.Params.mainSections .Section) -}}
+                {{- $sections = $sections | append $fileName -}}
+                {{- $pages = $pages | append $pagePath -}}
+            {{- end -}}
+        {{- end -}}
+        {{- $child := partial "utils/tree-sections-walk.html" (dict "$" $ "path" $childPath) -}}
+        {{- range $child.sections -}}
+            {{- $sections = $sections | append . -}}
+        {{- end -}}
+        {{- range $child.pages -}}
+            {{- $pages = $pages | append . -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- return (dict "sections" $sections "pages" $pages) -}}

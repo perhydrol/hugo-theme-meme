@@ -5,18 +5,17 @@
                 <h1 class="list-title">{{ .Title | default (.Type | title) }}</h1>
             {{ end }}
             <div class="tree">
-                {{ .Scratch.Delete "categories" }}
+                {{ $categories := slice }}
                 {{ range $.Site.RegularPages }}
                     {{ with .Param "categories" }}
-                        {{ $.Scratch.Delete "category" }}
-                        {{ range $index, $category := . }}
-                            {{ $category := (printf `/%s` ($category | urlize)) }}
-                            {{ $.Scratch.Add "category" $category }}
-                            {{ $.Scratch.Add "categories" (slice ($.Scratch.Get "category")) }}
+                        {{ $categoryPath := "" }}
+                        {{ range . }}
+                            {{ $categoryPath = printf `%s/%s` $categoryPath (. | urlize) }}
+                            {{ $categories = $categories | append $categoryPath }}
                         {{ end }}
                     {{ end }}
                 {{ end }}
-                {{ $categories := uniq (.Scratch.Get "categories") | sort }}
+                {{ $categories := uniq $categories | sort }}
 
                 <ul class="list-categories">
                     {{ range $index, $value := $categories }}
@@ -54,23 +53,20 @@
                             {{ end }}
 
                             {{ if $.Site.Params.displayPosts }}
-                                {{ $.Scratch.Delete "pages" }}
+                                {{ $categoryPages := slice }}
                                 {{ range $.Site.RegularPages }}
                                     {{ $page := . }}
                                     {{ with .Param "categories" }}
-                                        {{ $.Scratch.Delete "category" }}
+                                        {{ $category := "" }}
                                         {{ range . }}
-                                            {{ $category := (printf `/%s` (. | urlize)) }}
-                                            {{ $.Scratch.Add "category" $category }}
+                                            {{ $category = printf `%s/%s` $category (. | urlize) }}
                                         {{ end }}
-                                        {{ $category := $.Scratch.Get "category" }}
                                         {{ if eq $value $category }}
-                                            {{ $.Scratch.Add "pages" (slice $page) }}
+                                            {{ $categoryPages = $categoryPages | append $page }}
                                         {{ end }}
                                     {{ end }}
                                 {{ end }}
-                                {{ $pages := $.Scratch.Get "pages" }}
-                                {{ partial "utils/limit-tree-posts.html" (dict "$" $ "pages" $pages "linkTarget" $linkTarget) }}
+                                {{ partial "utils/limit-tree-posts.html" (dict "$" $ "pages" $categoryPages "linkTarget" $linkTarget) }}
                             {{ end }}
 
                             {{ if and (gt $depth $depthNext) (ne $index (sub (len $categories) 1)) }}

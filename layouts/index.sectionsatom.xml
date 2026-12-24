@@ -70,12 +70,12 @@
             {{ end }}
             <!-- Sections -->
             {{ if eq $.Site.Params.categoryBy "sections" }}
-                {{ $.Scratch.Delete "sectionDir" }}
                 {{ $sections := split (strings.TrimSuffix "/" .File.Dir) "/" }}
+                {{ $sectionDir := "" }}
                 {{ range $sections }}
                     {{ $section := . }}
-                    {{ $.Scratch.Add "sectionDir" (printf `/%s` .) }}
-                    {{ with $.Site.GetPage ($.Scratch.Get "sectionDir") }}
+                    {{ $sectionDir = printf `%s/%s` $sectionDir . }}
+                    {{ with $.Site.GetPage $sectionDir }}
                         {{ if (eq .Kind "section") }}
                             <category scheme="{{ .Permalink }}" term="{{ $section }}" label="{{ $section }}" />
                         {{ end }}

@@ -21,71 +21,51 @@
                         {{ end }}
                     {{ end }}
 
-                    {{ .Scratch.Delete "pages" }}
-
+                    {{- /* Select pages for this list without writing to page-scoped Scratch. */ -}}
+                    {{- $pages := where .Site.RegularPages "Section" "in" (slice "__meme_no_section__") -}}
                     <!-- Section -->
-                    {{ if (eq .Kind "section") }}
+                    {{- if (eq .Kind "section") }}
                         <!-- Archives -->
-                        {{ if (eq .Section "archives") }}
-                            {{ $pages := (where .Site.RegularPages "Section" "in" .Site.Params.mainSections) }}
-                            {{ .Scratch.Set "pages" $pages }}
+                        {{- if (eq .Section "archives") }}
+                            {{- $pages = (where .Site.RegularPages "Section" "in" .Site.Params.mainSections) }}
                         <!-- Regular Section -->
-                        {{ else }}
-                            {{ $sectionPage := .CurrentSection }}
-                            {{ range .Site.RegularPages }}
-                                {{ if (.IsDescendant $sectionPage) }}
-                                    {{ $.Scratch.Add "pages" (slice .) }}
-                                {{ end }}
-                            {{ end }}
-                        {{ end }}
-                    {{ end }}
-
-                    <!-- Taxonomy (See `taxonomy` folder) -->
+                        {{- else }}
+                            {{- $sectionPage := .CurrentSection }}
+                            {{- range .Site.RegularPages }}
+                                {{- if (.IsDescendant $sectionPage) }}
+                                    {{- $pages = $pages | append (slice .) }}
+                                {{- end }}
+                            {{- end }}
+                        {{- end }}
+                    {{- end }}
 
                     <!-- Taxonomy Term -->
-                    {{ if (eq .Kind "term") }}
-                        {{ $pages := .Pages }}
-                        {{ $.Scratch.Set "pages" $pages }}
-                    {{ end }}
+                    {{- if (eq .Kind "term") }}
+                        {{- $pages = .Pages }}
+                    {{- end }}
 
                     <!-- Start List -->
-                    {{ $pages := .Scratch.Get "pages" }}
-                    {{ range $pages.GroupByDate "2006" }}
-                        {{ $.Scratch.Delete "zodiacName" }}
-                        {{ if $.Site.Params.chineseZodiac }}
-                            {{ $zodiacName := (index (index (partial "utils/site-data.html" $) "ChineseZodiac") (string (mod .Key 12))) }}
-                            {{ $.Scratch.Set "zodiacName" $zodiacName }}
-                        {{ end }}
-                        {{ $zodiacName := $.Scratch.Get "zodiacName" }}
-                        {{ $.Scratch.Delete "year" }}
-                        {{ if $.Site.Params.i18nYear }}
-                            {{ $key := .Key }}
-                            {{ $.Scratch.Delete "num" }}
-                            {{ range (slice 1 2 3 4) }}
-                                {{ $.Scratch.Add "num" (slice (substr $key (sub . 1) 1)) }}
-                            {{ end }}
-                            {{ $num := $.Scratch.Get "num" }}
-                            {{ $.Scratch.Delete "i18nNum" }}
-                            {{ range $num }}
-                                {{ $.Scratch.Add "i18nNum" (i18n .) }}
-                            {{ end }}
-                            {{ $i18nNum := $.Scratch.Get "i18nNum" }}
-                            {{ $.Scratch.Set "year" $i18nNum }}
-                        {{ else }}
-                            {{ $.Scratch.Set "year" .Key }}
-                        {{ end }}
-                        {{ $year := $.Scratch.Get "year" }}
+                    {{- range $pages.GroupByDate "2006" }}
+                        {{- $zodiacName := "" }}
+                        {{- if $.Site.Params.chineseZodiac }}
+                            {{- $zodiacName = (index (index (partial "utils/site-data.html" $) "ChineseZodiac") (string (mod .Key 12))) }}
+                        {{- end }}
+                        {{- $year := .Key }}
+                        {{- if $.Site.Params.i18nYear }}
+                            {{- $key := .Key }}
+                            {{- $i18nNum := "" }}
+                            {{- range (slice 1 2 3 4) }}
+                                {{- $i18nNum = printf "%s%s" $i18nNum (i18n (substr $key (sub . 1) 1)) }}
+                            {{- end }}
+                            {{- $year = $i18nNum }}
+                        {{- end }}
                         <h2 class="list-year">{{ $year }}{{ if $.Site.Params.chineseZodiac }}{{ partial "utils/icon.html" (dict "$" $ "name" $zodiacName "class" "chinese-zodiac") }}{{ end }}</h2>
                         {{ if $.Site.Params.groupByMonth }}
                             {{ range .Pages.GroupByDate "January" }}
-                                {{ $.Scratch.Delete "month" }}
-                                {{ if $.Site.Params.i18nMonth }}
-                                    {{ $month := i18n (lower .Key) }}
-                                    {{ $.Scratch.Set "month" $month }}
-                                {{ else }}
-                                    {{ $.Scratch.Set "month" .Key }}
-                                {{ end }}
-                                {{ $month := $.Scratch.Get "month" }}
+                                {{- $month := .Key }}
+                                {{- if $.Site.Params.i18nMonth }}
+                                    {{- $month = i18n (lower .Key) }}
+                                {{- end }}
                                 <h3 class="list-month">{{ $month }}</h3>
                                 {{ partial "utils/list-item.html" (dict "$" .) }}
                             {{ end }}
