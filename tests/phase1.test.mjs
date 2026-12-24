@@ -280,3 +280,25 @@ test("lunr-lang errors when the language placeholder has no language", () => {
         site.cleanup();
     }
 });
+
+test("a missing service entry fails and names the service field", () => {
+    const broken = fs
+        .readFileSync(path.join(repoRoot, "data", "dependencies.toml"), "utf8")
+        .replace(/^\s*giscus = .*\r?\n/m, "");
+    const site = createSite({
+        config: 'baseURL = "http://127.0.0.1:1314/"\ntitle = "error test"\ntheme = "meme"\n',
+        content: { "posts/a.md": "---\ntitle: A\n---\nbody\n" },
+        layouts: {
+            "index.html": '{{ partial "utils/lib.html" (dict "$" . "type" "giscus") }}',
+        },
+        data: { "dependencies.toml": broken },
+    });
+    try {
+        assert.notEqual(site.status, 0);
+        const output = `${site.stdout}\n${site.stderr}`;
+        assert.match(output, /giscus/);
+        assert.match(output, /services\.giscus/);
+    } finally {
+        site.cleanup();
+    }
+});

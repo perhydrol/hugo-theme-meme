@@ -12,11 +12,12 @@
 
 {{- $manifest := index $.Site.Data "dependencies" "meme" | default dict -}}
 {{- $services := index $manifest "services" | default dict -}}
+{{- $serviceTypes := slice "busuanzi" "utterances" "giscus" -}}
 {{- $result := "" -}}
 
-{{- if isset $services $type -}}
+{{- if or (isset $services $type) (in $serviceTypes $type) -}}
     {{- /* Provider-managed scripts use a complete URL and never take the npm host. */ -}}
-    {{- $url := index $services $type -}}
+    {{- $url := index $services $type | default "" -}}
     {{- with index $overrides $key -}}
         {{- $url = . -}}
     {{- end -}}
