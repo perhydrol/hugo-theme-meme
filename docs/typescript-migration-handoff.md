@@ -105,6 +105,7 @@ CI 在 [ci.yml](../.github/workflows/ci.yml) 中拆成两个只读验证任务�
 | 格式 | `pnpm format:check` | 退出 0 | 27 个文件匹配 | 通过 |
 | 测试安装 | `tests/` 下 `npm ci` | 按锁文件成功 | 安装 2 个包成功 | 通过 |
 | 全部自动化测试 | `tests/` 下 `npm test`（Node `--test-concurrency=1`） | 0 失败、0 跳过 | **72 通过 / 0 失败 / 0 跳过**（构建 34，浏览器 38） | 通过 |
+| 独立无依赖构建 | 在 `49b9357` 的干净 worktree 中确认根与 `tests/` 都无 `node_modules`，仅用 Node 内置模块运行 `node --test tests/migration.test.mjs` | 示例构建与产物断言通过 | 6 / 6 通过；en、zh-cn、zh-tw 均生成非空 CSS/主脚本，生产样例生成 Fedishare 与 `sw.js` | 通过 |
 | CI 配置 | `.github/workflows/ci.yml`；YAML `valid` + 本地同命令 | 仅只读校验、不部署 | YAML 退出 0；任务只有 `maintainer-checks`、`clean-user-build`；远端执行未发生 | 本地通过，远端未验证 |
 
 分批行为矩阵（每条均有实际浏览器断言；用例集中位于 [migration-browser.test.mjs](../tests/migration-browser.test.mjs)，构建证据位于 [migration.test.mjs](../tests/migration.test.mjs)）：
