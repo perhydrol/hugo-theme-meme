@@ -14,6 +14,9 @@ on:
 permissions:
   contents: read
 
+env:
+  DART_SASS_VERSION: '2.3.0'
+
 jobs:
   maintainer-checks:
     runs-on: ubuntu-latest
@@ -38,7 +41,7 @@ jobs:
           hugo-version: '0.173.0'
 
       - name: 'Install Dart Sass for Hugo 0.173'
-        run: npm install --global sass@1.109.0
+        run: npm install --global sass@${{ env.DART_SASS_VERSION }}
 
       - name: 'Install maintainer tools from the frozen lockfile'
         run: pnpm install --frozen-lockfile
@@ -73,7 +76,7 @@ jobs:
           hugo-version: '0.173.0'
 
       - name: 'Install the only extra build tool required by Hugo'
-        run: npm install --global sass@1.109.0
+        run: npm install --global sass@${{ env.DART_SASS_VERSION }}
 
       - name: 'Build every example config without node_modules'
         shell: bash

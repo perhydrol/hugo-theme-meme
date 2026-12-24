@@ -9,9 +9,10 @@
   - 用 `HUGO_BIN` 指定可执行文件；未设置时使用 `PATH` 上的 `hugo`
   - 本次验证：`hugo v0.173.0-25edd77351ed79b7d1d576d192f449f2f7d6bd59 windows/amd64`
   - 通过 `npm view` 等发布元数据确认的 TypeScript、Oxlint、Oxfmt 版本见根目录锁文件
-- **Dart Sass 1.x**，供 Hugo 0.173 的 `toCSS` 使用
-  - 放到 `PATH`，或者用 `DART_SASS_BINARY` 指向 `sass` / `sass.bat`
-  - 本次验证使用 `sass 1.109.0`；Dart Sass `2.3.0` 改变了 Sass 运算语义，现有 SCSS 会报 `Undefined operation`，不能作为验收工具
+- **Dart Sass 2.3.0**，供 Hugo 0.173 的 `toCSS` 使用
+  - 放到 `PATH`，或者用 `DART_SASS_BINARY` 指向 `sass` / `sass.bat` / `sass.exe`
+  - 本次验证固定使用 `sass 2.3.0`；主题 SCSS 已迁移到 Sass 模块，不使用 `@import`、斜杠除法或将在后续版本弃用的 `calc()` 插值
+  - 迁移前的 `1.109.0` 只保留为一次性基线对照，不是当前验收工具
 - Chrome / Chromium（通过 `playwright-core@1.66.1` 驱动）
   - 本次验证使用 Google Chrome `159.0.8154.113`（Windows 10 IoT Enterprise LTSC，10.0.19044，64 位）
   - 默认自动探测系统 Chrome/Edge，也可以设置 `CHROME_BIN`
@@ -82,6 +83,12 @@ npm test                # 全部
   - 指纹开/关与 SRI 开/关四种组合：文件名 SHA-256 与最终字节一致，SHA-256/SHA-384 SRI 值与最终字节一致，关闭指纹时没有 integrity
   - 只改英文 `copy` 文案后重建：德语主包路径和字节不变；同条件下的增量产物与全新站点产物逐字节一致
   - 三份示例配置均生成非空 CSS 和主脚本；生产全开生成 `sw.js`，Fedishare 独立脚本非空
+- **Dart Sass 2.3.0 样式迁移**（`scss.test.mjs`）
+  - 默认与非默认字号、行高、宽度、时长下，首字下沉边距/行高、列表标记宽高、锚点过渡、内边距、`--header-height`、`--max-width` 与响应式断点数值均正确
+  - 全关配置不输出主题切换、语言切换、导航按钮、搜索、分享、评论、返回顶部、暗色主题和搜索响应式规则；默认配置保留对应规则；暗色默认主题和自定义主色按参数输出媒体查询与属性主题
+  - 站点 `_custom.scss` 支持纯 CSS、引用历史变量与调用 `blur`/`tabSize` 等混入，输出位于主题 CSS 末尾且不产生弃用警告
+  - 修改站点 `_custom.scss` 后正常指纹重建并替换旧内容；多语言子路径下 `en`/`de` 样式隔离，字体路径带子路径，CSS 指纹与 SRI 摘要匹配最终字节
+  - 主题源码保护检查：不存在 `@import`，也不存在 `calc()` 内 Sass 插值
 - **TypeScript 迁移行为**（`migration-browser.test.mjs`）
   - A：共享 `throttle` 的首调用/尾调用及回调上下文、连续滚动、页头自动隐藏、返回顶部、单次菜单切换、resize/滚动收起、多语言悬停与跳转、单语言无切换器、仅生产且同主机强制 HTTPS、缺失目标节点、404 无脚本
   - B：首屏偏好设置早于 `DOMContentLoaded`、系统/用户/强制覆盖、三态循环、meta 颜色、同源多标签 `storage` 同步、Giscus/Utterances `postMessage` 主题、Mermaid 配置可见与重绘、评论自动/手动单次加载、无提供方、脚本失败、代码块/行号表复制、自动隐藏、原生成功与拒绝、polyfill 成功与失败、带引号/换行/中文/模板插值文案
@@ -98,7 +105,7 @@ npm test                # 全部
 - 故意在 `assets/ts/sw.ts` 追加同样的错误后，Worker 项目检查失败（TS2322，退出码 2）；恢复文件后通过
 - 根工具链版本：Node `v26.15.0`、pnpm `12.30.1`、TypeScript `7.1.2`、Oxlint `1.99.0`、Oxfmt `0.84.0`
 
-## 本地验证记录（2026-12-24）
+## TypeScript 迁移本地验证记录（历史，2026-12-24）
 
 - 代码基线：`d5ceb8e`（迁移实现与测试）；后续只增加 CI、文档与配置示例说明
 - 操作系统：Microsoft Windows 10 IoT 企业版 LTSC `10.0.19044`，64 位
@@ -109,3 +116,16 @@ npm test                # 全部
 - `npm test`：**72 / 72 通过**（34 条构建用例 + 38 条浏览器用例），`fail=0`、`skipped=0`
 - 检查结果：`pnpm typecheck`、`pnpm lint`、`pnpm format:check` 均退出码 0
 - 体积/请求基线、分入口字节差值、兼容入口与未验证项见 [迁移交接记录](../docs/typescript-migration-handoff.md)
+
+## Dart Sass 2.3.0 迁移验证记录（2026-12-24）
+
+- 迁移前基线：`1492fc5`；验收编译器：Dart Sass `2.3.0`，对照基线 `1.109.0`
+- 操作系统：Microsoft Windows 10 IoT Enterprise LTSC `10.0.19044`，64 位
+- Hugo：`v0.173.0-25edd77351ed79b7d1d576d192f449f2f7d6bd59 windows/amd64`
+- 验证节点：`2.3.0` 下 8 个样站（三份示例配置、default、all-off、production-full、multilingual-subpath、custom-override）全部构建通过，无 Sass 弃用警告
+- 浏览器：Google Chrome `159.0.8154.113`（headless）；40 对整页截图 SHA-256 全部一致，计算样式仅 `--header-height` 自定义属性原始表示不同；未运行 Firefox、Safari、Chrome 90 等旧引擎
+- `npm ci`：从 `tests/package-lock.json` 安装 2 个包成功
+- `npm test`：**78 / 78 通过**（40 条构建用例 + 38 条浏览器用例），`fail=0`、`skipped=0`
+- 负向验证：临时硬编码代码内边距后 `SCSS arithmetic` 用例失败，恢复后通过
+- 检查结果：`pnpm typecheck`、`pnpm lint`、`pnpm format:check` 均退出码 0
+- 体积、样站矩阵、兼容例外与未验证项见 [Dart Sass 迁移交付报告](../docs/dart-sass-migration-handoff.md)
