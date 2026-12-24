@@ -1,0 +1,13 @@
+{
+  "name": "meme-dependency-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test phase1.test.mjs katex.test.mjs instant-page.test.mjs qrcode.test.mjs lunr.test.mjs browser.test.mjs",
+    "test:build": "node --test phase1.test.mjs katex.test.mjs instant-page.test.mjs qrcode.test.mjs lunr.test.mjs",
+    "test:browser": "node --test browser.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

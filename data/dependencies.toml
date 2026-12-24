@@ -37,7 +37,7 @@
         instantpage = "instantpage.min.js"
 
 [meme.npm.katex]
-    version = "0.13.0"
+    version = "0.19.1"
     [meme.npm.katex.assets]
         katex = "dist/katex.min.js"
         katex-css = "dist/katex.min.css"

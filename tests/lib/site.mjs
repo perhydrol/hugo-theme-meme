@@ -83,6 +83,7 @@ export function createSite({
     overrides = [],
     content = { "posts/lab-post.md": labPost },
     staticFiles = {},
+    staticDirs = {},
     data = {},
     layouts = {},
     extraFiles = {},
@@ -99,6 +100,9 @@ export function createSite({
     }
     for (const [name, body] of Object.entries(staticFiles)) {
         writeFile(path.join(siteDir, "static", name), body);
+    }
+    for (const [name, sourceDir] of Object.entries(staticDirs)) {
+        fs.cpSync(sourceDir, path.join(siteDir, "static", name), { recursive: true });
     }
     for (const [name, body] of Object.entries(data)) {
         writeFile(path.join(siteDir, "data", name), body);

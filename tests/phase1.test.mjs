@@ -96,10 +96,10 @@ test("default paths resolve from the manifest with exact versions", () => {
             "/npm/gitalk@1.8.0/dist/gitalk.min.js",
             "/npm/gitalk@1.8.0/dist/gitalk.css",
             "/npm/instant.page@5.1.0/instantpage.min.js",
-            "/npm/katex@0.13.0/dist/katex.min.js",
-            "/npm/katex@0.13.0/dist/katex.min.css",
-            "/npm/katex@0.13.0/dist/contrib/mhchem.min.js",
-            "/npm/katex@0.13.0/dist/contrib/auto-render.min.js",
+            "/npm/katex@0.19.1/dist/katex.min.js",
+            "/npm/katex@0.19.1/dist/katex.min.css",
+            "/npm/katex@0.19.1/dist/contrib/mhchem.min.js",
+            "/npm/katex@0.19.1/dist/contrib/auto-render.min.js",
             "/npm/lunr@2.3.9/lunr.min.js",
             "/npm/mathjax@3.1.2/es5/tex-mml-chtml.js",
             "/npm/medium-zoom@1.1.2/dist/medium-zoom.min.js",
@@ -134,7 +134,7 @@ busuanzi = "https://comments.example.test/busuanzi.js"
         const text = urls.join("\n");
         assert.ok(text.includes("https://cdn.example.test/lib/custom/gitalk.css"));
         assert.ok(text.includes("https://cdn.example.test/lib/npm/gitalk@1.8.0/dist/gitalk.min.js"));
-        assert.ok(text.includes("https://cdn.example.test/lib/npm/katex@0.13.0/dist/katex.min.js"));
+        assert.ok(text.includes("https://cdn.example.test/lib/npm/katex@0.19.1/dist/katex.min.js"));
         assert.ok(text.includes("https://comments.example.test/giscus.js"));
         assert.ok(text.includes("https://comments.example.test/utterances.js"));
         assert.ok(text.includes("https://comments.example.test/busuanzi.js"));
@@ -183,7 +183,7 @@ gitalk_css = "js/gitalk.css"
 test("changing one manifest version updates all of its resources but keeps overrides", () => {
     const manifest = fs
         .readFileSync(path.join(repoRoot, "data", "dependencies.toml"), "utf8")
-        .replace('version = "0.13.0"', 'version = "9.9.9"');
+        .replace('version = "0.19.1"', 'version = "9.9.9"');
     const overrides = [
         allFeatures,
         `
@@ -202,7 +202,7 @@ katex_css = "/custom/katex.css"
             assert.ok(text.includes("katex@9.9.9/dist/katex.min.js"));
             assert.ok(text.includes("katex@9.9.9/dist/contrib/mhchem.min.js"));
             assert.ok(text.includes("katex@9.9.9/dist/contrib/auto-render.min.js"));
-            assert.ok(!text.includes("katex@0.13.0/dist/katex.min.js"));
+            assert.ok(!text.includes("katex@0.19.1/dist/katex.min.js"));
             assert.ok(text.includes("https://cdn.jsdelivr.net/custom/katex.css"));
             assert.ok(!text.includes("katex@9.9.9/dist/katex.min.css"));
             assert.ok(text.includes("medium-zoom@1.1.2"));
@@ -244,7 +244,7 @@ test("unknown resource types fail the build and name the requested type", () => 
 test("missing manifest fields fail the build and identify resource and field", () => {
     const broken = fs
         .readFileSync(path.join(repoRoot, "data", "dependencies.toml"), "utf8")
-        .replace(/\[meme\.npm\.katex\]\s*\n\s*version = "0\.13\.0"\s*\n/, "[meme.npm.katex]\n");
+        .replace(/\[meme\.npm\.katex\]\s*\n\s*version = "0\.19\.1"\s*\n/, "[meme.npm.katex]\n");
     const site = createSite({
         config: 'baseURL = "http://127.0.0.1:1314/"\ntitle = "error test"\ntheme = "meme"\n',
         content: { "posts/a.md": "---\ntitle: A\n---\nbody\n" },
