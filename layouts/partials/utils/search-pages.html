@@ -1,0 +1,2 @@
+{{- /* Pages included by the local search index and Algolia index. */ -}}
+{{- return (where .Site.RegularPages "Section" "in" .Site.Params.mainSections) -}}

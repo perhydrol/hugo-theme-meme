@@ -1,5 +1,6 @@
 [
-    {{- range $index, $page := where .Site.RegularPages "Section" "in" .Site.Params.mainSections -}}
+    {{- $pages := partial "utils/search-pages.html" . -}}
+    {{- range $index, $page := $pages -}}
         {{- if gt $index 0 -}}
             ,
         {{- end -}}

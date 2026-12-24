@@ -220,7 +220,7 @@ export function createSite({
                 .join("\n");
         },
         cleanup() {
-            fs.rmSync(siteDir, { recursive: true, force: true });
+            fs.rmSync(siteDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
         },
     };
     return site;

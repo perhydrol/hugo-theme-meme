@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { startHugoServer } from "./lib/hugo-server.mjs";
 import { buildSite, createSite, readExampleConfig, repoRoot } from "./lib/site.mjs";
 import { captureBuiltSite, buildTemplateBaseline } from "./lib/template-baseline.mjs";
 import { multilingualTemplateSite, richTemplateSite } from "./lib/template-fixture.mjs";
@@ -652,6 +653,15 @@ feedFooter = "Read [original]({{ .Permalink }})"
         const guideStart = rss.indexOf("/posts/guides/deep/guide/");
         const nextItem = rss.indexOf("<item>", guideStart);
         const guideItem = rss.slice(guideStart, nextItem === -1 ? undefined : nextItem);
+        assert.match(guideItem, /<category domain="http:\/\/127\.0\.0\.1:1314\/posts\/">posts<\/category>/);
+        assert.match(
+            guideItem,
+            /<category domain="http:\/\/127\.0\.0\.1:1314\/posts\/guides\/">guides<\/category>/,
+        );
+        assert.match(
+            guideItem,
+            /<category domain="http:\/\/127\.0\.0\.1:1314\/posts\/guides\/deep\/">deep<\/category>/,
+        );
         assert.match(guideItem, /http:\/\/127\.0\.0\.1:1314\/posts\/guides\/deep\/guide\//);
         assert.match(
             guideItem,
@@ -817,6 +827,54 @@ algoliaIndexName = "combo-index"
         assert.ok(site.read("atom.xml").includes("First Edited"));
         assert.ok(!site.read("rss.xml").includes("First body"));
     } finally {
+        site.cleanup();
+    }
+});
+
+test("Hugo server incremental rebuild refreshes search and feeds without duplicates", async () => {
+    const site = createSite(richTemplateSite());
+    assert.equal(site.status, 0, `${site.stdout}\n${site.stderr}`);
+    const server = await startHugoServer(site);
+    try {
+        await server.waitFor("search.json", (text) => JSON.parse(text).length === 6);
+        await server.waitFor("rss.xml", (text) => (text.match(/<item>/g) ?? []).length === 6);
+        site.writeSource(
+            "content/posts/alpha.md",
+            `---
+title: "Alpha Incremental"
+date: 2025-03-15T10:00:00Z
+lastmod: 2025-03-16T11:30:00Z
+categories: ["Parent", "Child"]
+tags: ["shared", "common"]
+---
+
+Incremental body.
+`,
+        );
+
+        const searchText = await server.waitFor("search.json", (text) =>
+            text.includes("Alpha Incremental"),
+        );
+        const search = JSON.parse(searchText);
+        assert.equal(search.length, 6);
+        assert.equal(new Set(search.map((entry) => entry.uri)).size, 6);
+        assert.ok(!searchText.includes('"Alpha \\"quoted\\""'));
+
+        const algoliaText = await server.waitFor("algolia.json", (text) =>
+            text.includes("Alpha Incremental"),
+        );
+        const algolia = JSON.parse(algoliaText);
+        assert.equal(algolia.length, 6);
+        assert.equal(new Set(algolia.map((entry) => entry.relpermalink)).size, 6);
+
+        const rss = await server.waitFor("rss.xml", (text) => text.includes("Alpha Incremental"));
+        assert.equal((rss.match(/<item>/g) ?? []).length, 6);
+        assert.equal((rss.match(/<guid isPermaLink="true">/g) ?? []).length, 6);
+        const atom = await server.waitFor("atom.xml", (text) => text.includes("Alpha Incremental"));
+        assert.equal((atom.match(/<entry>/g) ?? []).length, 6);
+        assert.ok(!atom.includes("Alpha &quot;quoted&quot;"));
+    } finally {
+        await server.close();
         site.cleanup();
     }
 });

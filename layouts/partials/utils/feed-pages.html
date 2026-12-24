@@ -1,0 +1,7 @@
+{{- /* Pages included by the RSS and Atom feeds, after the shared limit. */ -}}
+{{- $pages := where .Site.RegularPages "Section" "in" .Site.Params.mainSections -}}
+{{- $limit := .Site.Config.Services.RSS.Limit -}}
+{{- if ge $limit 1 -}}
+    {{- $pages = $pages | first $limit -}}
+{{- end -}}
+{{- return $pages -}}

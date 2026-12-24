@@ -5,11 +5,7 @@
 <!-- Reference: https://developers.google.com/gdata/docs/1.0/reference -->
 <!-- Reference: https://www.intertwingly.net/wiki/pie/Rss20AndAtom10Compared -->
 <!-- Reference: https://en.wikipedia.org/wiki/RSS -->
-{{- $pages := where .Site.RegularPages "Section" "in" .Site.Params.mainSections -}}
-{{- $limit := .Site.Config.Services.RSS.Limit -}}
-{{- if ge $limit 1 -}}
-    {{- $pages = $pages | first $limit -}}
-{{- end }}
+{{- $pages := partial "utils/feed-pages.html" . -}}
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
     <channel>
         <title>{{ .Site.Title }}</title>
@@ -63,7 +59,7 @@
                 {{ end }}
                 <!-- Sections -->
                 {{ if eq $.Site.Params.categoryBy "sections" }}
-                    {{ $sections := split (strings.TrimSuffix "/" .File.Dir) "/" }}
+                    {{ $sections := split (strings.TrimSuffix "/" (replace .File.Dir "\\" "/")) "/" }}
                     {{ $sectionDir := "" }}
                     {{ range $sections }}
                         {{ $section := . }}
