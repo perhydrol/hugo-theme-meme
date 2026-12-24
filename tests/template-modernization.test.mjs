@@ -885,9 +885,10 @@ Incremental body.
   }
 });
 
-test("site render hooks override rendering without adding theme global hooks", () => {
-  assert.ok(!fs.existsSync(path.join(repoRoot, "layouts", "_markup")));
-  assert.ok(!fs.existsSync(path.join(repoRoot, "layouts", "markup")));
+test("site render hooks override theme render hooks", () => {
+  for (const file of ["render-heading.html", "render-image.html", "render-link.html"]) {
+    assert.ok(fs.existsSync(path.join(repoRoot, "layouts", "_markup", file)), file);
+  }
   const site = buildSite({
     config: readExampleConfig("en"),
     overrides: [
@@ -899,9 +900,11 @@ mainSections = ["posts"]
     ],
     content: {
       "posts/hooks.md":
-        "---\ntitle: Hooks\ndate: 2025-01-01T00:00:00Z\n---\n\n[Link](https://example.test/a) ![Pic](/pic.png)\n",
+        "---\ntitle: Hooks\ndate: 2025-01-01T00:00:00Z\n---\n\n## Hooked Heading\n\n[Link](https://example.test/a) ![Pic](/pic.png)\n",
     },
     layouts: {
+      "_markup/render-heading.html":
+        '<h{{ .Level }} data-hook="heading" id="{{ .Anchor }}">{{ .Text }}</h{{ .Level }}>',
       "_markup/render-link.html":
         '<a data-hook="link" href="{{ .Destination | safeURL }}">{{ .Text }}</a>',
       "_markup/render-image.html":
@@ -910,15 +913,170 @@ mainSections = ["posts"]
   });
   try {
     const html = site.read("posts/hooks/index.html");
+    assert.match(html, /<h2 data-hook="heading" id="hooked-heading">Hooked Heading<\/h2>/);
+    assert.doesNotMatch(html, /class="anchor-link"/);
+    assert.doesNotMatch(html, /class="headings"/);
     assert.match(html, /<a data-hook="link" href="https:\/\/example\.test\/a">Link<\/a>/);
+    assert.doesNotMatch(html, /<a href="https:\/\/example\.test\/a"[^>]*target="_blank"/);
     assert.match(html, /<img data-hook="image" src="\/pic\.png" alt="Pic">/);
+    assert.doesNotMatch(html, /<span class="caption">/);
     const search = JSON.parse(site.read("search.json"));
     assert.doesNotMatch(search[0].content, /data-hook/);
     const algolia = JSON.parse(site.read("algolia.json"));
+    assert.match(algolia[0].content, /data-hook="heading"/);
     assert.match(algolia[0].content, /data-hook="link"/);
     assert.match(algolia[0].content, /data-hook="image"/);
   } finally {
     site.cleanup();
+  }
+});
+
+test("render hooks cover headings, links and images while regex-only transforms stay", () => {
+  const site = buildSite({
+    config: readExampleConfig("en"),
+    overrides: [
+      `timeZone = "UTC"
+[outputs]
+home = ["HTML", "SectionsAtom", "SectionsRSS", "SearchIndex", "Algolia"]
+[params]
+mainSections = ["posts"]
+enableEmphasisPoint = true
+enableTOC = true
+`,
+    ],
+    content: {
+      "posts/hooks.md": `---
+title: Hook Coverage
+date: 2025-01-01T00:00:00Z
+description: "Description with [Docs](https://example.test/docs)"
+---
+
+## Heading With *Em* {#custom-id .heading-class data-x="1"}
+
+Paragraph with drop cap, ..中文.. emphasis point and footnote[^1].
+
+[Internal](/about/) and [External](https://example.test/a "External title").
+
+![Alt text](/pic.png "Picture title")
+
+| A | B |
+| - | - |
+| 1 | 2 |
+
+[^1]: Footnote body.
+`,
+      "posts/no-toc.md": `---
+title: No TOC
+date: 2025-01-02T00:00:00Z
+toc: false
+---
+
+## No TOC Heading
+`,
+      "posts/no-anchor.md": `---
+title: No Anchor
+date: 2025-01-03T00:00:00Z
+anchor: false
+---
+
+## No Anchor Heading
+`,
+    },
+  });
+  try {
+    const html = site.read("posts/hooks/index.html");
+    assert.match(
+      html,
+      /<h2 id="custom-id" class="heading-class" data-x="1"><a href="#custom-id" class="anchor-link" aria-label="custom-id">/,
+    );
+    assert.match(
+      html,
+      /<a href="#contents:custom-id" class="headings">Heading With <em>Em<\/em><\/a><\/h2>/,
+    );
+    assert.match(html, /<a href="\/about\/">Internal<\/a>/);
+    assert.match(
+      html,
+      /<a href="https:\/\/example\.test\/a" target="_blank" rel="noopener" title="External title">External<\/a>/,
+    );
+    assert.match(
+      html,
+      /<img src="\/pic\.png" alt="Alt text" title="Picture title"><span class="caption">※ Picture title<\/span>/,
+    );
+    assert.doesNotMatch(html, /<img[^>]*srcset=/);
+    assert.match(html, /<span class="drop-cap">P<\/span>aragraph/);
+    assert.match(html, /<em class="emphasis-point">中文<\/em>/);
+    assert.match(html, /class="caption"/);
+    assert.match(html, /<div class="table-container"><table/);
+    assert.match(html, /id="fn:1"/);
+    assert.match(
+      html,
+      /class="post-description p-summary">\s*Description with <a href="https:\/\/example\.test\/docs" target="_blank" rel="noopener">Docs<\/a>/,
+    );
+
+    const home = site.read("index.html");
+    assert.doesNotMatch(home, /class="anchor-link"/);
+    assert.doesNotMatch(home, /class="headings"/);
+    assert.doesNotMatch(home, /<span class="caption">/);
+
+    const noTOC = site.read("posts/no-toc/index.html");
+    assert.match(noTOC, /<a href="#no-toc-heading" class="anchor-link"/);
+    assert.doesNotMatch(noTOC, /class="headings"/);
+
+    const noAnchor = site.read("posts/no-anchor/index.html");
+    assert.doesNotMatch(noAnchor, /class="anchor-link"/);
+    assert.match(
+      noAnchor,
+      /<a href="#contents:no-anchor-heading" class="headings">No Anchor Heading<\/a>/,
+    );
+  } finally {
+    site.cleanup();
+  }
+
+  const variant = buildSite({
+    config: readExampleConfig("en"),
+    overrides: [
+      `timeZone = "UTC"
+[params]
+mainSections = ["posts"]
+hrefTargetBlank = false
+enableCaption = false
+enableAnchorLink = false
+anchorIcon = ""
+anchorSymbol = "@"
+headingsOpt = "3-6"
+linkHeadingsToTOC = false
+`,
+    ],
+    content: {
+      "posts/variant.md": `---
+title: Variant
+date: 2025-01-01T00:00:00Z
+---
+
+## Level Two
+
+### Level Three
+
+[External](https://example.test/b "B")
+
+![Alt](/img.png "Title")
+`,
+    },
+  });
+  try {
+    const html = variant.read("posts/variant/index.html");
+    assert.match(html, /<h2 id="level-two">Level Two<\/h2>/);
+    assert.match(
+      html,
+      /<h3 id="level-three"><span class="anchor-link" aria-hidden="true">@<\/span>Level Three<\/h3>/,
+    );
+    assert.doesNotMatch(html, /class="headings"/);
+    assert.match(html, /<a href="https:\/\/example\.test\/b" title="B">External<\/a>/);
+    assert.doesNotMatch(html, /https:\/\/example\.test\/b"[^>]*target="_blank"/);
+    assert.match(html, /<img src="\/img\.png" alt="Alt" title="Title">/);
+    assert.doesNotMatch(html, /<span class="caption">/);
+  } finally {
+    variant.cleanup();
   }
 });
 

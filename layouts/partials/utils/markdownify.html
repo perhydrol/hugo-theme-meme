@@ -23,9 +23,4 @@
     {{- end -}}
 {{- end -}}
 
-<!-- External Links -->
-{{- if $.Site.Params.hrefTargetBlank -}}
-    {{- $Content = replaceRE `(<a href="https?:[^"]+")` `$1 target="_blank" rel="noopener"` $Content -}}
-{{- end -}}
-
 {{- $Content | safeHTML -}}

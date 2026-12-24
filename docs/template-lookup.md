@@ -39,6 +39,7 @@
 | 搜索 JSON / RSS | `layouts/index.searchindex.json`、`layouts/index.sectionsrss.xml` | 覆盖标记 |
 | 普通局部模板 | `layouts/partials/utils/icon.html` | `HOC_ICON[...]` |
 | 完整页面模板 | 任意上述页面路径，如 `layouts/_default/single.html` | 站点的完整页面覆盖优先于主题模板 |
+| Render Hooks | `layouts/_markup/render-heading.html`、`render-image.html`、`render-link.html` | 站点同名钩子完整覆盖主题钩子，契约与边界见 [render-hooks.md](render-hooks.md) |
 
 ## 3. 六个站点扩展入口
 

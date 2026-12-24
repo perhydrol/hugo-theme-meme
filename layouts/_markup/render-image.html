@@ -1,0 +1,2 @@
+{{- $showCaption := and site.Params.enableCaption .Title -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ range $key, $value := .Attributes }}{{ if $value }}{{ printf " %s=%q" $key $value | safeHTMLAttr }}{{ end }}{{ end }}>{{ if $showCaption }}<span class="caption">{{ site.Params.captionPrefix }}{{ .Title }}</span>{{ end }}

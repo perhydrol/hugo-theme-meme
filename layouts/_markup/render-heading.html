@@ -1,0 +1,27 @@
+{{- $page := .Page -}}
+{{- $anchor := .Anchor -}}
+{{- $enableTOC := site.Params.enableTOC -}}
+{{- $enableAnchor := site.Params.enableHeadingsAnchor -}}
+{{- with $page -}}
+    {{- $enableTOC = .Params.toc | default site.Params.enableTOC -}}
+    {{- $enableAnchor = .Params.anchor | default site.Params.enableHeadingsAnchor -}}
+{{- end -}}
+{{- $headings := site.Params.headingsOpt | default "1-6" -}}
+{{- $showAnchor := and $enableAnchor $anchor (gt (len (findRE (printf `^[%s]$` $headings) (printf "%d" .Level))) 0) -}}
+{{- $showTOC := and $enableTOC site.Params.linkHeadingsToTOC $anchor -}}
+{{- $anchorSymbol := site.Params.anchorSymbol | default "§" -}}
+{{- with site.Params.anchorIcon -}}
+    {{- $icon := partial "utils/icon.html" (dict "$" $page "name" . "class" "anchor-icon") -}}
+    {{- with $icon -}}
+        {{- $iconString := string . -}}
+        {{- range findRE ` d="[^"]*"` $iconString -}}
+            {{- $pathAttr := . -}}
+            {{- $pathValue := $pathAttr | strings.TrimPrefix ` d="` | strings.TrimSuffix `"` -}}
+            {{- $minifiedPath := $pathValue | replaceRE `([A-Za-z])\s+` `${1}` | replaceRE `[,\s]+` `,` -}}
+            {{- $minifiedPath = strings.Trim $minifiedPath " ," -}}
+            {{- $iconString = replace $iconString $pathAttr (printf ` d="%s"` $minifiedPath) -}}
+        {{- end -}}
+        {{- $anchorSymbol = $iconString | safeHTML -}}
+    {{- end -}}
+{{- end -}}
+<h{{ .Level }}{{ with $anchor }} id="{{ . }}"{{ end }}{{ range $key, $value := .Attributes }}{{ if and $value (ne $key "id") }}{{ printf " %s=%q" $key $value | safeHTMLAttr }}{{ end }}{{ end }}>{{ if $showAnchor }}{{ if site.Params.enableAnchorLink }}<a href="#{{ $anchor }}" class="anchor-link" aria-label="{{ $anchor }}">{{ $anchorSymbol }}</a>{{ else }}<span class="anchor-link" aria-hidden="true">{{ $anchorSymbol }}</span>{{ end }}{{ end }}{{ if $showTOC }}<a href="#contents:{{ $anchor }}" class="headings">{{ .Text }}</a>{{ else }}{{ .Text }}{{ end }}</h{{ .Level }}>

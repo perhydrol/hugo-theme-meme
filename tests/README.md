@@ -103,7 +103,8 @@ npm test                # 全部
 - **Hugo 模板架构现代化**（`template-modernization.test.mjs`）
   - 固定样站的结构化基线：输出路径、重定向、canonical、head 元数据、脚本顺序、正文 token（保留 `pre` 空白）、重复 ID、JSON/XML 解析结果与资源指纹
   - 主题副本插桩验证首页、文章、栏目/嵌套栏目、分类集合/词条、标签集合/词条、404、SearchIndex、Algolia、RSS、Atom 的默认命中与基础布局；删除分类模板后的兜底
-  - 站点同路径覆盖、六组 `custom/` 扩展入口的出现次数与顺序、普通局部模板覆盖、完整页面模板覆盖、Render Hooks 覆盖与主题无全局钩子
+  - 站点同路径覆盖、六组 `custom/` 扩展入口的出现次数与顺序、普通局部模板覆盖、完整页面模板覆盖、站点 Render Hooks 覆盖主题 `_markup` 钩子
+  - 主题 Render Hooks 输出标题锚点/TOC 链接、外链 `target`/`rel`、图片标题说明与属性转义，同时保留脚注、表格、首字下沉、强调点与摘要装饰清理
   - 列表年份/月份/生肖/i18nYear、跨年归档、空栏目、分页、`hideInHomepage`、显式 false/空值/页面参数优先级、站点数据与语言辅助模板
   - 本地搜索纯文本与 Algolia HTML 字段/顺序/类型、订阅嵌套栏目/唯一 ID/绝对链接/空站/单篇/多语言子路径、输出格式组合、Hugo server 增量重建
   - 引号、尖括号、实体、中文/日文与 Markdown 在 HTML、JSON-LD、搜索和订阅中的转义边界

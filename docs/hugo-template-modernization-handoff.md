@@ -45,7 +45,7 @@
 - **已解释修复 2（嵌套栏目路径）**：Windows 下 `.File.Dir` 使用反斜杠，RSS/Atom/`post-meta.html`/`minimal-footer.html` 直接按 `/` 分割导致嵌套栏目只生成一个含反斜杠的分类项。现统一替换为 `/` 后分割；Linux 下输出不变，样站 `posts/guides/deep/guide/` 生成 `posts`、`guides`、`deep` 三个栏目分类。
 - 搜索索引：本地索引仍输出纯文本 `content`/`subtitle`/`description`，Algolia 索引保持 HTML 字段与既有字段集合；共享选页仅抽取两处完全相同的 `mainSections` 过滤，选页顺序与字段不变。
 - RSS/Atom：共享 `feed-pages.html` 只抽取相同的主栏目过滤与 `services.rss.limit`；嵌套栏目、绝对链接、唯一 GUID/ID、空站/单篇/多语言子路径与页尾渲染均有断言。
-- Render Hooks：主题仍无 `layouts/_markup`；站点自定义 link/image 钩子在正文 HTML 与 Algolia HTML 中生效，本地搜索纯文本不包含标签属性。
+- Render Hooks：本阶段交付时主题没有 `layouts/_markup`，站点自定义 link/image 钩子在正文 HTML 与 Algolia HTML 中生效，本地搜索纯文本不包含标签属性；后续 Render Hooks 迁移与当前覆盖/边界契约见 [render-hooks.md](render-hooks.md)。
 
 ## 5. 缓存评估与性能记录
 

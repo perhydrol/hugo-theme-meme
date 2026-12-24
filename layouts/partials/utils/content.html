@@ -1,35 +1,5 @@
 {{- $Content := partial "utils/markdownify.html" (dict "$" . "raw" .Content "isContent" true) -}}
 
-<!-- Link Headings to TOC -->
-{{- $enableTOC := .Params.toc | default .Site.Params.enableTOC -}}
-{{- if and $enableTOC .Site.Params.linkHeadingsToTOC -}}
-    {{- $regexPatternLinkHeadings := `(<h[1-6] id="([^"]+)">)(.+)?(</h[1-6]+>)` -}}
-    {{- $regexReplacementLinkHeadings := `$1<a href="#contents:$2" class="headings">$3</a>$4` -}}
-    {{- $Content = $Content | replaceRE $regexPatternLinkHeadings $regexReplacementLinkHeadings -}}
-{{- end -}}
-
-<!-- Headings Anchor -->
-{{- if .Params.anchor | default .Site.Params.enableHeadingsAnchor -}}
-    {{- $headings := .Site.Params.headingsOpt | default "1-6" -}}
-
-    {{- $anchor := .Site.Params.anchorSymbol | default "§" -}}
-    {{- with .Site.Params.anchorIcon -}}
-        {{- $icon := (replace (index (index (partial "utils/site-data.html" $) "SVG") .) "icon" "icon anchor-icon") -}}
-        {{- $anchor = $icon | default $anchor -}}
-    {{- end -}}
-
-    {{- $replacement := "" -}}
-    {{- if .Site.Params.enableAnchorLink -}}
-        {{- $replacement = (printf `$1<a href="#$2" class="anchor-link" aria-label="$2">%s</a>$3$4` $anchor) -}}
-    {{- else -}}
-        {{- $replacement = (printf `$1<span class="anchor-link" aria-hidden="true">%s</span>$3$4` $anchor) -}}
-    {{- end -}}
-
-    {{- $regexPatternHeadingsAnchor := (printf `(<h[%s] id="([^"]+)">)(.+)?(</h[%s]+>)` $headings $headings) -}}
-    {{- $regexReplacementHeadingsAnchor := $replacement -}}
-    {{- $Content = $Content | replaceRE $regexPatternHeadingsAnchor $regexReplacementHeadingsAnchor -}}
-{{- end -}}
-
 <!-- Drop Cap -->
 {{- $enableDropCap := false -}}
 {{- if eq .Type "poetry" -}}
@@ -89,10 +59,10 @@
 {{- $regexReplacementFootnoteImage := `$1 style="float:right"$2` -}}
 {{- $Content = $Content | replaceRE $regexPatternFootnoteImage $regexReplacementFootnoteImage -}}
 
-<!-- Image & Video Caption -->
+<!-- Video Caption -->
 {{- if .Site.Params.enableCaption -}}
     {{- $captionPrefix := .Site.Params.captionPrefix -}}
-    {{- $regexPatternCaption := `(<(img|video).+) title="([^"]+)"( controls)?( />|>)(</video>)?` -}}
+    {{- $regexPatternCaption := `(<(video).+) title="([^"]+)"( controls)?( />|>)(</video>)?` -}}
     {{- $regexReplacementCaption := (printf `$1$4$5$6<span class="caption">%s$3</span>` $captionPrefix) -}}
     {{- $Content = $Content | replaceRE $regexPatternCaption $regexReplacementCaption -}}
 {{- end -}}

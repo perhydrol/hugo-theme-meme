@@ -1,0 +1,5 @@
+{{- $external := or (hasPrefix (lower .Destination) "http://") (hasPrefix (lower .Destination) "https://") -}}
+{{- $targetBlank := and $external site.Params.hrefTargetBlank -}}
+{{- $hasTarget := isset .Attributes "target" -}}
+{{- $hasRel := isset .Attributes "rel" -}}
+<a href="{{ .Destination | safeURL }}"{{ if and $targetBlank (not $hasTarget) }} target="_blank"{{ end }}{{ if and $targetBlank (not $hasRel) }} rel="noopener"{{ end }}{{ with .Title }} title="{{ . }}"{{ end }}{{ range $key, $value := .Attributes }}{{ if $value }}{{ printf " %s=%q" $key $value | safeHTMLAttr }}{{ end }}{{ end }}>{{ .Text }}</a>
