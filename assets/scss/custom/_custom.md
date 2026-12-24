@@ -12,7 +12,7 @@
   - 变量：`$fontSize`、`$tabSize`、`$lineHeight`、`$postWidth`、`$listWidth`、`$duration`、`$maxWidth`、`$baseRelURL` 以及各功能分支中生成的主题/布局变量。
   - 函数：`alpha($color, $opacity)`、`str-replace(...)`、`strip-unit(...)`。
   - 混入：`blur`、`tabSize`、`defineColorHSL(...)`、`light-theme`，暗色模式开启时还有 `dark-theme`。
-- 文件内禁止出现 `@use`、`@forward`、`@import`：它不是独立模块，而是入口末尾的兼容片段；出现模块指令会导致编译错误或破坏顺序。
+- 文件内禁止出现 `@use`、`@forward`、`@import`：它不是独立模块，而是入口末尾的兼容片段；`@use` 或 `@forward` 因不在文件顶部会直接报错，`@import` 既会触发 Sass 已弃用警告，也可能因追加位置无法解析目标而构建失败。
 - 修改覆盖文件后增量构建会重新生成带新指纹的 CSS。
 
 ## 迁移示例

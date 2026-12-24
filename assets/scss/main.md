@@ -11,7 +11,7 @@
 - Go 模板求值仍沿用原有 `.Site.Params` 参数和默认值，生成历史配置变量（例如 `$fontSize`、`$duration`、`$headerLayoutFlex`）。这些值在调用点作为显式参数传给各模块混入，模块内部不读取外部全局变量。
 - 仅在功能开启时定义的变量（如 `$primaryColorDarkH*`、`$headerBackground`、`$navHeight`、`$iconColor`、字体族）只在其条件分支内传给对应模块，避免关闭功能时访问未定义值。
 - `base/_max-width.scss` 提供纯函数 `value($font-size, $greater-width)`；入口保留 `$greaterWidth` 与 `$maxWidth` 的计算和 `:root --max-width` 输出，再传给响应式模块。
-- `base/_header.scss` 在编译期用 `math.max()` 化简 `--header-height`，不再在 `calc()` 内写插值；最终数值与原响应式计算一致。
+- `assets/scss/layout/_header.scss` 在编译期用 `math.max()` 化简 `--header-height`，不再在 `calc()` 内写插值；最终数值与原响应式计算一致。
 - 不保留任何 `@import` 或全局内置函数调用；Dart Sass 2.3.0 构建不产生弃用警告。
 
 ## 用户覆盖入口
