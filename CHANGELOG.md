@@ -4,6 +4,10 @@
 
 Default versions and paths for third-party front-end libraries now live in the theme's `data/dependencies.toml` (namespace `meme`). Existing `[params.lib.path]` entries copied from older example configs, including the default `lunr_lang` German override, still take precedence. To follow theme updates, remove the default paths you copied and keep only intentional customizations; MemE never rewrites site configuration. See the “Update MemE” section of the README files for details.
 
+## Typed theme scripts and Hugo 0.173
+
+All theme-owned scripts are strict TypeScript modules under `assets/ts/`, compiled by Hugo with `js.Build`; site builds still need no Node.js or npm packages. The main features are tree-shaken at build time into the existing `js/meme.min.js` entry, while the share page and Service Worker compile independently. `assets/js/custom.js` stays templated and user-owned, and remains after the theme code in the main bundle. The minimum Hugo version is now `0.173.0`; install Dart Sass `1.x` on `PATH` or point `DART_SASS_BINARY` at it. The example configs use `locale` instead of the removed `languageCode`, and `fedishareNodeinfoTimeout` optionally limits the NodeInfo lookup. Direct overrides of the removed `assets/js/*.js` internals must move to the matching `assets/ts/*.ts` module, `assets/js/custom.js`, or `layouts/partials/custom/script.html`. See [docs/typescript-migration-handoff.md](docs/typescript-migration-handoff.md) for paths, public extension points, checks, and measured differences.
+
 # [5.0.0](https://github.com/reuixiy/hugo-theme-meme/compare/v4.5.0...v5.0.0) (2022-07-03)
 
 It’s been two years since our last release, the world has changed a lot. Still, we’re happy to announce that MemE 5.0.0 is out!

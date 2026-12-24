@@ -1,39 +1,53 @@
-# 依赖现代化本地实验与回归测试
+# 本地实验与回归测试
 
-这套测试只在本机运行，不依赖 GitHub Actions，也不会修改 `.github/workflows/ci.yml`。
+这套测试在本机直接调用 Hugo、Chrome 和本地静态服务器，不依赖 GitHub Actions，也不会部署任何内容。`.github/workflows/ci.yml` 只运行同等的校验命令，且只申请 `contents: read` 权限。
 
 ## 环境要求
 
-- Node.js 22+（当前验证使用 v26.15.0）
-- 一个兼容主题配置的 **Hugo Extended** 可执行文件
-  - 可通过 `HUGO_BIN` 指定；未设置时使用 `PATH` 上的 `hugo`
-  - 当前验证使用 `hugo v0.157.0+extended windows/amd64`
-  - 本机预装的 Hugo 0.173 已移除 `languageCode` / `.Site.LanguageCode`，且缺少 Dart Sass，无法直接构建未修改的主题；这属于单独的 Hugo/CI 工具升级，不在本次依赖现代化范围内。实验时从 Go 模块代理本地编译了 0.157.0：`go install -tags extended github.com/gohugoio/hugo@v0.157.0`
-- Chrome / Chromium（浏览器测试通过 `playwright-core` 驱动）
+- Node.js 22+（本次验证使用 v26.15.0）
+- **Hugo Extended 或标准版 `0.173.0`+**，主题的 `min_version` 也是 `0.173.0`
+  - 用 `HUGO_BIN` 指定可执行文件；未设置时使用 `PATH` 上的 `hugo`
+  - 本次验证：`hugo v0.173.0-25edd77351ed79b7d1d576d192f449f2f7d6bd59 windows/amd64`
+  - 通过 `npm view` 等发布元数据确认的 TypeScript、Oxlint、Oxfmt 版本见根目录锁文件
+- **Dart Sass 1.x**，供 Hugo 0.173 的 `toCSS` 使用
+  - 放到 `PATH`，或者用 `DART_SASS_BINARY` 指向 `sass` / `sass.bat`
+  - 本次验证使用 `sass 1.109.0`；Dart Sass `2.3.0` 改变了 Sass 运算语义，现有 SCSS 会报 `Undefined operation`，不能作为验收工具
+- Chrome / Chromium（通过 `playwright-core@1.66.1` 驱动）
+  - 本次验证使用 Google Chrome `159.0.8154.113`（Windows 10 IoT Enterprise LTSC，10.0.19044，64 位）
   - 默认自动探测系统 Chrome/Edge，也可以设置 `CHROME_BIN`
-- 网络访问：CDN 用例需要 jsDelivr；生成二维码图片解码需要 `jsqr`。`npm install` 安装 `playwright-core` 与 `jsqr`。本地包/本地字体用例首次会把 npm 包解包到 `tests/.cache/`（已忽略），若无法下载则跳过该条用例。
+- 网络：依赖 CDN 的用例需要访问 jsDelivr；部分测试会屏蔽 Google Fonts 以免等待外部字体。Algolia 与 Fediverse 发布均使用受控替身，不调用真实付费服务，也不向真实实例发布内容。
+- 维护者工具链在仓库根目录由 pnpm 管理；测试包保留自己的 `package-lock.json`，由 npm 安装 `playwright-core` 与 `jsqr`，两个目录不混用包管理器。
 
 ## 运行
 
 ```powershell
-# 仓库根目录
-$env:HUGO_BIN = "C:\path\to\hugo.exe"   # Hugo Extended
-$env:CHROME_BIN = "C:\Program Files\Google\Chrome\Application\chrome.exe" # 可选
+# 仓库根目录：维护者工具链
+pnpm install --frozen-lockfile
+pnpm typecheck          # 浏览器、Worker 两个项目分别检查
+pnpm lint               # Oxlint
+pnpm format:check       # Oxfmt
+
+# 测试目录：本地构建与浏览器用例
+$env:HUGO_BIN = "C:\path\to\hugo.exe"           # Hugo 0.173.0+
+$env:DART_SASS_BINARY = "C:\path\to\sass.bat"   # 或在 PATH 上提供 sass
+# $env:CHROME_BIN = "C:\Program Files\Google\Chrome\Application\chrome.exe" # 可选
 
 cd tests
-npm install
-npm run test:build     # Hugo 构建/URL/开关/清单用例
-npm run test:browser   # Playwright + 本地静态服务器用例
-npm test               # 全部
+npm ci
+npm run test:build      # Hugo 构建、类型产物、依赖、指纹、增量重建
+npm run test:browser    # Playwright + 本地静态服务器
+npm test                # 全部
 ```
 
-每次测试会在系统临时目录创建独立站点，以 junction/symlink 引用当前主题，不会写出到仓库；浏览器用例用临时端口启动静态服务器。
+每次测试会在系统临时目录创建独立站点，以 junction/symlink 引用当前主题，不会写出到仓库；浏览器用例使用临时端口启动静态服务器，并在结束时关闭自己的浏览器上下文。
+
+`node tests/migration-report.mjs <output.json>` 可重复采集四个样站的脚本清单、文件字节数、脚本标签顺序和 SRI 值；报告不需要 npm 依赖，只使用 Node 内置模块与 Hugo。
 
 ## 覆盖范围
 
-- **第一阶段兼容性**（`phase1.test.mjs`）
+- **第一阶段依赖兼容**（`phase1.test.mjs`）
   - 三份新版示例配置可构建，且没有启用重复的默认 `[params.lib.path]` 路径 / 默认 `lunr_lang` 德语文件
-  - `tests/fixtures/legacy-en-config.toml` 是改动前英文示例配置的完整快照；旧路径继续覆盖主题默认值
+  - `tests/fixtures/legacy-en-config.toml` 保留改动前的英文配置快照；旧路径继续覆盖主题默认值
   - 默认 jsDelivr 地址、自定义 CDN、单项覆盖、`host = "/"` 本地路径、Giscus/Utterances/不蒜子完整服务地址
   - 修改清单中一个包的版本会同步改变该包全部资源，同时保留用户单项覆盖
   - `meme` 命名空间与站点 `data/dependencies.toml` 的其他根键共存
@@ -53,21 +67,45 @@ npm test               # 全部
   - 查询参数、百分号编码和原始中文输入按 UTF-8 编码，无截断或重复编码
   - 旧配置显式 1.4.4 路径仍可使用；关闭分享时不加载二维码脚本
 - **lunr-languages**（`lunr.test.mjs`、`browser.test.mjs`）
-  - `lunr-languages@1.24.0`，保留 `lunr@2.3.9`；核实所有现有支持语言的 `min/lunr.<lang>.min.js` 释放文件存在
-  - 语言代码统一取 `.Site.Language.Lang` 的小写基础语言码，并同时用于 HTML 资源选择与 JS 初始化
+  - `lunr-languages@1.24.0`，保留 `lunr@2.3.9`；核实所有支持语言文件存在
+  - 语言代码统一取 `.Site.Language.Lang` 的小写基础语言码
   - 英语、德语（含 `de-de` 地区码）、日语、`pt-br`、不支持语言与中文回退
-  - 日语加载顺序：lunr → tinyseg → stemmer support → lunr.ja → 搜索脚本
-  - 德语词干匹配（`Haus` 命中 `Häuser`）；不支持语言/中文只加载 Lunr 核心，无 404 并显示构建警告
-  - 索引文本与查询输入统一 NFC（NFD 索引 + NFC 查询、NFC 索引 + NFD 查询均通过）
-  - 旧配置显式 `lunr_lang` 德语路径在德语站点继续生效
+  - 日语加载顺序、德语词干匹配、NFC 索引/查询规范化
+  - 语言插件通过浏览器运行时观察 `builder.use(...)` 实际参数来验证，不再断言压缩后的变量名或表达式形状
 - **组合验证**（`matrix.test.mjs`、`browser.test.mjs`）
-  - 四项升级同时启用：Hugo 构建、德语搜索、KaTeX 渲染、二维码解码、instant.page 预取、无控制台异常/同源 404
+  - 四项升级同时启用：德语搜索、KaTeX、二维码、instant.page 预取均工作且无控制台异常/同源 404
   - 相关功能全部关闭：输出不含第三方依赖 URL，浏览器没有第三方库请求
+- **TypeScript 迁移构建**（`migration.test.mjs`）
+  - 13 个原脚本都有同名顶层 TS 入口，`assets/js/` 只剩 `custom.js`，主题 TS 源码不含 Go 模板标记
+  - 默认输出只有最终指纹主包与独立的 Fedishare 资源，没有旧 JS 路径、预渲染中间产物或重复入口
+  - 通过 JS 构建期 `defines` 分别关闭每个功能，验证产物不再含该模块标记；完整产物确认白名单未序列化其他站点参数，关闭搜索时 Algolia 凭据不进入产物
+  - 指纹开/关与 SRI 开/关四种组合：文件名 SHA-256 与最终字节一致，SHA-256/SHA-384 SRI 值与最终字节一致，关闭指纹时没有 integrity
+  - 只改英文 `copy` 文案后重建：德语主包路径和字节不变；同条件下的增量产物与全新站点产物逐字节一致
+  - 三份示例配置均生成非空 CSS 和主脚本；生产全开生成 `sw.js`，Fedishare 独立脚本非空
+- **TypeScript 迁移行为**（`migration-browser.test.mjs`）
+  - A：共享 `throttle` 的首调用/尾调用及回调上下文、连续滚动、页头自动隐藏、返回顶部、单次菜单切换、resize/滚动收起、多语言悬停与跳转、单语言无切换器、仅生产且同主机强制 HTTPS、缺失目标节点、404 无脚本
+  - B：首屏偏好设置早于 `DOMContentLoaded`、系统/用户/强制覆盖、三态循环、meta 颜色、同源多标签 `storage` 同步、Giscus/Utterances `postMessage` 主题、Mermaid 配置可见与重绘、评论自动/手动单次加载、无提供方、脚本失败、代码块/行号表复制、自动隐藏、原生成功与拒绝、polyfill 成功与失败、带引号/换行/中文/模板插值文案
+  - C：Algolia 成功、单条、空结果、同步抛错、异步拒绝与恢复；本地化文案和截断；双开时两者各初始化一次并按各自触发；Lunr 首页和嵌套页在 `/docs/en`、`/docs/de` 下请求对应语言索引并实际注册 `lunr.de`；外部搜索库缺失时导航与暗色模式仍可用
+  - D：Fedishare 预填、长描述截断、缺字段不抛错、实例记忆、Mastodon 跳转与编码、NodeInfo 发现 misskey、缺 links/software 回退、超时回退；Service Worker 根路径/子路径注册及作用域、无指纹、开发或关闭时不注册、同源网络优先、在线更新缓存、跨域绕过、更新激活、离线命中与未缓存 503
+  - E：`custom.js` 翻译插值、共享函数/`window.meme`、DOM 回调、仅执行一次且仅产生一个主包请求；空覆盖字节一致；`layouts/partials/custom/script.html` 内联模板仍运行
+
+## 维护者检查与注入验证
+
+- `pnpm run typecheck`：同时运行 `tsconfig.browser.json`（DOM）与 `tsconfig.worker.json`（仅 WebWorker，排除页面入口）
+- `pnpm run lint`：Oxlint，0 warnings / 0 errors
+- `pnpm run format:check`：Oxfmt，全部匹配
+- 故意在 `assets/ts/header.ts` 追加 `const __migrationTypeProbe: number = "browser type error";` 后，浏览器项目检查失败（TS2322，退出码 2）；恢复文件后通过
+- 故意在 `assets/ts/sw.ts` 追加同样的错误后，Worker 项目检查失败（TS2322，退出码 2）；恢复文件后通过
+- 根工具链版本：Node `v26.15.0`、pnpm `12.30.1`、TypeScript `7.1.2`、Oxlint `1.99.0`、Oxfmt `0.84.0`
 
 ## 本地验证记录（2026-12-24）
 
-- Hugo：`v0.157.0+extended windows/amd64`（本地 Go 构建，测试站点由 Hugo Extended 构建；未改动 CI）
-- 浏览器：Google Chrome `159.0.8154.113`（headless，通过 `playwright-core@1.66.1`）
-- 结果：`npm test` 全部通过（构建类 28 条 + 浏览器类 12 条）
-- 代表页面：`/posts/lab-post/`、`/posts/katex/`、`/posts/instant-page/`、`/posts/qr-normal/`、`/posts/中文-路径/`（canonical 为百分号编码）、长路径二维码页、`/posts/combined/`，以及首页搜索（en / de-de / ja / eo / zh-cn）
-- 旧配置兼容：`tests/fixtures/legacy-en-config.toml` 构建并对比资源路径、加载顺序和开关；四包升级后仍可覆盖为各自旧版本
+- 代码基线：`d5ceb8e`（迁移实现与测试）；后续只增加 CI、文档与配置示例说明
+- 操作系统：Microsoft Windows 10 IoT 企业版 LTSC `10.0.19044`，64 位
+- Hugo：`v0.173.0-25edd77351ed79b7d1d576d192f449f2f7d6bd59 windows/amd64`；Dart Sass `1.109.0`
+- 浏览器：Google Chrome `159.0.8154.113`（headless，`playwright-core@1.66.1`）；未运行 Firefox、Safari 或旧版本浏览器
+- 网络条件：jsDelivr 可访问；部分字体请求由测试主动屏蔽；Algolia、Fediverse、Service Worker 的故障与成功场景由本地受控替身覆盖
+- `npm ci`：从 `tests/package-lock.json` 安装 2 个包成功
+- `npm test`：**72 / 72 通过**（34 条构建用例 + 38 条浏览器用例），`fail=0`、`skipped=0`
+- 检查结果：`pnpm typecheck`、`pnpm lint`、`pnpm format:check` 均退出码 0
+- 体积/请求基线、分入口字节差值、兼容入口与未验证项见 [迁移交接记录](../docs/typescript-migration-handoff.md)

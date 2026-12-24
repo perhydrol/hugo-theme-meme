@@ -108,6 +108,8 @@ MemE 透過 Hugo 管道實現使用 SCSS 生成 CSS，而非靜態的 CSS 檔案
 
 **第三方庫的升級說明**：MemE 現在把預設版本和路徑聲明在主題自帶的 `data/dependencies.toml` 中，只有需要主動覆蓋時才要填寫 `[params.lib.path]`。如果你的 `config.toml` 是從舊示例複製的，其中可能仍包含與舊預設值重複的路徑（包括預設啟用的 `lunr_lang` 德語檔案）。這些路徑會繼續覆蓋主題預設值，因此現有站點不受影響。如果希望跟隨主題更新，請刪除從舊示例複製的預設路徑，只保留有意自訂的項。MemE 不會自動改寫站點設定。
 
+**主題腳本 TypeScript 遷移說明**：原先位於 `assets/js/` 的內部腳本現已是 `assets/ts/` 中經過嚴格類型檢查的 TypeScript 模組，由 Hugo 編譯並打包；站點建置仍只發佈靜態 JavaScript，不需要 Node.js、npm、pnpm 或 `node_modules`。`assets/js/custom.js` 仍是參與模板渲染的使用者擴充檔案，並繼續合併到主題模組之後。如果你的站點曾直接覆蓋舊的 `assets/js/*.js` 內部腳本，該覆蓋現已不再載入；請改為覆蓋對應的 `assets/ts/*.ts` 模組，或把站點專用程式移到 `assets/js/custom.js` / `layouts/partials/custom/script.html`。相容全域 `throttle`、`delayTime`、`getCurrentTheme`、`changeMode` 和 `window.meme` 仍然保留，入口對照見[遷移交接記錄](docs/typescript-migration-handoff.md)。MemE 現要求 Hugo `0.173.0` 或更高版本，並在 `PATH` 中提供 Dart Sass `1.x`（也可用 `DART_SASS_BINARY` 指定）。示例設定已用 `locale` 代替被移除的 `languageCode`。維護者檢查在倉庫根目錄使用 pnpm，不影響站點建置。
+
 ## Awesome MemE
 
 請看 [#2](https://github.com/reuixiy/hugo-theme-meme/issues/2)。

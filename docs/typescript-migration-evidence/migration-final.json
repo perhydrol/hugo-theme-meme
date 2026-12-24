@@ -1,0 +1,279 @@
+{
+  "capturedAt": "2026-12-24T09:57:23.528Z",
+  "hugo": "hugo v0.173.0-25edd77351ed79b7d1d576d192f449f2f7d6bd59 windows/amd64 BuildDate=2026-12-22T15:10:27Z VendorInfo=gohugoio",
+  "node": "v26.15.0",
+  "cases": [
+    {
+      "name": "default",
+      "baseURL": "http://127.0.0.1:1314/",
+      "htmlPath": "posts/lab-post/index.html",
+      "scripts": [
+        {
+          "src": "https://cdn.jsdelivr.net/npm/lunr@2.3.9/lunr.min.js",
+          "type": null,
+          "defer": true,
+          "integrity": null
+        },
+        {
+          "src": "/js/meme.min.5fb7f79e6ba3d321d1148ed98549e8a13556dcf1ac3ea75d80f5c70e9d061acc.js",
+          "type": null,
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": null,
+          "type": "application/ld+json",
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": "https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js",
+          "type": null,
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": null,
+          "type": null,
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": "https://cdn.jsdelivr.net/npm/medium-zoom@1.1.2/dist/medium-zoom.min.js",
+          "type": null,
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": null,
+          "type": null,
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": "https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.js",
+          "type": "module",
+          "defer": true,
+          "integrity": null
+        }
+      ],
+      "javascript": [
+        {
+          "path": "js/fedishare.min.d597a7d6fab929b9ecccd14dae521e5caa033e3cc450973cf0f5e667789a7076.js",
+          "bytes": 3677
+        },
+        {
+          "path": "js/meme.min.5fb7f79e6ba3d321d1148ed98549e8a13556dcf1ac3ea75d80f5c70e9d061acc.js",
+          "bytes": 11608
+        }
+      ],
+      "styles": [
+        {
+          "path": "css/meme.min.adf5bc5f2692a93e472f1722ef05f27114fd6655ab47e83dc7f43126819fe039.css",
+          "bytes": 30515
+        }
+      ],
+      "totalBytes": 343133
+    },
+    {
+      "name": "all-off",
+      "baseURL": "http://127.0.0.1:1314/",
+      "htmlPath": "posts/lab-post/index.html",
+      "scripts": [
+        {
+          "src": "/js/meme.min.b7114d6769d060ccfde7428aa6eec64b2572b5c4c9c0cbb8778035114742a384.js",
+          "type": null,
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": null,
+          "type": "application/ld+json",
+          "defer": false,
+          "integrity": null
+        }
+      ],
+      "javascript": [
+        {
+          "path": "js/meme.min.b7114d6769d060ccfde7428aa6eec64b2572b5c4c9c0cbb8778035114742a384.js",
+          "bytes": 418
+        }
+      ],
+      "styles": [
+        {
+          "path": "css/meme.min.ea8b3451e3f0354d8b1af6f26dc4dbacd5352b499e70138c25f7c0ba539aa457.css",
+          "bytes": 20832
+        }
+      ],
+      "totalBytes": 263384
+    },
+    {
+      "name": "production-full",
+      "baseURL": "http://127.0.0.1:1314/",
+      "htmlPath": "posts/lab-post/index.html",
+      "scripts": [
+        {
+          "src": "https://cdn.jsdelivr.net/npm/lunr@2.3.9/lunr.min.js",
+          "type": null,
+          "defer": true,
+          "integrity": null
+        },
+        {
+          "src": "/js/meme.min.3b8147672a6b5f0b1059d2a29453e41345a3c4056105715b2f54110351cdecdc.js",
+          "type": null,
+          "defer": false,
+          "integrity": "sha256-O4FHZyprXwsQWdKilFPkE0WjxAVhBXFbL1QRA1HN7Nw="
+        },
+        {
+          "src": null,
+          "type": "application/ld+json",
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": "https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js",
+          "type": null,
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": null,
+          "type": null,
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": null,
+          "type": null,
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": null,
+          "type": null,
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": "https://cdn.jsdelivr.net/npm/medium-zoom@1.1.2/dist/medium-zoom.min.js",
+          "type": null,
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": null,
+          "type": null,
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": "https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.js",
+          "type": "module",
+          "defer": true,
+          "integrity": null
+        }
+      ],
+      "javascript": [
+        {
+          "path": "js/fedishare.min.d597a7d6fab929b9ecccd14dae521e5caa033e3cc450973cf0f5e667789a7076.js",
+          "bytes": 3677
+        },
+        {
+          "path": "js/meme.min.3b8147672a6b5f0b1059d2a29453e41345a3c4056105715b2f54110351cdecdc.js",
+          "bytes": 11996
+        },
+        {
+          "path": "sw.js",
+          "bytes": 808
+        }
+      ],
+      "styles": [
+        {
+          "path": "css/meme.min.14bb0d328890bee7c526c8b539a6afbdd5bbc9e2e007e7d2057a55e021a00c81.css",
+          "bytes": 30846
+        }
+      ],
+      "totalBytes": 351340
+    },
+    {
+      "name": "multilingual-subpath",
+      "baseURL": "http://127.0.0.1:1314/docs/",
+      "htmlPath": "en/posts/lab-post/index.html",
+      "scripts": [
+        {
+          "src": "https://cdn.jsdelivr.net/npm/lunr@2.3.9/lunr.min.js",
+          "type": null,
+          "defer": true,
+          "integrity": null
+        },
+        {
+          "src": "/docs/en/js/meme.min.44e86ea7aa5b662c59f88c40f07788b3cc8e391bf451497d5349941874f2376a.js",
+          "type": null,
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": null,
+          "type": "application/ld+json",
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": "https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js",
+          "type": null,
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": null,
+          "type": null,
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": "https://cdn.jsdelivr.net/npm/medium-zoom@1.1.2/dist/medium-zoom.min.js",
+          "type": null,
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": null,
+          "type": null,
+          "defer": false,
+          "integrity": null
+        },
+        {
+          "src": "https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.js",
+          "type": "module",
+          "defer": true,
+          "integrity": null
+        }
+      ],
+      "javascript": [
+        {
+          "path": "de/js/meme.min.80ee1a0368d1a9556f344d07cb9c7d212229d08f4428bb7cee84bcf1dbf5dddd.js",
+          "bytes": 11921
+        },
+        {
+          "path": "en/js/fedishare.min.d597a7d6fab929b9ecccd14dae521e5caa033e3cc450973cf0f5e667789a7076.js",
+          "bytes": 3677
+        },
+        {
+          "path": "en/js/meme.min.44e86ea7aa5b662c59f88c40f07788b3cc8e391bf451497d5349941874f2376a.js",
+          "bytes": 11877
+        }
+      ],
+      "styles": [
+        {
+          "path": "de/css/meme.min.48e93ba06c827db56b26b18ce858b6881824256898b397b3fc6f558aab5a5587.css",
+          "bytes": 30752
+        },
+        {
+          "path": "en/css/meme.min.48e93ba06c827db56b26b18ce858b6881824256898b397b3fc6f558aab5a5587.css",
+          "bytes": 30752
+        }
+      ],
+      "totalBytes": 454217
+    }
+  ]
+}
