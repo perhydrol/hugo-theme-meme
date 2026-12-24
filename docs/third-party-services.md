@@ -16,7 +16,7 @@
 | 主题自产 CSS/JS、`sw.js`、`fedishare`、搜索索引 | 主题功能；`enableFingerprint`、`enableSRI`、`enableServiceWorker` 等控制 | Service Worker 仅生产且显式开启 | 页面 `<head>`、正文末尾、首次搜索、分享页或 Worker 注册 | 当前站点源 | 静态资源请求；Service Worker 只缓存同源请求 | 本站资源正常报错；`enableSRI = true` 时响应头需允许跨域匿名（如第三方站点嵌入） | 无第三方退出；`enableFingerprint` 与 `enableSRI` 语义保持原样 |
 | Google Fonts（`fontsLink`） | 站点字体样式；由 `fontsLink` 非空启用 | 无 | `<head>`：`preconnect` 到 `fonts.gstatic.com`，同时输出异步 CSS `<link>` 及 `<noscript>` 回退 | `fonts.googleapis.com`、`fonts.gstatic.com` | IP、UA、来源页、字体文件名 | 字体回退到 CSS 字体栈，正文仍可读 | 设置 `fontsLink = ""`，改为系统字体或本地 WOFF2；CSS 内引用的字体文件需随样式一起自托管 |
 | KaTeX（`katex@0.19.1`，清单 `katex*` 四项） | 数学与化学公式；全局 `enableKaTeX` 或页面 `katex` | 无 | 正文末尾 JSON 配置；DOM 就绪后依次加载 core、mhchem、auto-render 与样式；CSS 相对请求字体文件 | `cdn.jsdelivr.net`；字体文件随 CSS 所在 URL | IP、UA、页面 URL；公式文本只在本地渲染，不发往 CDN | 控制台记录初始化失败；原始公式与正文可读；无自动重试 | `params.lib.host = "/"` 并按 `params.lib.path` 指向本地文件；复制 `katex@0.19.1/dist` 时包含 `fonts/` |
-| MathJax（`mathjax@4.1.3` `tex-mml-chtml.js`） | 数学、AMS 编号、mhchem；全局 `enableMathJax` 或页面 `mathjax` | 无 | 正文末尾 JSON 配置；DOM 就绪后设置 `window.MathJax` 并动态加载入口；可能从同一包路径加载扩展组件 | `cdn.jsdelivr.net`（本地部署时为该包根路径） | IP、UA、页面 URL；公式文本只在本地排版 | 控制台记录初始化失败；原始 TeX 仍可读；无自动重试 | 覆盖 `mathjax` 路径并复制完整包目录（含扩展与字体/组件文件），使用 `disableMathJaxMenu` 可关闭菜单 |
+| MathJax（`mathjax@4.1.3` `tex-mml-chtml.js`） | 数学、AMS 编号、mhchem；全局 `enableMathJax` 或页面 `mathjax` | 无 | 正文末尾 JSON 配置；DOM 就绪后设置 `window.MathJax` 并动态加载入口；需要时从 `[fonts]` 路径加载 mhchem 与 newcm 字体扩展组件 | 默认路径为 `cdn.jsdelivr.net`；同源脚本自动使用脚本目录下的 `fonts/`，也可用 `mathjaxFontsPath` 显式覆盖 | IP、UA、页面 URL；公式文本只在本地排版 | 控制台记录初始化失败；原始 TeX 仍可读；无自动重试 | 覆盖 `mathjax` 路径并复制完整包目录及字体包（`@mathjax/mathjax-newcm-font` 与 `@mathjax/mathjax-mhchem-font-extension`，放到脚本旁 `fonts/` 下的同名目录），使用 `disableMathJaxMenu` 可关闭菜单 |
 | Mermaid（`mermaid@9.4.3` `dist/mermaid.min.js`） | 图表；全局 `enableMermaid` 或页面 `mermaid` | 无 | 正文末尾静态 `defer` 脚本；DOM 就绪后由 `assets/ts/mermaid.ts` 转换源码并渲染，暗色切换共用 `assets/ts/lib/mermaid.ts` 保存/恢复源码 | `cdn.jsdelivr.net` | IP、UA；图表源码只在本地处理 | 控制台记录 `Mermaid is not available` 或渲染失败；源码保留为可见文本 | 覆盖 `mermaid` 路径本地托管；版本选择与升级边界见 [升级决定记录](third-party-upgrade-decisions.md) |
 | instant.page（`instant.page@5.2.0` `instantpage.js`） | 悬停/触摸预取站内链接；`enableInstantPage` | 无 | 正文末尾静态 `type="module" defer` 脚本；交互时由库发起同源 `prefetch` | 库脚本来自 CDN；预取目标仅为同源站内链接 | 库下载可见 IP/UA；预取请求携带站内目标 URL 到当前站点 | 库缺失时无预取；导航仍正常 | 关闭 `enableInstantPage` 或覆盖路径本地托管；不预取带查询参数与外链 |
 | medium-zoom（`medium-zoom@1.1.2` `dist/medium-zoom.min.js`） | 文章图片缩放；`enableMediumZoom` | 无 | 正文末尾 JSON 配置；DOM 就绪后按需加载脚本并初始化 | `cdn.jsdelivr.net` | IP、UA；图片地址不发给第三方，只操作本地 DOM | 控制台记录初始化失败；图片正常显示；无自动重试 | 关闭 `enableMediumZoom` 或覆盖 `medium-zoom` 路径本地托管 |
@@ -50,8 +50,9 @@
 - 使用系统字体（`fontsLink = ""`），同时保留主题自带本地 `/fonts/glyph-correction.woff2` 以覆盖 CSS 引用的字体。
 - `params.lib.host = "/"`，`clipboard`、`lunr`、`katex*` 全部指向本地 `vendor/` 路径；缺失本地文件时只发生本站 404，不会回退到公共 CDN。
 - 关闭评论、统计、广告、Algolia、即时预取远程能力与 `fetchFediverseInstances`；构建期远程数据可用本地 `data/fediverse_instances.toml` 替代。
+- MathJax 默认保持关闭；如需在仅同源站点启用，除 `mathjax@4.1.3` 完整包外，还需把 `@mathjax/mathjax-newcm-font@4.1.3` 与 `@mathjax/mathjax-mhchem-font-extension@4.1.3` 分别复制到 `static/vendor/mathjax/fonts/mathjax-newcm-font/` 与 `static/vendor/mathjax/fonts/mathjax-mhchem-font-extension/`。主题会对同源 MathJax 脚本自动设置 `loader.paths.fonts` 指向脚本目录下的 `fonts/`，也可用 `params.mathjaxFontsPath` 显式覆盖。
 - 使用前从清单固定版本的 npm 包复制必需文件到 `static/vendor/`：
   - `katex@0.19.1/dist/` → `static/vendor/katex/`（含 CSS 引用的 `fonts/`）
   - `lunr@2.3.9/lunr.min.js` → `static/vendor/lunr/lunr.min.js`
-  - `clipboard-polyfill@2.8.6/dist/clipboard-polyfill.min.js` → `static/vendor/clipboard-polyfill/`
+  - `clipboard-polyfill@2.8.6/dist/clipboard-polyfill.js` → `static/vendor/clipboard-polyfill/`
 - `enableThirdPartySRI` 在该示例中显式关闭；若要开启，需为本地改写后的每个资源在 `[params.lib.integrity]` 提供匹配摘要或 `"none"`。

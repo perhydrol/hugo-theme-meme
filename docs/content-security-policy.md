@@ -31,7 +31,7 @@ Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsa
 | --- | --- | --- |
 | Google Fonts | `style-src https://fonts.googleapis.com`、`font-src https://fonts.gstatic.com` | 或改为本地 WOFF2/系统字体（推荐用于仅同源） |
 | KaTeX 字体 | `font-src https://cdn.jsdelivr.net` 或本地 `'self'` | CSS 引用的字体按样式 URL 解析；若覆盖路径为本站则 `'self'` 足够 |
-| MathJax 4 | `script-src https://cdn.jsdelivr.net`（若从同源包根加载则 `'self'`） | 动态扩展组件可能继续从包根路径加载 |
+| MathJax 4 | `script-src https://cdn.jsdelivr.net`（若从同源包根加载则 `'self'`）；CDN 字体还需 `font-src https://cdn.jsdelivr.net` | 动态扩展与 mhchem 字体包可能继续从 `[fonts]` 路径加载；同源部署时脚本目录的 `fonts/` 属于 `'self'` |
 | Giscus | `script-src https://giscus.app`、`frame-src https://giscus.app`、`connect-src https://giscus.app` | iframe 内为独立源，需在 Giscus 侧/GitHub 允许 |
 | Utterances | `script-src https://utteranc.es`、`frame-src https://utteranc.es` | iframe 内加载 GitHub 资源不受宿主页面 CSP 完全覆盖 |
 | Disqus | `script-src https://<shortname>.disqus.com`、`frame-src https://disqus.com https://<shortname>.disqus.com` | 依实际重定向补充 Disqus 域名 |

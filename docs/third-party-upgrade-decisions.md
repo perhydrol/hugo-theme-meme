@@ -18,9 +18,9 @@
 - 基线版本：`3.1.2`，入口 `es5/tex-mml-chtml.js`。
 - 采用版本：`4.1.3`，入口改为包根 `tex-mml-chtml.js`（v4 起不再需要 `/es5` 目录）。
 - 基线判断：发布文件使用可选链/空值合并（Chrome 80+、Firefox 74+、Safari 13.1+），并在运行时提供 `Object.hasOwn` 兼容回退；无类静态块。符合基线。
-- 适配内容：`assets/ts/mathjax.ts` 在加载入口前写入 `window.MathJax` 配置（保留 `tex/mhchem`、`inlineMath`、`tags: "ams"` 与 `disableMathJaxMenu` 菜单开关），加载后等待 `startup.promise` 并异步执行 `typesetPromise`/`typeset`；动态加载器携带可选 SRI 与 `crossorigin="anonymous"`。
-- 验收覆盖：行内/独立公式、AMS 编号、mhchem、菜单开关、长公式、缺失字体/错误恢复，以及本地离线部署（需复制完整包目录，因为扩展/字体可能按相对路径继续请求）。真实付费服务不涉及。
-- 未验证范围：旧浏览器真机、全部 MathJax 扩展组合；离线部署依赖完整包目录。
+- 适配内容：`assets/ts/mathjax.ts` 在加载入口前写入 `window.MathJax` 配置（保留 `tex/mhchem`、`inlineMath`、`tags: "ams"` 与 `disableMathJaxMenu` 菜单开关），加载后等待 `startup.promise` 并异步执行 `typesetPromise`/`typeset`；动态加载器携带可选 SRI 与 `crossorigin="anonymous"`。同源入口自动把 `loader.paths.fonts` 指向脚本目录的 `fonts/`，外部 CDN 入口保留上游字体包路径，`params.mathjaxFontsPath` 可显式覆盖。
+- 验收覆盖：行内/独立公式、AMS 编号、mhchem、菜单开关、长公式、缺失字体/错误恢复，以及本地离线部署。批量脚本安装 `mathjax@4.1.3` 时不会自动带入 v4 的字体包；离线部署还需复制 `@mathjax/mathjax-newcm-font@4.1.3` 与 `@mathjax/mathjax-mhchem-font-extension@4.1.3` 到 `vendor/mathjax/fonts/` 下对应目录。真实浏览器用例验证了本地字体与 mhchem 扩展请求且无外部请求或 404。
+- 未验证范围：旧浏览器真机、全部 MathJax 扩展组合；字体包缺失时按初始化失败记录控制台错误并保留原始 TeX。
 
 ## 3. Algolia / InstantSearch
 
