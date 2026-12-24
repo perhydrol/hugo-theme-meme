@@ -1,50 +1,26 @@
 {{- $src := partial "utils/lib.html" (dict "$" . "type" "valine") -}}
-
-<script>
-    function loadComments() {
-        if (!document.getElementById('vcomments')) {
-            return;
-        }
-        if (typeof Valine === 'undefined') {
-            const getScript = (options) => {
-                const script = document.createElement('script');
-                script.defer = true;
-                script.crossOrigin = 'anonymous';
-                Object.keys(options).forEach((key) => {
-                    script[key] = options[key];
-                });
-                document.body.appendChild(script);
-            };
-            getScript({
-                src: '{{ $src }}',
-                onload: () => {
-                    newValine();
-                }
-            });
-        } else {
-            newValine();
-        }
-    }
-    function newValine() {
-        new Valine({
-            el: '#vcomments',
-            appId: '{{ .Site.Params.valineAppId }}',
-            appKey: '{{ .Site.Params.valineAppKey }}',
-            placeholder: '{{ .Site.Params.valinePlaceholder }}',
-            path: {{ .Site.Params.valinePath | default "location.pathname" | safeJS }},
-            avatar: '{{ .Site.Params.valineAvatar }}',
-            meta: {{ .Site.Params.valineMeta }},
-            pageSize: {{ .Site.Params.valinePageSize }},
-            lang: '{{ .Site.Params.valineLang }}',
-            visitor: {{ .Site.Params.valineVisitor }},
-            highlight: {{ .Site.Params.valineHighlight }},
-            avatarForce: {{ .Site.Params.valineAvatarForce }},
-            recordIP: {{ .Site.Params.valineRecordIP }},
-            serverURLs: '{{ .Site.Params.valineServerURLs }}',
-            emojiCDN: '{{ .Site.Params.valineEmojiCDN }}',
-            emojiMaps: {{ .Site.Params.valineEmojiMaps }},
-            enableQQ: {{ .Site.Params.valineEnableQQ }},
-            requiredFields: {{ .Site.Params.valineRequiredFields }}
-        });
-    }
-</script>
+{{- $integrity := partial "utils/lib-integrity.html" (dict "$" . "type" "valine" "url" $src) -}}
+{{- $config := dict
+    "provider" "valine"
+    "src" $src
+    "integrity" $integrity
+    "el" "#vcomments"
+    "appId" (.Site.Params.valineAppId | default "")
+    "appKey" (.Site.Params.valineAppKey | default "")
+    "placeholder" (.Site.Params.valinePlaceholder | default "")
+    "path" (.Site.Params.valinePath | default "")
+    "avatar" (.Site.Params.valineAvatar | default "mm")
+    "meta" (.Site.Params.valineMeta | default (slice "nick" "mail" "link"))
+    "pageSize" (.Site.Params.valinePageSize | default 10)
+    "lang" (.Site.Params.valineLang | default "en")
+    "visitor" (.Site.Params.valineVisitor | default false)
+    "highlight" (.Site.Params.valineHighlight | default true)
+    "avatarForce" (.Site.Params.valineAvatarForce | default false)
+    "recordIP" (.Site.Params.valineRecordIP | default false)
+    "serverURLs" (.Site.Params.valineServerURLs | default "")
+    "emojiCDN" (.Site.Params.valineEmojiCDN | default "")
+    "emojiMaps" (.Site.Params.valineEmojiMaps | default dict)
+    "enableQQ" (.Site.Params.valineEnableQQ | default false)
+    "requiredFields" (.Site.Params.valineRequiredFields | default slice)
+-}}
+<script type="application/json" data-meme-comments="valine">{{ $config | jsonify | safeJS }}</script>

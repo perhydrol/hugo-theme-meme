@@ -1,15 +1,14 @@
-<script>
-  var remark_config = {
-    host: '{{ .Site.Params.remark42Host }}',
-    site_id: {{ .Site.Params.remark42SiteId }},
-    components: {{ .Site.Params.remark42Components }},
-    max_shown_comments: {{ .Site.Params.remark42MaxShowingComments }},
-    theme: '{{ .Site.Params.remark42Theme }}',
-    page_title: '{{ .Site.Params.remark42PageTitle }}',
-    locale: '{{ .Site.Params.remark42Locale }}',
-    show_email_subscription: {{ .Site.Params.remark42ShowEmailSubscription }},
-    simple_view: {{ .Site.Params.remark42SimpleView }},
-    no_footer: {{ .Site.Params.remark42NoFooter }}
-  }
-</script>
-<script>!function(e,n){for(var o=0;o<e.length;o++){var r=n.createElement("script"),c=".js",d=n.head||n.body;"noModule"in r?(r.type="module",c=".mjs"):r.async=!0,r.defer=!0,r.src=remark_config.host+"/web/"+e[o]+c,d.appendChild(r)}}(remark_config.components||["embed"],document);</script>
+{{- $config := dict
+    "provider" "remark42"
+    "host" (.Site.Params.remark42Host | default "")
+    "site_id" (.Site.Params.remark42SiteId | default "remark")
+    "components" (.Site.Params.remark42Components | default (slice "embed"))
+    "max_shown_comments" (.Site.Params.remark42MaxShownComments | default .Site.Params.remark42MaxShowingComments | default 15)
+    "theme" (.Site.Params.remark42Theme | default "light")
+    "page_title" (.Site.Params.remark42PageTitle | default "")
+    "locale" (.Site.Params.remark42Locale | default "en")
+    "show_email_subscription" (.Site.Params.remark42ShowEmailSubscription | default true)
+    "simple_view" (.Site.Params.remark42SimpleView | default false)
+    "no_footer" (.Site.Params.remark42NoFooter | default false)
+-}}
+<script type="application/json" data-meme-comments="remark42">{{ $config | jsonify | safeJS }}</script>

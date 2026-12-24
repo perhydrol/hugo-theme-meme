@@ -15,11 +15,16 @@ const MIGRATED_ENTRIES = [
   "fedishare",
   "force-https",
   "header",
+  "katex",
   "lunr-search",
   "main",
+  "mathjax",
+  "mermaid",
   "multilingual",
   "nav-toggle",
+  "post-widgets",
   "sw",
+  "third-party-deferred",
 ];
 
 function walk(dir) {
@@ -120,11 +125,12 @@ test("default output has one fingerprinted main bundle and no intermediate or st
     assert.match(sources[0], /lunr@2\.3\.9\/lunr\.min\.js$/);
     assert.match(sources[1], /^\/js\/meme\.min\.[0-9a-f]{64}\.js$/);
     assert.match(sources[2], /qrcode-generator@2\.0\.4\/dist\/qrcode\.js$/);
-    assert.match(sources[3], /medium-zoom@1\.1\.2\/dist\/medium-zoom\.min\.js$/);
-    assert.match(sources[4], /instant\.page@5\.2\.0\/instantpage\.js$/);
+    assert.match(sources[3], /instant\.page@5\.2\.0\/instantpage\.js$/);
     assert.equal(tagsWithSource[0].defer, "");
     assert.ok(!("defer" in tagsWithSource[1]), "theme entry stays a classic synchronous script");
-    assert.equal(tagsWithSource[4].type, "module");
+    assert.equal(tagsWithSource[2].defer, "");
+    assert.equal(tagsWithSource[3].type, "module");
+    assert.match(site.read(htmlPath), /medium-zoom@1\.1\.2\/dist\/medium-zoom\.min\.js/);
 
     const jsFiles = javascriptFiles(site);
     assert.equal(jsFiles.length, 2);

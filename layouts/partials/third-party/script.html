@@ -25,10 +25,6 @@
             {{ partial "third-party/utterances.html" . }}
         {{ end }}
 
-        {{ if .Site.Params.enableGitalk }}
-            {{ partial "third-party/gitalk.html" . }}
-        {{ end }}
-
         {{ if .Site.Params.enableGiscus }}
             {{ partial "third-party/giscus.html" . }}
         {{ end }}
@@ -49,5 +45,7 @@
 {{ end }}
 
 {{ partial "third-party/busuanzi.html" . }}
+
+{{ partial "third-party/deferred.html" . }}
 
 {{ partial "custom/script.html" . }}

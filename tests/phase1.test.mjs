@@ -80,10 +80,10 @@ test("legacy config still overrides every default path", () => {
             "https://cdn.jsdelivr.net/npm/lunr@2.3.9/lunr.min.js",
             scripts[1],
             "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js",
-            "https://cdn.jsdelivr.net/npm/medium-zoom@latest/dist/medium-zoom.min.js",
             "https://cdn.jsdelivr.net/npm/instant.page@5.1.0/instantpage.min.js",
         ]);
         assert.match(scripts[1], /^\/js\/meme\.min\.[0-9a-f]+\.js$/);
+        assert.ok(html.includes("medium-zoom@latest/dist/medium-zoom.min.js"));
     });
 });
 
@@ -92,18 +92,17 @@ test("default paths resolve from the manifest with exact versions", () => {
         const text = dependencyUrls(site).join("\n");
         for (const fragment of [
             "/npm/clipboard-polyfill@2.8.6/dist/clipboard-polyfill.min.js",
-            "/npm/instantsearch.js@2.10.5/dist/instantsearch.min.js",
-            "/npm/gitalk@1.8.0/dist/gitalk.min.js",
-            "/npm/gitalk@1.8.0/dist/gitalk.css",
+            "/npm/algoliasearch@5.68.0/dist/algoliasearch.umd.js",
+            "/npm/instantsearch.js@5.0.1/dist/instantsearch.production.min.js",
             "/npm/instant.page@5.2.0/instantpage.js",
             "/npm/katex@0.19.1/dist/katex.min.js",
             "/npm/katex@0.19.1/dist/katex.min.css",
             "/npm/katex@0.19.1/dist/contrib/mhchem.min.js",
             "/npm/katex@0.19.1/dist/contrib/auto-render.min.js",
             "/npm/lunr@2.3.9/lunr.min.js",
-            "/npm/mathjax@3.1.2/es5/tex-mml-chtml.js",
+            "/npm/mathjax@4.1.3/tex-mml-chtml.js",
             "/npm/medium-zoom@1.1.2/dist/medium-zoom.min.js",
-            "/npm/mermaid@8.8.3/dist/mermaid.min.js",
+            "/npm/mermaid@9.4.3/dist/mermaid.min.js",
             "/npm/qrcode-generator@2.0.4/dist/qrcode.js",
             "/npm/valine@1.4.14/dist/Valine.min.js",
             "https://giscus.app/client.js",
@@ -123,7 +122,7 @@ test("custom host, single override and complete service URLs are joined correctl
 [params.lib]
 host = "https://cdn.example.test/lib"
 [params.lib.path]
-gitalk_css = "/custom/gitalk.css"
+katex_css = "/custom/katex.css"
 giscus = "https://comments.example.test/giscus.js"
 utterances = "https://comments.example.test/utterances.js"
 busuanzi = "https://comments.example.test/busuanzi.js"
@@ -132,15 +131,14 @@ busuanzi = "https://comments.example.test/busuanzi.js"
     withSite({ config: readExampleConfig("en"), overrides }, (site) => {
         const urls = dependencyUrls(site);
         const text = urls.join("\n");
-        assert.ok(text.includes("https://cdn.example.test/lib/custom/gitalk.css"));
-        assert.ok(text.includes("https://cdn.example.test/lib/npm/gitalk@1.8.0/dist/gitalk.min.js"));
+        assert.ok(text.includes("https://cdn.example.test/lib/custom/katex.css"));
         assert.ok(text.includes("https://cdn.example.test/lib/npm/katex@0.19.1/dist/katex.min.js"));
         assert.ok(text.includes("https://comments.example.test/giscus.js"));
         assert.ok(text.includes("https://comments.example.test/utterances.js"));
         assert.ok(text.includes("https://comments.example.test/busuanzi.js"));
         assert.ok(!text.includes("cdn.jsdelivr.net"));
         assert.ok(!text.includes("cdn.example.test/libhttps://"));
-        assert.ok(!text.includes("cdn.example.test/lib/npm/gitalk@1.8.0/dist/gitalk.css"));
+        assert.ok(!text.includes("cdn.example.test/lib/npm/katex@0.19.1/dist/katex.min.css"));
     });
 });
 
@@ -156,8 +154,6 @@ katex = "js/katex.min.js"
 katex_css = "js/katex.min.css"
 katex_mhchem = "js/mhchem.min.js"
 katex_auto_render = "js/auto-render.min.js"
-gitalk = "js/gitalk.min.js"
-gitalk_css = "js/gitalk.css"
 `,
     ];
     withSite({ config: readExampleConfig("en"), overrides }, (site) => {
@@ -168,8 +164,6 @@ gitalk_css = "js/gitalk.css"
             "/js/katex.min.css",
             "/js/mhchem.min.js",
             "/js/auto-render.min.js",
-            "/js/gitalk.min.js",
-            "/js/gitalk.css",
         ]) {
             assert.ok(text.includes(local), `local path missing: ${local}`);
         }

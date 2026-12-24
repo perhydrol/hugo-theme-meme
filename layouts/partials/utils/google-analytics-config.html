@@ -1,0 +1,17 @@
+{{- /* Resolve whether the configured Google Analytics setup is a supported GA4 gtag. */ -}}
+{{- $params := .Site.Params -}}
+{{- $result := dict "emitted" false "id" "" "problem" "" -}}
+{{- if $params.enableGoogleAnalytics -}}
+    {{- $type := $params.trackingCodeType | default "" -}}
+    {{- $id := $params.trackingID | default "" -}}
+    {{- if hasPrefix $id "UA-" -}}
+        {{- $result = dict "emitted" false "id" "" "problem" "Universal Analytics trackingID values are no longer supported; set trackingCodeType = \"gtag\" and a GA4 G- measurement ID" -}}
+    {{- else if eq $type "analytics" -}}
+        {{- $result = dict "emitted" false "id" "" "problem" "the legacy analytics.js trackingCodeType was removed; use trackingCodeType = \"gtag\" with a GA4 G- measurement ID" -}}
+    {{- else if and (eq $type "gtag") (findRE `^G-[A-Za-z0-9]+$` $id) -}}
+        {{- $result = dict "emitted" true "id" $id "problem" "" -}}
+    {{- else -}}
+        {{- $result = dict "emitted" false "id" "" "problem" "Google Analytics requires trackingCodeType = \"gtag\" and a GA4 G- measurement ID; no request was sent" -}}
+    {{- end -}}
+{{- end -}}
+{{- return $result -}}

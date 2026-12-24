@@ -1,28 +1,16 @@
 {{- $src := partial "utils/lib.html" (dict "$" . "type" "mermaid") -}}
-
-<script src="{{ $src }}"></script>
-<script>
-    // Replace mermaid pre.code to div
-    Array.from(document.getElementsByClassName("language-mermaid")).forEach(
-        (el) => {
-            el.parentElement.outerHTML = `<div class="mermaid">${el.innerText}</div>`;
-        }
-    );
-    window.mermaidConfig = {
-        startOnLoad: true,
-        flowchart: {
-            useMaxWidth: false,
-            htmlLabels: true
-        },
-        theme: '{{ template "mermaid-theme" . }}'
-    };
-    mermaid.initialize(window.mermaidConfig);
-</script>
-
-{{- define "mermaid-theme" -}}
-    {{- $theme := .Site.Params.mermaidTheme | default "default" -}}
-    {{- if and .Site.Params.enableDarkMode (eq .Site.Params.defaultTheme "dark") -}}
-        {{- $theme = .Site.Params.mermaidThemeDark | default "dark" -}}
-    {{- end -}}
-    {{- $theme -}}
+{{- $integrity := partial "utils/lib-integrity.html" (dict "$" . "type" "mermaid" "url" $src) -}}
+{{- $themeLight := .Site.Params.mermaidTheme | default "default" -}}
+{{- $themeDark := .Site.Params.mermaidThemeDark | default "dark" -}}
+{{- $initialTheme := $themeLight -}}
+{{- if and .Site.Params.enableDarkMode (eq .Site.Params.defaultTheme "dark") -}}
+    {{- $initialTheme = $themeDark -}}
 {{- end -}}
+{{- $config := dict
+    "themeLight" $themeLight
+    "themeDark" $themeDark
+    "useCurrentTheme" (.Site.Params.enableDarkMode | default false)
+    "initialTheme" $initialTheme
+-}}
+<script src="{{ $src }}" defer{{ with $integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}></script>
+<script type="application/json" id="mermaid-config">{{ $config | jsonify | safeJS }}</script>

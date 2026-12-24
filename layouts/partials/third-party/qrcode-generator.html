@@ -1,13 +1,6 @@
 {{- $src := partial "utils/lib.html" (dict "$" . "type" "qrcode") -}}
+{{- $integrity := partial "utils/lib-integrity.html" (dict "$" . "type" "qrcode" "url" $src) -}}
+{{- $config := dict "data" .Permalink -}}
 
-<script src="{{ $src }}"></script>
-
-<script>
-    const typeNumber = 0;
-    const errorCorrectionLevel = 'L';
-    const qr = qrcode(typeNumber, errorCorrectionLevel);
-    qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
-    qr.addData({{ .Permalink | jsonify | safeJS }});
-    qr.make();
-    document.getElementById('qrcode-img').innerHTML = qr.createImgTag();
-</script>
+<script src="{{ $src }}" defer{{ with $integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}></script>
+<script type="application/json" id="qrcode-config">{{ $config | jsonify | safeJS }}</script>

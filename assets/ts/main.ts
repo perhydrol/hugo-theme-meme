@@ -6,10 +6,15 @@ import { initCopy } from "./copy";
 import { initDarkModeEarly, initDarkModeInteraction, type DarkModeController } from "./dark-mode";
 import { initForceHttps } from "./force-https";
 import { initHeader } from "./header";
+import { initKatex } from "./katex";
 import { delayTime, throttle } from "./lib/throttle";
 import { initLunrSearch } from "./lunr-search";
+import { initMathJax } from "./mathjax";
+import { initMermaid } from "./mermaid";
 import { initMultilingual } from "./multilingual";
 import { initNavToggle } from "./nav-toggle";
+import { initPostWidgets } from "./post-widgets";
+import { initThirdPartyDeferred } from "./third-party-deferred";
 
 // These flags are esbuild defines supplied by layouts/partials/script.html.
 // Disabled branches are removed at build time, so unused feature modules do
@@ -55,6 +60,26 @@ if (MEME_ENABLE_LUNR_SEARCH) {
 
 if (MEME_ENABLE_ALGOLIA_SEARCH) {
   initAlgoliaSearch(params.algolia);
+}
+
+if (MEME_ENABLE_KATEX) {
+  initKatex();
+}
+
+if (MEME_ENABLE_MATHJAX) {
+  initMathJax();
+}
+
+if (MEME_ENABLE_MERMAID) {
+  initMermaid();
+}
+
+if (MEME_ENABLE_MEDIUM_ZOOM || MEME_ENABLE_QRCODE) {
+  initPostWidgets();
+}
+
+if (MEME_ENABLE_DEFERRED_THIRD_PARTY) {
+  initThirdPartyDeferred();
 }
 
 // Compatibility surface for custom.js and site template overrides.

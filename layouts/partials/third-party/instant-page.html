@@ -1,3 +1,4 @@
 {{- $src := partial "utils/lib.html" (dict "$" . "type" "instantpage") -}}
+{{- $integrity := partial "utils/lib-integrity.html" (dict "$" . "type" "instantpage" "url" $src) -}}
 
-<script src="{{ $src }}" type="module" defer></script>
+<script src="{{ $src }}" type="module" defer{{ with $integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}></script>

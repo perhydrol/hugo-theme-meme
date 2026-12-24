@@ -1,0 +1,47 @@
+{{- if and .Site.Params.lazyLoadThirdParty (eq hugo.Environment "production") -}}
+    {{- $services := slice -}}
+    {{- $analytics := partial "utils/google-analytics-config.html" . -}}
+    {{- if $analytics.emitted -}}
+        {{- $services = $services | append (dict
+            "kind" "google-analytics"
+            "src" (printf "https://www.googletagmanager.com/gtag/js?id=%s" $analytics.id)
+            "id" $analytics.id
+        ) -}}
+    {{- end -}}
+    {{- if .Site.Params.yandexMetrikaId -}}
+        {{- $services = $services | append (dict
+            "kind" "yandex-metrika"
+            "src" "https://mc.yandex.ru/metrika/tag.js"
+            "id" .Site.Params.yandexMetrikaId
+        ) -}}
+    {{- end -}}
+    {{- if or .Site.Params.displayBusuanziPagePV .Site.Params.displayBusuanziSiteUVAndPV -}}
+        {{- $busuanziSrc := partial "utils/lib.html" (dict "$" . "type" "busuanzi") -}}
+        {{- $services = $services | append (dict
+            "kind" "busuanzi"
+            "src" $busuanziSrc
+        ) -}}
+    {{- end -}}
+    {{- if or .Site.Params.enableGoogleAutoAds .Site.Params.enableGoogleAdUnits -}}
+        {{- $services = $services | append (dict
+            "kind" "adsense"
+            "src" "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+            "client" (.Site.Params.googleAdClient | default "")
+            "autoAds" (.Site.Params.enableGoogleAutoAds | default false)
+            "adUnits" (.Site.Params.enableGoogleAdUnits | default false)
+        ) -}}
+    {{- end -}}
+    {{- if $services -}}
+        {{- $strings := dict
+            "loading" (i18n "thirdPartyLoading")
+            "failed" (i18n "thirdPartyLoadFailed")
+            "retry" (i18n "thirdPartyRetry")
+        -}}
+        {{- $config := dict "services" $services "strings" $strings -}}
+        <div class="third-party-deferred" id="third-party-deferred">
+            <button type="button" class="third-party-load-button" id="third-party-load-button">{{ i18n "thirdPartyLoad" }}</button>
+            <div class="third-party-status" id="third-party-status" role="status" hidden></div>
+        </div>
+        <script type="application/json" id="third-party-deferred-config">{{ $config | jsonify | safeJS }}</script>
+    {{- end -}}
+{{- end -}}

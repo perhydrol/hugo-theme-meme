@@ -2,49 +2,18 @@
 {{- $srcCSS := partial "utils/lib.html" (dict "$" . "type" "katex-css") -}}
 {{- $srcMhchem := partial "utils/lib.html" (dict "$" . "type" "katex-mhchem") -}}
 {{- $srcAutoRender := partial "utils/lib.html" (dict "$" . "type" "katex-auto-render") -}}
+{{- $integrity := partial "utils/lib-integrity.html" (dict "$" . "type" "katex" "url" $src) -}}
+{{- $integrityCSS := partial "utils/lib-integrity.html" (dict "$" . "type" "katex-css" "url" $srcCSS) -}}
+{{- $integrityMhchem := partial "utils/lib-integrity.html" (dict "$" . "type" "katex-mhchem" "url" $srcMhchem) -}}
+{{- $integrityAutoRender := partial "utils/lib-integrity.html" (dict "$" . "type" "katex-auto-render" "url" $srcAutoRender) -}}
+{{- $config := dict
+    "core" $src
+    "coreIntegrity" $integrity
+    "mhchem" $srcMhchem
+    "mhchemIntegrity" $integrityMhchem
+    "autoRender" $srcAutoRender
+    "autoRenderIntegrity" $integrityAutoRender
+-}}
 
-<link rel="stylesheet" href="{{ $srcCSS }}">
-<script>
-    if (typeof renderMathInElement === 'undefined') {
-        const getScript = (options) => {
-            const script = document.createElement('script');
-            script.defer = true;
-            script.crossOrigin = 'anonymous';
-            Object.keys(options).forEach((key) => {
-                script[key] = options[key];
-            });
-            document.body.appendChild(script);
-        };
-        getScript({
-            src: '{{ $src }}',
-            onload: () => {
-                getScript({
-                    src: '{{ $srcMhchem }}',
-                    onload: () => {
-                        getScript({
-                            src: '{{ $srcAutoRender }}',
-                            onload: () => {
-                                renderKaTex();
-                            }
-                        });
-                    }
-                });
-            }
-        });
-    } else {
-        renderKaTex();
-    }
-    function renderKaTex() {
-        renderMathInElement(
-            document.body,
-            {
-                delimiters: [
-                    {left: "$$", right: "$$", display: true},
-                    {left: "\\[", right: "\\]", display: true},
-                    {left: "$", right: "$", display: false},
-                    {left: "\\(", right: "\\)", display: false}
-                ]
-            }
-        );
-    }
-</script>
+<link rel="stylesheet" href="{{ $srcCSS }}"{{ with $integrityCSS }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}>
+<script type="application/json" id="katex-config">{{ $config | jsonify | safeJS }}</script>

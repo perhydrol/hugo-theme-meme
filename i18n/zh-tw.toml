@@ -211,3 +211,17 @@ other = "八"
 
 [9]
 other = "九"
+
+# Third-party loading status
+
+[thirdPartyLoad]
+other = "載入第三方內容"
+
+[thirdPartyLoading]
+other = "正在載入……"
+
+[thirdPartyLoadFailed]
+other = "第三方內容載入失敗，請檢查網路或內容封鎖器後重試。"
+
+[thirdPartyRetry]
+other = "重試"

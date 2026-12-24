@@ -26,6 +26,11 @@ declare module "@params" {
 
   export interface CommentsOptions {
     autoLoad: boolean;
+    strings: {
+      loading: string;
+      failed: string;
+      retry: string;
+    };
   }
 
   export interface CopyOptions {
@@ -34,6 +39,7 @@ declare module "@params" {
     errorText: string;
     autoHide: boolean;
     clipboardSource: string;
+    clipboardIntegrity: string;
   }
 
   export interface LunrSearchOptions {

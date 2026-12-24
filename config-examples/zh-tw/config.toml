@@ -603,6 +603,8 @@ uglyURLs = false
 
     # 直接加載評論，不需要手動點擊按鈕加載
     autoLoadComments = false
+    # 為 true 時為統計/廣告等提供互動後載入按鈕，觸發前不連線服務商
+    lazyLoadThirdParty = false
 
     ## Disqus
     enableDisqus = false
@@ -627,7 +629,8 @@ uglyURLs = false
     valineEmojiMaps = {}
     valineEnableQQ = false
     valineRequiredFields = []
-    # 說明：https://valine.js.org/
+    # 注意：Valine 依賴的 LeanCloud 將於 2027-01-12 停止服務；
+    # 僅為相容後端保留現有載入路徑，遷移與匯出見 docs/valine-migration.md。
 
     ## Utterances
     enableUtterances = false
@@ -638,47 +641,6 @@ uglyURLs = false
     utterancesLabel = ""
     # 說明：https://utteranc.es/
 
-    ## Gitalk
-    enableGitalk = false
-    gitalkClientID = "your_client_id"
-    gitalkClientSecret = "your_client_secret"
-    gitalkRepo = "your_repository"
-    gitalkOwner = "your_gitalk_owner"
-    gitalkAdmin = ["your_gitalk_admin"]
-
-    # 1. default (`location.href`)
-    # 2. pathname (`location.pathname`)
-    # 3. hash (hash_filepath)
-    # 4. custom:your_gitalk_id ("your_gitalk_id")
-    gitalkID = "pathname"
-
-    gitalkNumber = -1
-    gitalkLables = ["Gitalk"]
-
-    # 1. default (`document.title`)
-    # 2. custom:your_gitalk_title ("your_gitalk_title")
-    gitalkTitle = "default"
-
-    # 1. default (`location.href` + header.meta[description])
-    # 2. href (`location.href`)
-    # 3. custom:your_gitalk_body ("your_gitalk_body")
-    gitalkBody = "default"
-
-    # 1. default (`navigator.language || navigator.userLanguage`)
-    # 2. Support [en, zh-CN, zh-TW, es-ES, fr, ru, de, pl, ko, fa, ja]
-    gitalkLanguage = "zh-TW"
-
-    gitalkDistractionFreeMode = false
-    gitalkPerPage = 10
-    gitalkPagerDirection = "last"
-    gitalkCreateIssueManually = false
-    gitalkProxy = "https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token"
-    gitalkStaggerDelayBy = 150
-    gitalkAppearAnimation = "accordionVertical"
-    gitalkEnterAnimation = "accordionVertical"
-    gitalkLeaveAnimation = "accordionVertical"
-    gitalkEnableHotKey = true
-    # 說明：https://github.com/gitalk/gitalk
 
     ## Giscus
     enableGiscus = false
@@ -723,7 +685,7 @@ uglyURLs = false
 
     # 跟蹤程式碼的型別
     trackingCodeType = "gtag"
-    # 說明：gtag 或 analytics
+    # Note: 僅為 GA4 gtag；舊 analytics 分支會警告且不發請求
 
     trackingID = ""
 
@@ -1372,6 +1334,8 @@ uglyURLs = false
 
     # 是否開啟子資源完整性驗證
     enableSRI = false
+    # 可選：為可固定位元組的第三方腳本/樣式校驗 SRI；改寫 URL 時須提供摘要或 none
+    enableThirdPartySRI = false
     # 說明：開啟子資源完整性驗證後，該策略將使
     #      MemE 的 CSS 和 JS 在像谷歌翻譯這樣
     #      的第三方網站上被禁止。為了避免開啟後
@@ -1466,9 +1430,8 @@ uglyURLs = false
     [params.lib.path]
         # 可按資源類型鍵覆蓋單個資源（鍵名使用底線代替連字號）。例如：
         # clipboard = "/npm/clipboard-polyfill@2.8.6/dist/clipboard-polyfill.min.js"
-        # instantsearch = "/npm/instantsearch.js@2.10.5/dist/instantsearch.min.js"
-        # gitalk = "/npm/gitalk@1.8.0/dist/gitalk.min.js"
-        # gitalk_css = "/npm/gitalk@1.8.0/dist/gitalk.css"
+        # algoliasearch = "/npm/algoliasearch@5.68.0/dist/algoliasearch.umd.js"
+        # instantsearch = "/npm/instantsearch.js@5.0.1/dist/instantsearch.production.min.js"
         # instantpage = "/npm/instant.page@5.2.0/instantpage.js"
         # katex = "/npm/katex@0.19.1/dist/katex.min.js"
         # katex_css = "/npm/katex@0.19.1/dist/katex.min.css"
@@ -1478,9 +1441,9 @@ uglyURLs = false
         # lunr_tinyseg = "/npm/lunr-languages@1.24.0/tinyseg.js"
         # lunr_stemmer = "/npm/lunr-languages@1.24.0/min/lunr.stemmer.support.min.js"
         # lunr_lang = "/npm/lunr-languages@1.24.0/min/lunr.de.min.js"
-        # mathjax = "/npm/mathjax@3.1.2/es5/tex-mml-chtml.js"
+        # mathjax = "/npm/mathjax@4.1.3/tex-mml-chtml.js"
         # medium_zoom = "/npm/medium-zoom@1.1.2/dist/medium-zoom.min.js"
-        # mermaid = "/npm/mermaid@8.8.3/dist/mermaid.min.js"
+        # mermaid = "/npm/mermaid@9.4.3/dist/mermaid.min.js"
         # qrcode = "/npm/qrcode-generator@2.0.4/dist/qrcode.js"
         # valine = "/npm/valine@1.4.14/dist/Valine.min.js"
         # 完整的服務地址會整體替換，不與 host 拼接：

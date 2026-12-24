@@ -1,0 +1,63 @@
+{{- /* Resolve an optional Subresource Integrity digest for a third-party asset. */ -}}
+{{- $ := index . "$" -}}
+{{- $type := .type -}}
+{{- $lang := .lang | default "" -}}
+{{- $url := .url | default (partial "utils/lib.html" (dict "$" $ "type" $type "lang" $lang)) -}}
+{{- $result := "" -}}
+
+{{- if $.Site.Params.enableThirdPartySRI -}}
+    {{- $key := replace $type "-" "_" -}}
+    {{- $overrides := dict -}}
+    {{- with $.Site.Params.lib -}}
+        {{- with .integrity -}}
+            {{- $overrides = . -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $hasOverride := isset $overrides $key -}}
+    {{- $override := "" -}}
+    {{- if $hasOverride -}}
+        {{- $override = index $overrides $key | default "" -}}
+    {{- end -}}
+
+    {{- if eq $override "none" -}}
+        {{- $result = "" -}}
+    {{- else -}}
+        {{- $manifest := index (partial "utils/site-data.html" $) "dependencies" "meme" | default dict -}}
+        {{- $services := index $manifest "services" | default dict -}}
+        {{- $serviceTypes := slice "busuanzi" "utterances" "giscus" -}}
+        {{- $isService := or (isset $services $type) (in $serviceTypes $type) -}}
+        {{- if $isService -}}
+            {{- /* Service-managed URLs are not byte-pinned and stay outside this check. */ -}}
+            {{- $result = "" -}}
+        {{- else if $hasOverride -}}
+            {{- $result = $override -}}
+        {{- else -}}
+            {{- $defaultURL := partial "utils/lib.html" (dict "$" $ "type" $type "lang" $lang "default" true) -}}
+            {{- if ne $url $defaultURL -}}
+                {{- errorf "MemE lib-integrity.html: resource type %q resolves to a rewritten URL %q; set params.lib.integrity.%s to the matching digest or \"none\" when enableThirdPartySRI is true" $type $url $key -}}
+            {{- else -}}
+                {{- $path := (urls.Parse $url).Path -}}
+                {{- $table := index (partial "utils/site-data.html" $) "third_party_integrity" "meme" | default dict -}}
+                {{- $files := index $table "files" | default slice -}}
+                {{- $found := false -}}
+                {{- range $files -}}
+                    {{- if and (eq .type $type) (eq .path $path) (or (not (isset . "lang")) (eq (.lang | default "") $lang)) -}}
+                        {{- $found = true -}}
+                        {{- $result = .sha384 -}}
+                    {{- end -}}
+                {{- end -}}
+                {{- if not $found -}}
+                    {{- errorf "MemE lib-integrity.html: missing integrity entry for resource type %q path %q in data/third_party_integrity.toml" $type $path -}}
+                {{- end -}}
+            {{- end -}}
+        {{- end -}}
+
+        {{- if $result -}}
+            {{- if not (findRE `^sha(?:256|384|512)-[A-Za-z0-9+/]+=*$` $result) -}}
+                {{- errorf "MemE lib-integrity.html: invalid integrity digest for resource type %q" $type -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+
+{{- return $result -}}

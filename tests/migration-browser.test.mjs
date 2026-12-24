@@ -1241,6 +1241,21 @@ test("B: clipboard-polyfill fallback succeeds and its load failure stays contain
   );
 });
 
+const algoliasearchStub = `
+window.__algoliaClient = null;
+window.algoliasearch = {
+    algoliasearch(appId, apiKey) {
+        window.__algoliaClient = { appId, apiKey };
+        return {
+            search() {
+                return Promise.resolve({ results: [] });
+            },
+            addAlgoliaAgent() {},
+        };
+    },
+};
+`;
+
 const instantsearchStub = `
 window.__algolia = {
     options: null,
@@ -1347,13 +1362,18 @@ test("C: Algolia renders success, one, empty and failure states with safe locali
     "/posts/lab-post/",
     async ({ page, pageErrors, consoleMessages, requests }) => {
       assert.equal(await page.evaluate(() => window.__algolia.started), 1);
-      assert.deepEqual(await page.evaluate(() => window.__algolia.options), {
+      assert.deepEqual(await page.evaluate(() => window.__algoliaClient), {
         appId: 'app-"quoted"-测试',
         apiKey: 'key-\\slash-"quote"',
-        indexName: "index-name",
       });
+      assert.equal(await page.evaluate(() => window.__algolia.options.indexName), "index-name");
       assert.ok(
-        requests.some((url) => url.includes("instantsearch.js@2.10.5/dist/instantsearch.min.js")),
+        requests.some((url) =>
+          url.includes("instantsearch.js@5.0.1/dist/instantsearch.production.min.js"),
+        ),
+      );
+      assert.ok(
+        requests.some((url) => url.includes("algoliasearch@5.68.0/dist/algoliasearch.umd.js")),
       );
       assert.ok(!requests.some((url) => url.includes("lunr@")));
       assert.ok(!requests.some((url) => url.endsWith("/search.json")));
@@ -1433,7 +1453,17 @@ test("C: Algolia renders success, one, empty and failure states with safe locali
         routes: [
           {
             pattern:
-              "https://cdn.jsdelivr.net/npm/instantsearch.js@2.10.5/dist/instantsearch.min.js",
+              "https://cdn.jsdelivr.net/npm/algoliasearch@5.68.0/dist/algoliasearch.umd.js",
+            handler: (route) =>
+              route.fulfill({
+                status: 200,
+                contentType: "text/javascript; charset=utf-8",
+                body: algoliasearchStub,
+              }),
+          },
+          {
+            pattern:
+              "https://cdn.jsdelivr.net/npm/instantsearch.js@5.0.1/dist/instantsearch.production.min.js",
             handler: (route) =>
               route.fulfill({
                 status: 200,
@@ -1498,7 +1528,17 @@ algoliaIndexName = "double-index"
         routes: [
           {
             pattern:
-              "https://cdn.jsdelivr.net/npm/instantsearch.js@2.10.5/dist/instantsearch.min.js",
+              "https://cdn.jsdelivr.net/npm/algoliasearch@5.68.0/dist/algoliasearch.umd.js",
+            handler: (route) =>
+              route.fulfill({
+                status: 200,
+                contentType: "text/javascript; charset=utf-8",
+                body: algoliasearchStub,
+              }),
+          },
+          {
+            pattern:
+              "https://cdn.jsdelivr.net/npm/instantsearch.js@5.0.1/dist/instantsearch.production.min.js",
             handler: (route) =>
               route.fulfill({
                 status: 200,

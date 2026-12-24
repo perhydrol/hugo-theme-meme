@@ -212,3 +212,17 @@ other = "8"
 [9]
 other = "9"
 
+
+# Third-party loading status
+
+[thirdPartyLoad]
+other = "Load third-party content"
+
+[thirdPartyLoading]
+other = "Loading..."
+
+[thirdPartyLoadFailed]
+other = "Third-party content could not be loaded. Check your connection or content blocker and try again."
+
+[thirdPartyRetry]
+other = "Retry"

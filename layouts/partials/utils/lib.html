@@ -3,10 +3,13 @@
 {{- $lang := .lang | default "" -}}
 
 {{- $lib := $.Site.Params.lib | default dict -}}
-{{- $host := $lib.host | default "https://cdn.jsdelivr.net" -}}
+{{- $useDefaults := .default | default false -}}
+{{- $host := cond $useDefaults "https://cdn.jsdelivr.net" ($lib.host | default "https://cdn.jsdelivr.net") -}}
 {{- $overrides := dict -}}
-{{- with $lib.path -}}
-    {{- $overrides = . -}}
+{{- if not $useDefaults -}}
+    {{- with $lib.path -}}
+        {{- $overrides = . -}}
+    {{- end -}}
 {{- end -}}
 {{- $key := replace $type "-" "_" -}}
 

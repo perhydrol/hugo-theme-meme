@@ -1,3 +1,7 @@
-{{- $src := partial "utils/lib.html" (dict "$" . "type" "instantsearch") -}}
+{{- $algoliaSrc := partial "utils/lib.html" (dict "$" . "type" "algoliasearch") -}}
+{{- $instantSrc := partial "utils/lib.html" (dict "$" . "type" "instantsearch") -}}
 
-{{- return (slice $src) -}}
+{{- return (slice
+    (dict "url" $algoliaSrc "type" "algoliasearch" "lang" "")
+    (dict "url" $instantSrc "type" "instantsearch" "lang" "")
+) -}}

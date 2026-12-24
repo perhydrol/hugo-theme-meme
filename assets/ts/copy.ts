@@ -1,4 +1,5 @@
 import { onDomReady } from "./lib/dom";
+import { loadExternalScript } from "./lib/third-party";
 
 export interface CopyOptions {
   copyText: string;
@@ -6,6 +7,7 @@ export interface CopyOptions {
   errorText: string;
   autoHide: boolean;
   clipboardSource: string;
+  clipboardIntegrity: string;
 }
 
 export function initCopy(options: CopyOptions): void {
@@ -26,29 +28,22 @@ export function initCopy(options: CopyOptions): void {
       return;
     }
 
-    const script = document.createElement("script");
-    script.src = options.clipboardSource;
-    script.defer = true;
-    script.addEventListener(
-      "load",
-      () => {
+    loadExternalScript({
+      src: options.clipboardSource,
+      integrity: options.clipboardIntegrity,
+      crossOrigin: "anonymous",
+    })
+      .then(() => {
         const fallbackClipboard = window.clipboard;
         if (fallbackClipboard !== undefined) {
           addCopyButtons(fallbackClipboard, options);
         } else {
           console.error("clipboard-polyfill loaded without a clipboard object");
         }
-      },
-      { once: true },
-    );
-    script.addEventListener(
-      "error",
-      () => {
-        console.error("Could not load the clipboard fallback script");
-      },
-      { once: true },
-    );
-    document.head.appendChild(script);
+      })
+      .catch((error: unknown) => {
+        console.error("Could not load the clipboard fallback script", error);
+      });
   });
 }
 

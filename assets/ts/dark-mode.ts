@@ -4,6 +4,7 @@
 // https://twitter.com/ChromeDevTools/status/1197175265643745282
 
 import { onDomReady } from "./lib/dom";
+import { redrawMermaid } from "./lib/mermaid";
 
 export interface DarkModeOptions {
   overrideSystemPreferences: boolean;
@@ -160,29 +161,7 @@ export function initDarkModeEarly(options: DarkModeOptions): DarkModeController 
       changeGiscusTheme(isDark ? options.giscusThemeDark : options.giscusTheme);
     }
 
-    // Mermaid 8 publishes its configuration as a top-level const in the
-    // stock template. The migrated template also sets window.mermaidConfig;
-    // the bare-name fallback keeps site overrides written in the old shape.
-    const mermaidConfiguration =
-      window.mermaidConfig ?? (typeof mermaidConfig === "undefined" ? undefined : mermaidConfig);
-    if (mermaidConfiguration !== undefined) {
-      const diagrams = document.querySelectorAll<HTMLElement>(".mermaid");
-      diagrams.forEach((diagram) => {
-        if (diagram.getAttribute("data-processed")) {
-          diagram.removeAttribute("data-processed");
-          diagram.innerHTML = diagram.getAttribute("data-graph") ?? "";
-        } else {
-          diagram.setAttribute("data-graph", diagram.textContent ?? "");
-        }
-      });
-
-      mermaidConfiguration.theme = isDark ? options.mermaidThemeDark : options.mermaidTheme;
-      const mermaidApi = window.mermaid;
-      if (mermaidApi !== undefined) {
-        mermaidApi.initialize(mermaidConfiguration);
-        mermaidApi.init();
-      }
-    }
+    redrawMermaid(isDark ? options.mermaidThemeDark : options.mermaidTheme);
   }
 
   // Apply the initial preference synchronously. No DOMContentLoaded wait here.

@@ -1,61 +1,30 @@
 {{- $src := partial "utils/lib.html" (dict "$" . "type" "giscus") -}}
-
-<script>
-    function loadComments() {
-        (function() {
-            const giscus = document.getElementById('giscus');
-            if (!giscus) return;
-            const script = document.createElement('script');
-
-            script.src = '{{ $src }}';
-            script.dataset.repo = '{{ .Site.Params.giscusRepo }}';
-            script.dataset.repoId = '{{ .Site.Params.giscusRepoId }}';
-            script.dataset.category = '{{ .Site.Params.giscusCategory }}';
-            script.dataset.categoryId = '{{ .Site.Params.giscusCategoryId }}';
-            script.dataset.mapping = '{{ .Site.Params.giscusMapping }}';
-
-            {{ if .Site.Params.giscusStrict }}
-                script.dataset.strict = '1';
-            {{ else }}
-                script.dataset.strict = '0';
-            {{ end }}
-            {{ if .Site.Params.giscusReactionsEnabled }}
-                script.dataset.reactionsEnabled = '1';
-            {{ else }}
-                script.dataset.reactionsEnabled = '0';
-            {{ end }}
-            {{ if .Site.Params.giscusEmitMetaData }}
-                script.dataset.emitMetadata = '1';
-            {{ else }}
-                script.dataset.emitMetadata = '0';
-            {{ end }}
-
-            script.dataset.inputPosition = '{{ .Site.Params.giscusInputPosition }}';
-            {{ template "giscus-theme" . }}
-            script.dataset.lang = '{{ .Site.Params.giscusLang }}';
-            script.dataset.loading = 'lazy';
-            script.crossOrigin = 'anonymous';
-            script.async = true;
-
-            giscus.appendChild(script);
-        })();
-    }
-</script>
-
-{{- define "giscus-theme" -}}
-    {{- $theme := .Site.Params.giscusTheme | default "light" -}}
-    {{- if and .Site.Params.enableDarkMode (eq .Site.Params.defaultTheme "dark") -}}
-        {{- $theme = .Site.Params.giscusThemeDark | default "dark" -}}
-    {{- end -}}
-
-    {{- if .Site.Params.enableDarkMode -}}
-        const isDark = getCurrentTheme() === 'dark';
-        if (isDark) {
-            script.dataset.theme = '{{ .Site.Params.giscusThemeDark | default "dark" }}';
-        } else {
-            script.dataset.theme = '{{ .Site.Params.giscusTheme | default "light" }}';
-        }
-    {{- else -}}
-        script.dataset.theme = '{{ $theme }}';
-    {{- end -}}
+{{- $themeLight := .Site.Params.giscusTheme | default "light" -}}
+{{- $themeDark := .Site.Params.giscusThemeDark | default "dark" -}}
+{{- $initialTheme := $themeLight -}}
+{{- if and .Site.Params.enableDarkMode (eq .Site.Params.defaultTheme "dark") -}}
+    {{- $initialTheme = $themeDark -}}
 {{- end -}}
+{{- $dataset := dict
+    "repo" (.Site.Params.giscusRepo | default "")
+    "repoId" (.Site.Params.giscusRepoId | default "")
+    "category" (.Site.Params.giscusCategory | default "")
+    "categoryId" (.Site.Params.giscusCategoryId | default "")
+    "mapping" (.Site.Params.giscusMapping | default "pathname")
+    "strict" (cond (.Site.Params.giscusStrict | default false) "1" "0")
+    "reactionsEnabled" (cond (.Site.Params.giscusReactionsEnabled | default true) "1" "0")
+    "emitMetadata" (cond (.Site.Params.giscusEmitMetaData | default false) "1" "0")
+    "inputPosition" (.Site.Params.giscusInputPosition | default "top")
+    "lang" (.Site.Params.giscusLang | default "en")
+    "loading" "lazy"
+-}}
+{{- $config := dict
+    "provider" "giscus"
+    "src" $src
+    "dataset" $dataset
+    "useCurrentTheme" (.Site.Params.enableDarkMode | default false)
+    "themeLight" $themeLight
+    "themeDark" $themeDark
+    "initialTheme" $initialTheme
+-}}
+<script type="application/json" data-meme-comments="giscus">{{ $config | jsonify | safeJS }}</script>

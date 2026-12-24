@@ -10,6 +10,12 @@
 {{- $algoliaSearch := .Site.Params.enableAlgoliaSearch | default false -}}
 {{- $enableUtterances := and .Site.Params.enableUtterances (eq hugo.Environment "production") | default false -}}
 {{- $enableGiscus := and .Site.Params.enableGiscus (eq hugo.Environment "production") | default false -}}
+{{- $katex := .Params.katex | default .Site.Params.enableKaTeX | default false -}}
+{{- $mathjax := .Params.mathjax | default .Site.Params.enableMathJax | default false -}}
+{{- $mermaid := .Params.mermaid | default .Site.Params.enableMermaid | default false -}}
+{{- $mediumZoom := .Site.Params.enableMediumZoom | default false -}}
+{{- $qrcode := and .Site.Params.enablePostShare (in (.Site.Params.postShareItems | default (slice "facebook" "mastodon" "fediverse" "x")) "qrcode") | default false -}}
+{{- $deferredThirdParty := and .Site.Params.lazyLoadThirdParty (eq hugo.Environment "production") | default false -}}
 
 {{- $defines := dict
     "MEME_ENABLE_FORCE_HTTPS" (printf "%t" $forceHttps)
@@ -22,6 +28,12 @@
     "MEME_ENABLE_COMMENTS" (printf "%t" $comments)
     "MEME_ENABLE_LUNR_SEARCH" (printf "%t" $lunrSearch)
     "MEME_ENABLE_ALGOLIA_SEARCH" (printf "%t" $algoliaSearch)
+    "MEME_ENABLE_KATEX" (printf "%t" $katex)
+    "MEME_ENABLE_MATHJAX" (printf "%t" $mathjax)
+    "MEME_ENABLE_MERMAID" (printf "%t" $mermaid)
+    "MEME_ENABLE_MEDIUM_ZOOM" (printf "%t" $mediumZoom)
+    "MEME_ENABLE_QRCODE" (printf "%t" $qrcode)
+    "MEME_ENABLE_DEFERRED_THIRD_PARTY" (printf "%t" $deferredThirdParty)
 -}}
 
 {{- /* Only send the values consumed by enabled modules. No full site params object. */ -}}
@@ -57,18 +69,27 @@
 
 {{- if $copy -}}
     {{- $clipboardSource := partial "utils/lib.html" (dict "$" . "type" "clipboard") -}}
+    {{- $clipboardIntegrity := partial "utils/lib-integrity.html" (dict "$" . "type" "clipboard" "url" $clipboardSource) -}}
     {{- $copyParams := dict
         "copyText" (i18n "copy")
         "copiedText" (i18n "copied")
         "errorText" "Error"
         "autoHide" (.Site.Params.enableCopyAutoHide | default false)
         "clipboardSource" $clipboardSource
+        "clipboardIntegrity" $clipboardIntegrity
     -}}
     {{- $params = merge $params (dict "copy" $copyParams) -}}
 {{- end -}}
 
 {{- if $comments -}}
-    {{- $commentsParams := dict "autoLoad" (.Site.Params.autoLoadComments | default false) -}}
+    {{- $commentsParams := dict
+        "autoLoad" (.Site.Params.autoLoadComments | default false)
+        "strings" (dict
+            "loading" (i18n "thirdPartyLoading")
+            "failed" (i18n "thirdPartyLoadFailed")
+            "retry" (i18n "thirdPartyRetry")
+        )
+    -}}
     {{- $params = merge $params (dict "comments" $commentsParams) -}}
 {{- end -}}
 
@@ -107,13 +128,18 @@
 {{- /* External libraries keep their deferred, ordered classic-script loading. */ -}}
 {{- $externalScripts := slice -}}
 {{- if $lunrSearch -}}
-    {{- $externalScripts = union $externalScripts (partial "third-party/lunr-search.html" .) -}}
+    {{- range partial "third-party/lunr-search.html" . -}}
+        {{- $externalScripts = $externalScripts | append . -}}
+    {{- end -}}
 {{- end -}}
 {{- if $algoliaSearch -}}
-    {{- $externalScripts = union $externalScripts (partial "third-party/algolia-search.html" .) -}}
+    {{- range partial "third-party/algolia-search.html" . -}}
+        {{- $externalScripts = $externalScripts | append . -}}
+    {{- end -}}
 {{- end -}}
 {{- range $externalScripts -}}
-    <script src="{{ . }}" defer></script>
+    {{- $integrity := partial "utils/lib-integrity.html" (dict "$" $ "type" .type "lang" .lang "url" .url) -}}
+    <script src="{{ .url }}" defer{{ with $integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}></script>
 {{- end -}}
 
 {{- $buildPath := strings.TrimPrefix "/" (printf "%s/js/meme.build.js" .Site.LanguagePrefix) -}}

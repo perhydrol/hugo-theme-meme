@@ -9,6 +9,12 @@ declare const MEME_ENABLE_COPY: boolean;
 declare const MEME_ENABLE_COMMENTS: boolean;
 declare const MEME_ENABLE_LUNR_SEARCH: boolean;
 declare const MEME_ENABLE_ALGOLIA_SEARCH: boolean;
+declare const MEME_ENABLE_KATEX: boolean;
+declare const MEME_ENABLE_MATHJAX: boolean;
+declare const MEME_ENABLE_MERMAID: boolean;
+declare const MEME_ENABLE_MEDIUM_ZOOM: boolean;
+declare const MEME_ENABLE_QRCODE: boolean;
+declare const MEME_ENABLE_DEFERRED_THIRD_PARTY: boolean;
 
 /** The small clipboard surface shared by the native API and clipboard-polyfill. */
 interface MemeClipboard {
@@ -51,7 +57,8 @@ interface MermaidConfiguration {
 
 interface MermaidApi {
   initialize(config: MermaidConfiguration): void;
-  init(): void;
+  init(): unknown;
+  run?(): unknown;
 }
 
 interface Window {
@@ -98,13 +105,13 @@ interface InstantSearchWidget {
 }
 
 interface InstantSearchInstance {
+  addWidgets?(widgets: InstantSearchWidget[]): void;
   addWidget(widget: InstantSearchWidget): void;
   start(): unknown;
 }
 
 interface InstantSearchOptions {
-  appId: string;
-  apiKey: string;
+  searchClient: unknown;
   indexName: string;
 }
 

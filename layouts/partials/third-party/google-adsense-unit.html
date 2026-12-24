@@ -21,6 +21,8 @@
     data-ad-client="{{ .Site.Params.googleAdClient }}"
     data-ad-slot="{{ .Site.Params.googleAdSlotAutoRelaxed }}"></ins>
 {{- end }}
+{{- if not .Site.Params.lazyLoadThirdParty }}
 <script>
     (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+{{- end }}
