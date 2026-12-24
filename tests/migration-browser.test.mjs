@@ -1452,8 +1452,7 @@ test("C: Algolia renders success, one, empty and failure states with safe locali
         colorScheme: "light",
         routes: [
           {
-            pattern:
-              "https://cdn.jsdelivr.net/npm/algoliasearch@5.68.0/dist/algoliasearch.umd.js",
+            pattern: "https://cdn.jsdelivr.net/npm/algoliasearch@5.68.0/dist/algoliasearch.umd.js",
             handler: (route) =>
               route.fulfill({
                 status: 200,
@@ -1527,8 +1526,7 @@ algoliaIndexName = "double-index"
         initScripts: [observeLunr],
         routes: [
           {
-            pattern:
-              "https://cdn.jsdelivr.net/npm/algoliasearch@5.68.0/dist/algoliasearch.umd.js",
+            pattern: "https://cdn.jsdelivr.net/npm/algoliasearch@5.68.0/dist/algoliasearch.umd.js",
             handler: (route) =>
               route.fulfill({
                 status: 200,

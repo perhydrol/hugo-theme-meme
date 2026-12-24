@@ -47,8 +47,7 @@ function resolveTheme(config: Record<string, unknown>): string {
   if (!boolValue(config, "useCurrentTheme")) {
     return initial;
   }
-  const current =
-    typeof window.getCurrentTheme === "function" ? window.getCurrentTheme() : initial;
+  const current = typeof window.getCurrentTheme === "function" ? window.getCurrentTheme() : initial;
   if (current === "dark") {
     return stringValue(config, "themeDark", "dark");
   }
@@ -142,9 +141,7 @@ const loadValine: ProviderLoader = async (config) => {
   }
   const pathValue = stringValue(config, "path");
   const resolvedPath =
-    pathValue === "" || pathValue === "location.pathname"
-      ? window.location.pathname
-      : pathValue;
+    pathValue === "" || pathValue === "location.pathname" ? window.location.pathname : pathValue;
   const valine = new ValineConstructor({
     el: stringValue(config, "el", "#vcomments"),
     appId: stringValue(config, "appId"),

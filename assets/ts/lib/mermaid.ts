@@ -10,9 +10,7 @@ function resolveMermaidTheme(options: MermaidThemeOptions): string {
     return options.initialTheme;
   }
   const current =
-    typeof window.getCurrentTheme === "function"
-      ? window.getCurrentTheme()
-      : options.initialTheme;
+    typeof window.getCurrentTheme === "function" ? window.getCurrentTheme() : options.initialTheme;
   return current === "dark" ? options.themeDark : options.themeLight;
 }
 
@@ -112,12 +110,10 @@ export function initMermaidPage(): void {
   }
   const record = parsed as Record<string, unknown>;
   const options: MermaidThemeOptions = {
-    themeLight:
-      typeof record.themeLight === "string" ? record.themeLight : "default",
+    themeLight: typeof record.themeLight === "string" ? record.themeLight : "default",
     themeDark: typeof record.themeDark === "string" ? record.themeDark : "dark",
     useCurrentTheme: record.useCurrentTheme === true,
-    initialTheme:
-      typeof record.initialTheme === "string" ? record.initialTheme : "default",
+    initialTheme: typeof record.initialTheme === "string" ? record.initialTheme : "default",
   };
 
   prepareMermaidDiagrams();

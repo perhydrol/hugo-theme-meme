@@ -82,7 +82,8 @@ export function initAlgoliaSearch(options: AlgoliaSearchOptions): void {
       },
       {
         render(widgetOptions) {
-          const term = typeof widgetOptions.state.query === "string" ? widgetOptions.state.query : "";
+          const term =
+            typeof widgetOptions.state.query === "string" ? widgetOptions.state.query : "";
           if (term === "") {
             return;
           }

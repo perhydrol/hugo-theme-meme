@@ -11,14 +11,24 @@ interface KatexConfig {
 }
 
 interface RenderMathInElement {
-  (element: HTMLElement, options: { delimiters: Array<{ left: string; right: string; display: boolean }> }): void;
+  (
+    element: HTMLElement,
+    options: { delimiters: Array<{ left: string; right: string; display: boolean }> },
+  ): void;
 }
 
 function readKatexConfig(value: unknown): KatexConfig | null {
   if (!isRecord(value)) {
     return null;
   }
-  const fields = ["core", "coreIntegrity", "mhchem", "mhchemIntegrity", "autoRender", "autoRenderIntegrity"] as const;
+  const fields = [
+    "core",
+    "coreIntegrity",
+    "mhchem",
+    "mhchemIntegrity",
+    "autoRender",
+    "autoRenderIntegrity",
+  ] as const;
   const result: Record<string, string> = {};
   for (const field of fields) {
     const fieldValue = value[field];
