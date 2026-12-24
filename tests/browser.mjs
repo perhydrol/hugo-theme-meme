@@ -21,7 +21,7 @@ const MIME = {
     ".txt": "text/plain; charset=utf-8",
 };
 
-export function serve(publicDir, { basePath = "/", port = 0 } = {}) {
+export function serve(publicDir, { basePath = "/", port = 0, headers = {} } = {}) {
     const mount = `/${basePath.replace(/^\/+|\/+$/g, "")}`;
     const server = http.createServer((request, response) => {
         let pathname;
@@ -55,6 +55,7 @@ export function serve(publicDir, { basePath = "/", port = 0 } = {}) {
         response.writeHead(200, {
             "content-type": MIME[path.extname(filename)] || "application/octet-stream",
             "cache-control": "no-store",
+            ...headers,
         });
         fs.createReadStream(filename).pipe(response);
     });

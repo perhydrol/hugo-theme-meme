@@ -16,7 +16,7 @@
 - Chrome / Chromium（通过 `playwright-core@1.66.1` 驱动）
   - 本次验证使用 Google Chrome `159.0.8154.113`（Windows 10 IoT Enterprise LTSC，10.0.19044，64 位）
   - 默认自动探测系统 Chrome/Edge，也可以设置 `CHROME_BIN`
-- 网络：依赖 CDN 的用例需要访问 jsDelivr；部分测试会屏蔽 Google Fonts 以免等待外部字体。Algolia 与 Fediverse 发布均使用受控替身，不调用真实付费服务，也不向真实实例发布内容。
+- 网络：依赖 CDN 的用例需要访问 jsDelivr；第三方治理用例首次运行会从 npm registry 下载固定版本测试包到 `tests/.cache/packages`，之后离线复用；部分测试会屏蔽 Google Fonts 以免等待外部字体。Algolia 与 Fediverse 发布均使用受控替身，不调用真实付费服务，也不向真实实例发布内容。
 - 维护者工具链在仓库根目录由 pnpm 管理；测试包保留自己的 `package-lock.json`，由 npm 安装 `playwright-core` 与 `jsqr`，两个目录不混用包管理器。
 
 ## 运行
@@ -90,6 +90,16 @@ npm test                # 全部
   - 弃用守卫同时识别 Hugo 的 `Dart Sass:` 警告前缀与原始 `DEPRECATED`/`DEPRECATION WARNING` 文本；方式与 `migrationCases()` 按名称取样，不依赖数组顺序
   - 修改站点 `_custom.scss` 后正常指纹重建并替换旧内容；多语言子路径下 `en`/`de` 样式隔离，字体路径带子路径，CSS 指纹与 SRI 摘要匹配最终字节
   - 主题源码保护检查：不存在 `@import`，也不存在 `calc()` 内 Sass 插值
+- **第三方服务治理与安全**（`governance.test.mjs`、`governance-browser.test.mjs`）
+  - Gitalk：启用时每次构建警告一次且不输出任何密钥/模板/容器，直接请求旧资源类型在构建期失败；其他评论服务继续工作
+  - Valine：保留兼容加载入口，启用时每次构建警告一次且不记录凭据值；评论自动/手动加载只初始化一次，失败显示提示并只重试失败服务
+  - Google Analytics：只接受合法 GA4 `gtag` + `G-*`，旧 `analytics` 分支或 `UA-*` 只告警迁移且不请求；每页只配置一次
+  - 延迟模式：`lazyLoadThirdParty = true` 时触发前不输出服务脚本/预连接/像素、不连接服务商；点击后只初始化一次，失败显示提示并只重试失败服务
+  - 仅同源示例：`config-examples/same-origin` 冷加载、滚动、主题切换、复制、搜索与分享全程零外部请求尝试；启用 Service Worker 的二次访问同样零外部请求；本地 KaTeX 字体与主题 WOFF2 正常请求且无同源 404
+  - SRI：清单与 `data/third_party_integrity.toml` 自洽；静态标签和动态加载器均校验跨域匿名脚本；错误摘要与缺少 CORS 的资源被浏览器拒绝且不绕过；改写 URL 必须显式提供摘要或 `"none"`；修改清单版本但未更新摘要时构建失败
+  - CSP：测试服务器下发仅同源强制策略后，主题、搜索、KaTeX 与主题切换仍正常；带引号、尖括号和非 ASCII 字符的标题、搜索结果与 Mermaid 源码保持文本节点而非 HTML
+  - 构建期 Fediverse：站点 `data/fediverse_instances.toml` 的本地实例列表优先于远程请求
+  - 真实固定包集成：`mathjax@4.1.3`（含本地 `@mathjax/mathjax-newcm-font@4.1.3`、`@mathjax/mathjax-mhchem-font-extension@4.1.3`）渲染行内/独立/AMS/mhchem/长公式并保持同源；缺少本地字体包时报告失败、保留原始 TeX 且不回落公共 CDN；`mermaid@9.4.3` 渲染多图、保存源码并在主题切换后重绘；`algoliasearch@5.68.0` + `instantsearch.js@5.0.1` 使用受限搜索 Key 完成查询与结果渲染
 - **TypeScript 迁移行为**（`migration-browser.test.mjs`）
   - A：共享 `throttle` 的首调用/尾调用及回调上下文、连续滚动、页头自动隐藏、返回顶部、单次菜单切换、resize/滚动收起、多语言悬停与跳转、单语言无切换器、仅生产且同主机强制 HTTPS、缺失目标节点、404 无脚本
   - B：首屏偏好设置早于 `DOMContentLoaded`、系统/用户/强制覆盖、三态循环、meta 颜色、同源多标签 `storage` 同步、Giscus/Utterances `postMessage` 主题、Mermaid 配置可见与重绘、评论自动/手动单次加载、无提供方、脚本失败、代码块/行号表复制、自动隐藏、原生成功与拒绝、polyfill 成功与失败、带引号/换行/中文/模板插值文案
@@ -130,3 +140,13 @@ npm test                # 全部
 - 负向验证：临时硬编码代码内边距后 `SCSS arithmetic` 用例失败；临时把 `string.unquote` 改回全局 `unquote` 后弃用守卫失败（捕获 `DEPRECATED [global-builtin]`）；均恢复后重跑通过
 - 检查结果：`pnpm typecheck`、`pnpm lint`、`pnpm format:check` 均退出码 0
 - 体积、样站矩阵、兼容例外与未验证项见 [Dart Sass 迁移交付报告](../docs/dart-sass-migration-handoff.md)
+
+## 第三方服务治理验证记录（2026-12-24）
+
+- 操作系统：Microsoft Windows 10 IoT 企业版 LTSC `10.0.19044`，64 位
+- Hugo：`v0.173.0-25edd77351ed79b7d1d576d192f449f2f7d6bd59 windows/amd64`；Dart Sass `2.3.0`
+- 浏览器：Google Chrome `159.0.8154.113`（headless，`playwright-core@1.66.1`）；未运行 Firefox、Safari 或 Chrome 90 等旧版本
+- 真实固定包：`mathjax@4.1.3` + `@mathjax/mathjax-newcm-font@4.1.3` + `@mathjax/mathjax-mhchem-font-extension@4.1.3`、`mermaid@9.4.3`、`algoliasearch@5.68.0`、`instantsearch.js@5.0.1`；Algolia 查询使用本地路由替身，不访问真实搜索服务，也不使用真实密钥
+- `npm test`：**105 / 105 通过**（54 条构建用例 + 51 条浏览器用例），`fail=0`、`skipped=0`；其中第三方治理用例 25 条（12 条构建 + 13 条浏览器）
+- 检查结果：`pnpm typecheck`、`pnpm lint`、`pnpm format:check` 均退出码 0
+- 未验证范围：Chrome 90 / Firefox 90 / Safari 15.0 真机、真实付费 Algolia 服务与真实密钥、Giscus/Utterances/Disqus/Valine/Remark42 线上后端；服务清单、迁移指南、CSP 示例与版本决定分别见 [第三方服务参考表](../docs/third-party-services.md)、[Valine 迁移指南](../docs/valine-migration.md)、[Gitalk 移除指南](../docs/gitalk-migration.md)、[CSP 示例](../docs/content-security-policy.md) 与 [升级决定记录](../docs/third-party-upgrade-decisions.md)
