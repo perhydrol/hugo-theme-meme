@@ -35,7 +35,10 @@
                 (dict "domain" "bookwyrm.social" "softwarename" "bookwyrm" "score" "100" "active_users_monthly" "1000")
                 (dict "domain" "diasp.org" "softwarename" "diaspora" "score" "100" "active_users_monthly" "1000")
         -}}
-        {{ if .Site.Params.fetchFediverseInstances -}}
+        {{- $localDomains := index (partial "utils/site-data.html" .) "fediverse_instances" "meme" "domains" | default slice -}}
+        {{ if $localDomains -}}
+            {{ $domains = sort $localDomains "domain" -}}
+        {{ else if .Site.Params.fetchFediverseInstances -}}
             {{ with try (resources.GetRemote "https://api.fediverse.observer/"  (dict
                 "method" "post"
                 "body" `{"query": "{nodes(softwarename: \"\"){softwarename domain score active_users_monthly}}"}`
