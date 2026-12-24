@@ -8,7 +8,7 @@ test("instant.page 5.2.0 uses its shipped entry as a single module script", () =
         const html = site.read("posts/lab-post/index.html");
         assert.match(
             html,
-            /<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/instant\.page@5\.2\.0\/instantpage\.js" type="module" defer><\/script>/,
+            /<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/instant\.page@5\.2\.0\/instantpage\.js" type="module" defer data-cfasync="false"><\/script>/,
         );
         assert.equal((html.match(/instant\.page@5\.2\.0\/instantpage\.js/g) ?? []).length, 1);
         assert.ok(!html.includes("instant.page@5.1.0"));
