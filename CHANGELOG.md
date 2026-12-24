@@ -1,3 +1,9 @@
+# Upgrade Notes
+
+## Front-end dependencies
+
+Default versions and paths for third-party front-end libraries now live in the theme's `data/dependencies.toml` (namespace `meme`). Existing `[params.lib.path]` entries copied from older example configs, including the default `lunr_lang` German override, still take precedence. To follow theme updates, remove the default paths you copied and keep only intentional customizations; MemE never rewrites site configuration. See the “Update MemE” section of the README files for details.
+
 # [5.0.0](https://github.com/reuixiy/hugo-theme-meme/compare/v4.5.0...v5.0.0) (2022-07-03)
 
 It’s been two years since our last release, the world has changed a lot. Still, we’re happy to announce that MemE 5.0.0 is out!

@@ -619,3 +619,171 @@ test("unsupported language and Chinese fall back to the default pipeline without
         }
     }
 });
+
+const combinedOverride = `defaultContentLanguage = "de"
+languageCode = "de"
+[params]
+mainSections = ["posts"]
+enableKaTeX = true
+enableInstantPage = true
+enableLunrSearch = true
+enablePostShare = true
+displayPostShare = true
+postShareItems = ["qrcode"]
+enableMediumZoom = false
+enableComments = false
+enableCopy = false
+enableAlgoliaSearch = false
+enableMathJax = false
+enableMermaid = false
+`;
+
+const combinedContent = {
+    "posts/combined.md": `---
+title: "Kombiniert"
+date: 2026-12-01
+---
+Inline $E=mc^2$ and chemistry $\\ce{H2O}$.
+
+Die Häuser stehen hier.
+
+<a id="next-link" href="/posts/next/">Weiter</a>
+`,
+    "posts/next.md": "---\ntitle: Next\ndate: 2026-12-01\n---\nNext page.\n",
+};
+
+test("all four modernized libraries work together on one enabled production site", async () => {
+    const site = buildSite({
+        config: readExampleConfig("en"),
+        overrides: [combinedOverride],
+        content: combinedContent,
+    });
+    let cleaned = false;
+    try {
+        const server = await serve(site.publicDir);
+        try {
+            const session = await openPage(browser, server.origin + "/posts/combined/", {
+                blockFonts: true,
+            });
+            try {
+                const { page, pageErrors, responses, requests } = session;
+                await page.waitForFunction(
+                    () => typeof window.katex === "object" && document.querySelectorAll(".katex").length >= 2,
+                    null,
+                    { timeout: 30000 },
+                );
+                await page.waitForFunction(
+                    () => {
+                        const img = document.querySelector("#qrcode-img img");
+                        return Boolean(img && img.complete && img.naturalWidth > 0);
+                    },
+                    null,
+                    { timeout: 15000 },
+                );
+                await page.waitForTimeout(300);
+                assert.deepEqual(pageErrors, []);
+                assert.equal(await page.evaluate(() => window.katex.version), "0.19.1");
+                assert.equal(await page.evaluate(() => typeof window.qrcode), "function");
+                assert.equal(
+                    await page.locator('script[type="module"][src*="instant.page"]').count(),
+                    1,
+                );
+                assert.ok(requests.some((url) => url.includes("qrcode-generator@2.0.4/dist/qrcode.js")));
+                assert.ok(requests.some((url) => url.includes("instant.page@5.2.0/instantpage.js")));
+                assert.ok(requests.some((url) => url.includes("katex@0.19.1/dist/katex.min.js")));
+                assert.deepEqual(
+                    responses.filter((response) => response.url.startsWith(server.origin) && response.status >= 400),
+                    [],
+                );
+
+                await page.addScriptTag({ path: jsQRPath });
+                const decoded = await decodeQrInPage(page);
+                assert.equal(decoded.data, decoded.canonical);
+
+                await page.hover("#next-link");
+                await page.waitForFunction(
+                    () =>
+                        [...document.querySelectorAll('link[rel="prefetch"]')].some((link) =>
+                            link.href.endsWith("/posts/next/"),
+                        ),
+                    null,
+                    { timeout: 3000 },
+                );
+                await page.waitForTimeout(600);
+                assert.ok(requests.includes(server.origin + "/posts/next/"));
+                assert.deepEqual(pageErrors, []);
+            } finally {
+                await session.context.close();
+            }
+        } finally {
+            await server.close();
+        }
+
+        const search = await runSearch(site, "Haus");
+        cleaned = true;
+        try {
+            assert.ok(search.results.some((result) => result.href === "/posts/combined/"));
+            assert.ok(!search.session.pageErrors.length);
+            const searchRequests = search.session.requests;
+            assert.ok(searchRequests.some((url) => url.includes("lunr-languages@1.24.0/min/lunr.de.min.js")));
+            assert.ok(searchRequests.some((url) => url.endsWith("/min/lunr.stemmer.support.min.js")));
+            assert.ok(searchRequests.some((url) => url.includes("instant.page@5.2.0/instantpage.js")));
+            assert.deepEqual(
+                search.session.responses.filter(
+                    (response) => response.url.startsWith(search.origin) && response.status >= 400,
+                ),
+                [],
+            );
+        } finally {
+            await finishSearch(search);
+        }
+    } finally {
+        if (!cleaned) site.cleanup();
+    }
+});
+
+test("all four features disabled loads no third-party library resources", async () => {
+    const site = buildSite({
+        config: readExampleConfig("en"),
+        overrides: [`
+[params]
+mainSections = ["posts"]
+enableKaTeX = false
+enableMathJax = false
+enableMermaid = false
+enableComments = false
+enableMediumZoom = false
+enableInstantPage = false
+enableLunrSearch = false
+enableAlgoliaSearch = false
+enableCopy = false
+enablePostShare = false
+displayBusuanziPagePV = false
+displayBusuanziSiteUVAndPV = false
+`],
+        content: {
+            "posts/plain.md": "---\ntitle: Plain\ndate: 2026-12-01\n---\nPlain text only.\n",
+        },
+    });
+    const server = await serve(site.publicDir);
+    try {
+        const session = await openPage(browser, server.origin + "/posts/plain/", { blockFonts: true });
+        try {
+            const { page, pageErrors, requests } = session;
+            await page.waitForTimeout(200);
+            assert.deepEqual(pageErrors, []);
+            assert.deepEqual(
+                requests.filter((url) =>
+                    /cdn\.jsdelivr\.net|giscus\.app|utteranc\.es|busuanzi\.ibruce|example\.test/.test(url),
+                ),
+                [],
+            );
+            assert.ok(!site.text().includes("cdn.jsdelivr.net/npm/"));
+        } finally {
+            await session.context.close();
+        }
+    } finally {
+        await server.close();
+        site.cleanup();
+    }
+});
