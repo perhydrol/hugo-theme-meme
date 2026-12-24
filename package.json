@@ -5,8 +5,8 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.browser.json --noEmit && tsc -p tsconfig.worker.json --noEmit",
     "lint": "oxlint assets/ts",
-    "format:check": "oxfmt --check assets/ts types tests/governance.test.mjs tests/governance-browser.test.mjs tests/migration.test.mjs tests/migration-browser.test.mjs tests/migration-report.mjs tests/scss.test.mjs tests/lib/migration-sites.mjs package.json tsconfig.base.json tsconfig.browser.json tsconfig.worker.json .oxlintrc.json",
-    "format": "oxfmt --write assets/ts types tests/governance.test.mjs tests/governance-browser.test.mjs tests/migration.test.mjs tests/migration-browser.test.mjs tests/migration-report.mjs tests/scss.test.mjs tests/lib/migration-sites.mjs package.json tsconfig.base.json tsconfig.browser.json tsconfig.worker.json .oxlintrc.json"
+    "format:check": "oxfmt --check assets/ts types tests/governance.test.mjs tests/governance-browser.test.mjs tests/migration.test.mjs tests/migration-browser.test.mjs tests/migration-report.mjs tests/scss.test.mjs tests/template-modernization.test.mjs tests/lib/migration-sites.mjs tests/lib/site.mjs tests/lib/template-baseline.mjs tests/lib/template-fixture.mjs package.json tsconfig.base.json tsconfig.browser.json tsconfig.worker.json .oxlintrc.json",
+    "format": "oxfmt --write assets/ts types tests/governance.test.mjs tests/governance-browser.test.mjs tests/migration.test.mjs tests/migration-browser.test.mjs tests/migration-report.mjs tests/scss.test.mjs tests/template-modernization.test.mjs tests/lib/migration-sites.mjs tests/lib/site.mjs tests/lib/template-baseline.mjs tests/lib/template-fixture.mjs package.json tsconfig.base.json tsconfig.browser.json tsconfig.worker.json .oxlintrc.json"
   },
   "devDependencies": {
     "oxfmt": "0.84.0",

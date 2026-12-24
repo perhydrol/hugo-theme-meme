@@ -91,6 +91,7 @@ export function createSite({
     data = {},
     layouts = {},
     extraFiles = {},
+    themePatches = null,
     baseURL = "http://127.0.0.1:1314/",
     environment = "production",
 } = {}) {
@@ -122,7 +123,36 @@ export function createSite({
 
     const themeLink = path.join(siteDir, "themes", "meme");
     fs.mkdirSync(path.dirname(themeLink), { recursive: true });
-    fs.symlinkSync(repoRoot, themeLink, process.platform === "win32" ? "junction" : "dir");
+    if (themePatches) {
+        fs.cpSync(repoRoot, themeLink, {
+            recursive: true,
+            filter(source) {
+                const relative = path.relative(repoRoot, source).replaceAll("\\", "/");
+                return !(
+                    relative === ".git" ||
+                    relative.startsWith(".git/") ||
+                    relative === "node_modules" ||
+                    relative.startsWith("node_modules/") ||
+                    relative === "tests" ||
+                    relative.startsWith("tests/") ||
+                    relative === "doc" ||
+                    relative.startsWith("doc/") ||
+                    relative === "docs" ||
+                    relative.startsWith("docs/")
+                );
+            },
+        });
+        for (const [relative, contents] of Object.entries(themePatches)) {
+            const target = path.join(themeLink, relative);
+            if (contents === null) {
+                fs.rmSync(target, { recursive: true, force: true });
+            } else {
+                writeFile(target, contents);
+            }
+        }
+    } else {
+        fs.symlinkSync(repoRoot, themeLink, process.platform === "win32" ? "junction" : "dir");
+    }
 
     if (!/^\s*theme\s*=/m.test(config)) {
         fs.appendFileSync(path.join(siteDir, "hugo.toml"), '\ntheme = "meme"\n');
