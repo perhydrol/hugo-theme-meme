@@ -32,9 +32,9 @@
         gitalk-css = "dist/gitalk.css"
 
 [meme.npm."instant.page"]
-    version = "5.1.0"
+    version = "5.2.0"
     [meme.npm."instant.page".assets]
-        instantpage = "instantpage.min.js"
+        instantpage = "instantpage.js"
 
 [meme.npm.katex]
     version = "0.19.1"

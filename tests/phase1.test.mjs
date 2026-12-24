@@ -95,7 +95,7 @@ test("default paths resolve from the manifest with exact versions", () => {
             "/npm/instantsearch.js@2.10.5/dist/instantsearch.min.js",
             "/npm/gitalk@1.8.0/dist/gitalk.min.js",
             "/npm/gitalk@1.8.0/dist/gitalk.css",
-            "/npm/instant.page@5.1.0/instantpage.min.js",
+            "/npm/instant.page@5.2.0/instantpage.js",
             "/npm/katex@0.19.1/dist/katex.min.js",
             "/npm/katex@0.19.1/dist/katex.min.css",
             "/npm/katex@0.19.1/dist/contrib/mhchem.min.js",

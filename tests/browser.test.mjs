@@ -177,3 +177,136 @@ katex_auto_render = "vendor/katex/contrib/auto-render.min.js"
         assert.ok(!katexRequests.some((url) => url.includes("jsdelivr")));
     });
 });
+
+const instantPageOverride = `[params]
+mainSections = ["posts"]
+enableInstantPage = true
+enableMediumZoom = false
+enableLunrSearch = false
+enableAlgoliaSearch = false
+enableComments = false
+enableCopy = false
+enableKaTeX = false
+enableMathJax = false
+enableMermaid = false
+enablePostShare = false
+`;
+
+const instantPageContent = `---
+title: "instant.page Lab"
+date: 2026-12-01
+---
+<a id="internal-link" href="/posts/target/">Internal link</a>
+
+<a id="query-link" href="/posts/target/?prefetch=no">Query link</a>
+
+<a id="external-link" href="https://example.org/external-target">External link</a>
+
+<a id="touch-link" href="/posts/touch-target/">Touch link</a>
+`;
+
+const instantPagePages = {
+    "posts/instant-page.md": instantPageContent,
+    "posts/target.md": "---\ntitle: Target\n---\nTarget page.\n",
+    "posts/touch-target.md": "---\ntitle: Touch Target\n---\nTouch target page.\n",
+};
+
+test("instant.page 5.2.0 module preloads only eligible internal links", async () => {
+    const site = buildSite({
+        config: readExampleConfig("en"),
+        overrides: [instantPageOverride],
+        content: instantPagePages,
+    });
+    await withPage(site, "/posts/instant-page/", async (session, origin) => {
+        const { page, pageErrors, requests } = session;
+        await page.waitForTimeout(300);
+        assert.deepEqual(pageErrors, []);
+
+        const moduleScripts = await page.locator('script[type="module"][src*="instant.page"]').count();
+        assert.equal(moduleScripts, 1);
+        const moduleRequests = requests.filter((url) => url.includes("/instant.page@5.2.0/instantpage.js"));
+        assert.equal(moduleRequests.length, 1);
+        const supports = await page.evaluate(() =>
+            document.createElement("link").relList.supports("prefetch"),
+        );
+        assert.ok(supports, "test browser should support prefetch");
+
+        await page.hover("#internal-link");
+        await page.waitForFunction(
+            () =>
+                [...document.querySelectorAll('link[rel="prefetch"]')].some((link) =>
+                    link.href.endsWith("/posts/target/"),
+                ),
+            null,
+            { timeout: 3000 },
+        );
+        await page.waitForTimeout(600);
+        assert.ok(
+            requests.includes(origin + "/posts/target/"),
+            "hovering an internal link should trigger a prefetch request",
+        );
+        assert.ok(pageErrors.length === 0);
+
+        // Hovering the same link twice must not add a duplicate prefetch link.
+        await page.mouse.move(0, 0);
+        await page.hover("#internal-link");
+        await page.waitForTimeout(300);
+        const internalPrefetchLinks = await page.evaluate(() =>
+            [...document.querySelectorAll('link[rel="prefetch"]')].filter((link) =>
+                link.href.endsWith("/posts/target/"),
+            ).length,
+        );
+        assert.equal(internalPrefetchLinks, 1);
+
+        await page.mouse.move(0, 0);
+        await page.waitForTimeout(100);
+        await page.hover("#query-link");
+        await page.waitForTimeout(350);
+        await page.hover("#external-link");
+        await page.waitForTimeout(350);
+        const eligiblePrefetches = await page.evaluate(() =>
+            [...document.querySelectorAll('link[rel="prefetch"]')].map((link) => link.href),
+        );
+        assert.ok(!eligiblePrefetches.some((url) => url.includes("?prefetch=no")));
+        assert.ok(!eligiblePrefetches.some((url) => url.includes("example.org")));
+        assert.ok(!requests.some((url) => url.includes("?prefetch=no")));
+        assert.ok(!requests.some((url) => url.includes("example.org/external-target")));
+
+        await page.evaluate(() => {
+            document.getElementById("touch-link").dispatchEvent(new Event("touchstart", { bubbles: true }));
+        });
+        await page.waitForFunction(
+            () =>
+                [...document.querySelectorAll('link[rel="prefetch"]')].some((link) =>
+                    link.href.endsWith("/posts/touch-target/"),
+                ),
+            null,
+            { timeout: 3000 },
+        );
+        await page.waitForTimeout(600);
+        assert.ok(
+            requests.includes(origin + "/posts/touch-target/"),
+            "touchstart should trigger a prefetch request",
+        );
+        assert.deepEqual(pageErrors, []);
+    });
+});
+
+test("disabling instant.page neither loads the script nor prefetches links", async () => {
+    const site = buildSite({
+        config: readExampleConfig("en"),
+        overrides: [instantPageOverride.replace("enableInstantPage = true", "enableInstantPage = false")],
+        content: instantPagePages,
+    });
+    await withPage(site, "/posts/instant-page/", async (session) => {
+        const { page, requests, pageErrors } = session;
+        assert.ok(!requests.some((url) => url.includes("instant.page@")));
+        await page.hover("#internal-link");
+        await page.waitForTimeout(350);
+        const prefetchLinks = await page.locator('link[rel="prefetch"]').count();
+        assert.equal(prefetchLinks, 0);
+        assert.deepEqual(pageErrors, []);
+        const html = site.read("posts/instant-page/index.html");
+        assert.ok(!html.includes("instant.page@"));
+    });
+});
