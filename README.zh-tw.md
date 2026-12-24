@@ -106,6 +106,8 @@ MemE 透過 Hugo 管道實現使用 SCSS 生成 CSS，而非靜態的 CSS 檔案
 
 **特別注意**：MemE 主題有時會新增一些全新功能或一些毀滅改動，所以在你更新完後，請務必檢查 [`config.toml` 的改動歷史](https://github.com/reuixiy/hugo-theme-meme/commits/master/config-examples)並將相應內容也更新！
 
+**第三方庫的升級說明**：MemE 現在把預設版本和路徑聲明在主題自帶的 `data/dependencies.toml` 中，只有需要主動覆蓋時才要填寫 `[params.lib.path]`。如果你的 `config.toml` 是從舊示例複製的，其中可能仍包含與舊預設值重複的路徑（包括預設啟用的 `lunr_lang` 德語檔案）。這些路徑會繼續覆蓋主題預設值，因此現有站點不受影響。如果希望跟隨主題更新，請刪除從舊示例複製的預設路徑，只保留有意自訂的項。MemE 不會自動改寫站點設定。
+
 ## Awesome MemE
 
 請看 [#2](https://github.com/reuixiy/hugo-theme-meme/issues/2)。

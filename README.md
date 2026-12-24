@@ -102,6 +102,8 @@ If failed, try:
 
 **Note that** MemE makes some brand new features or _breaking changes_ sometimes, so please be sure to check [the modification history of `config.toml`](https://github.com/reuixiy/hugo-theme-meme/commits/master/config-examples) and update the related items after the update!
 
+**Upgrade note for third-party libraries:** MemE now declares default versions and paths in its bundled `data/dependencies.toml`; you only need `[params.lib.path]` for intentional overrides. If your `config.toml` was copied from an older example, it may still contain paths that repeat the old defaults (including the default `lunr_lang` German file). Those paths continue to override the theme defaults so existing sites keep working. To follow theme updates, delete the default paths you copied and keep only your custom entries. MemE never rewrites site configuration automatically.
+
 ## Awesome MemE
 
 See [#2](https://github.com/reuixiy/hugo-theme-meme/issues/2).

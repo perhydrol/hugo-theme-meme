@@ -1,0 +1,87 @@
+# MemE front-end dependency manifest.
+#
+# This file lives in the theme's data/ directory and is namespaced under
+# "meme" so a site's own data files cannot collide with it.
+#
+# npm packages:
+#   version  exact package version (declare it once per package)
+#   assets   resource type -> path relative to the package root
+#            "%s" in a path is replaced by the language code passed by the
+#            caller (currently used by lunr-lang).
+#
+# services are provider-managed scripts identified by a complete URL; they
+# never receive an npm version or the params.lib.host prefix.
+#
+# Resource types and params.lib.path keys are part of the public theme
+# contract. Keys use underscores where a type uses a hyphen.
+
+[meme.npm.clipboard-polyfill]
+    version = "2.8.6"
+    [meme.npm.clipboard-polyfill.assets]
+        clipboard = "dist/clipboard-polyfill.min.js"
+
+[meme.npm."instantsearch.js"]
+    version = "2.10.5"
+    [meme.npm."instantsearch.js".assets]
+        instantsearch = "dist/instantsearch.min.js"
+
+[meme.npm.gitalk]
+    version = "1.8.0"
+    [meme.npm.gitalk.assets]
+        gitalk = "dist/gitalk.min.js"
+        gitalk-css = "dist/gitalk.css"
+
+[meme.npm."instant.page"]
+    version = "5.1.0"
+    [meme.npm."instant.page".assets]
+        instantpage = "instantpage.min.js"
+
+[meme.npm.katex]
+    version = "0.13.0"
+    [meme.npm.katex.assets]
+        katex = "dist/katex.min.js"
+        katex-css = "dist/katex.min.css"
+        katex-mhchem = "dist/contrib/mhchem.min.js"
+        katex-auto-render = "dist/contrib/auto-render.min.js"
+
+[meme.npm.lunr]
+    version = "2.3.9"
+    [meme.npm.lunr.assets]
+        lunr = "lunr.min.js"
+
+[meme.npm.lunr-languages]
+    version = "1.4.0"
+    [meme.npm.lunr-languages.assets]
+        lunr-tinyseg = "tinyseg.js"
+        lunr-stemmer = "min/lunr.stemmer.support.min.js"
+        lunr-lang = "min/lunr.%s.min.js"
+
+[meme.npm.mathjax]
+    version = "3.1.2"
+    [meme.npm.mathjax.assets]
+        mathjax = "es5/tex-mml-chtml.js"
+
+[meme.npm.medium-zoom]
+    version = "1.1.2"
+    [meme.npm.medium-zoom.assets]
+        medium-zoom = "dist/medium-zoom.min.js"
+
+[meme.npm.mermaid]
+    version = "8.8.3"
+    [meme.npm.mermaid.assets]
+        mermaid = "dist/mermaid.min.js"
+
+[meme.npm.qrcode-generator]
+    version = "1.4.4"
+    [meme.npm.qrcode-generator.assets]
+        qrcode = "qrcode.min.js"
+
+[meme.npm.valine]
+    version = "1.4.14"
+    [meme.npm.valine.assets]
+        valine = "dist/Valine.min.js"
+
+[meme.services]
+    busuanzi = "https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"
+    utterances = "https://utteranc.es/client.js"
+    giscus = "https://giscus.app/client.js"

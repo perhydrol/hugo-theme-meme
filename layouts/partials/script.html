@@ -44,7 +44,7 @@
 
 {{- $processedScripts := slice ("" | resources.FromString "dummy.js") -}}
 {{- range $scripts -}}
-    {{- if findRE `^https?:` . -}}
+    {{- if or (findRE `^https?:` .) (hasPrefix . "/") -}}
         <script src="{{ . }}" defer></script>
     {{- else -}}
         {{- $path := printf "%s/%s" $.Lang (. | replaceRE `\.js$` "-rendered.js") -}}
