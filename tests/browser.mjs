@@ -94,8 +94,11 @@ export async function launchBrowser() {
     }
 }
 
-export async function openPage(browser, url, { viewport, ...contextOptions } = {}) {
+export async function openPage(browser, url, { viewport, blockFonts = false, ...contextOptions } = {}) {
     const context = await browser.newContext({ viewport, ...contextOptions });
+    if (blockFonts) {
+        await context.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, (route) => route.abort());
+    }
     const page = await context.newPage();
     const consoleMessages = [];
     const pageErrors = [];
@@ -107,6 +110,6 @@ export async function openPage(browser, url, { viewport, ...contextOptions } = {
     page.on("request", (request) => requests.push(request.url()));
     page.on("requestfailed", (request) => failures.push({ url: request.url(), error: request.failure()?.errorText }));
     page.on("response", (response) => responses.push({ url: response.url(), status: response.status() }));
-    await page.goto(url, { waitUntil: "networkidle" });
+    await page.goto(url, { waitUntil: "load" });
     return { context, page, consoleMessages, pageErrors, requests, failures, responses };
 }

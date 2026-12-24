@@ -5,6 +5,25 @@ window.addEventListener("DOMContentLoaded", event => {
     let queuedDoNotAddState = false;
     let origContent = null;
 
+    function normalizeText(value) {
+        if (typeof value === "string") {
+            return value.normalize("NFC");
+        }
+        if (Array.isArray(value)) {
+            return value.map(normalizeText);
+        }
+        return value;
+    }
+
+    function normalizeDocument(document) {
+        const normalized = {};
+        for (const [field, value] of Object.entries(document)) {
+            // The URI is a reference to the page; only its searchable text is normalized.
+            normalized[field] = field === "uri" ? value : normalizeText(value);
+        }
+        return normalized;
+    }
+
     const form = document.getElementById("search");
     const input = document.getElementById("search-input");
 
@@ -40,6 +59,7 @@ window.addEventListener("DOMContentLoaded", event => {
     }, false);
 
     function startSearch(term, doNotAddState) {
+        term = normalizeText(term);
         input.value = term;
         form.setAttribute("data-running", "true");
         if (index) {
@@ -85,7 +105,7 @@ window.addEventListener("DOMContentLoaded", event => {
 
             lookup = {};
             index = lunr(function() {
-                const language = "{{ .Site.Language.Lang }}";
+                const language = "{{ partial "utils/lunr-language.html" . }}";
                 if (language != "en" && lunr.hasOwnProperty(language)) {
                     this.use(lunr[language]);
                 }
@@ -99,8 +119,9 @@ window.addEventListener("DOMContentLoaded", event => {
                 this.field("tags");
 
                 for (let document of documents) {
-                    this.add(document);
-                    lookup[document.uri] = document;
+                    let normalizedDocument = normalizeDocument(document);
+                    this.add(normalizedDocument);
+                    lookup[normalizedDocument.uri] = normalizedDocument;
                 }
             });
 

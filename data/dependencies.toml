@@ -50,7 +50,7 @@
         lunr = "lunr.min.js"
 
 [meme.npm.lunr-languages]
-    version = "1.4.0"
+    version = "1.24.0"
     [meme.npm.lunr-languages.assets]
         lunr-tinyseg = "tinyseg.js"
         lunr-stemmer = "min/lunr.stemmer.support.min.js"

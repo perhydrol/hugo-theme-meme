@@ -1,0 +1,3 @@
+{{- /* Base language code shared by the lunr asset selection and search bootstrap. */ -}}
+{{- $lang := lower .Site.Language.Lang -}}
+{{- return substr $lang 0 2 -}}

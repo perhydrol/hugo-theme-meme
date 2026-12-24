@@ -442,3 +442,180 @@ test("disabling instant.page neither loads the script nor prefetches links", asy
         assert.ok(!html.includes("instant.page@"));
     });
 });
+
+const searchOverride = `[params]
+mainSections = ["posts"]
+enableLunrSearch = true
+enableMediumZoom = false
+enableInstantPage = false
+enableComments = false
+enablePostShare = false
+enableCopy = false
+enableKaTeX = false
+enableMathJax = false
+enableMermaid = false
+enableAlgoliaSearch = false
+`;
+
+function searchLanguageConfig(lang) {
+    return `defaultContentLanguage = ${JSON.stringify(lang)}
+languageCode = ${JSON.stringify(lang)}
+hasCJKLanguage = true
+${searchOverride}`;
+}
+
+async function runSearch(site, query) {
+    const server = await serve(site.publicDir);
+    let session;
+    try {
+        session = await openPage(browser, server.origin + "/", { blockFonts: true });
+        const { page } = session;
+        await page.waitForSelector("#search-input", { state: "attached" });
+        await page.locator("#search-input").focus();
+        await page.fill("#search-input", query);
+        await page.press("#search-input", "Enter");
+        await page.waitForFunction(
+            () => {
+                const heading = document.querySelector("#search-results");
+                return Boolean(
+                    heading &&
+                        (heading.textContent.trim().length > 0 ||
+                            document.querySelector(".summary-title-link")),
+                );
+            },
+            null,
+            { timeout: 20000 },
+        );
+        await page.waitForTimeout(150);
+        const result = await page.evaluate(() => ({
+            heading: document.querySelector("#search-results")?.textContent ?? "",
+            results: [...document.querySelectorAll(".summary-title-link")].map((link) => ({
+                text: link.textContent,
+                href: link.getAttribute("href"),
+            })),
+        }));
+        return { ...result, session, site, server, origin: server.origin };
+    } catch (error) {
+        await session?.context.close();
+        await server.close();
+        site.cleanup();
+        throw error;
+    }
+}
+
+async function finishSearch(search) {
+    await search.session.context.close();
+    await search.server.close();
+    search.site.cleanup();
+}
+
+test("English search normalizes NFD index text and NFD queries to NFC", async () => {
+    const site = buildSite({
+        config: readExampleConfig("en"),
+        overrides: [searchOverride],
+        content: {
+            "posts/english.md": "---\ntitle: English Lab\ndate: 2026-12-01\n---\nEnglish normalization word: cafe\u0301 and nai\u0308ve.\n",
+        },
+    });
+    const search = await runSearch(site, "naïve");
+    try {
+        assert.ok(
+            search.results.some((result) => result.href === "/posts/english/"),
+            `results: ${JSON.stringify(search.results)}`,
+        );
+        assert.ok(!search.session.pageErrors.length);
+        const requests = search.session.requests;
+        assert.ok(requests.some((url) => url.includes("lunr@2.3.9/lunr.min.js")));
+        assert.ok(!requests.some((url) => url.includes("lunr-languages")));
+        assert.equal(search.session.responses.filter((response) => response.url.startsWith(search.origin) && response.status >= 400).length, 0);
+    } finally {
+        await finishSearch(search);
+    }
+});
+
+test("English search normalizes an NFD query to match NFC index text", async () => {
+    const site = buildSite({
+        config: readExampleConfig("en"),
+        overrides: [searchOverride],
+        content: {
+            "posts/english.md": "---\ntitle: English Lab\ndate: 2026-12-01\n---\nEnglish normalization word: café and naïve.\n",
+        },
+    });
+    const search = await runSearch(site, "nai\u0308ve");
+    try {
+        assert.ok(search.results.some((result) => result.href === "/posts/english/"));
+        assert.ok(!search.session.pageErrors.length);
+    } finally {
+        await finishSearch(search);
+    }
+});
+
+test("German (de-de) search loads lunr.de and matches Haus to Häuser", async () => {
+    const site = buildSite({
+        config: readExampleConfig("en"),
+        overrides: [searchLanguageConfig("de-de")],
+        content: {
+            "posts/german.md": "---\ntitle: Deutsches Labor\ndate: 2026-12-01\n---\nDie Häuser stehen hier.\n",
+        },
+    });
+    const search = await runSearch(site, "Haus");
+    try {
+        assert.ok(search.results.some((result) => result.href === "/posts/german/"));
+        assert.ok(!search.session.pageErrors.length);
+        const lunrRequests = search.session.requests.filter((url) => url.includes("lunr"));
+        assert.ok(lunrRequests.some((url) => url.endsWith("/min/lunr.stemmer.support.min.js")));
+        assert.ok(lunrRequests.some((url) => url.endsWith("/min/lunr.de.min.js")));
+        assert.ok(!lunrRequests.some((url) => url.endsWith("/min/lunr.de-de.min.js")));
+        assert.deepEqual(search.session.responses.filter((response) => response.url.startsWith(search.origin) && response.status >= 400), []);
+    } finally {
+        await finishSearch(search);
+    }
+});
+
+test("Japanese search loads tinyseg before stemmer support and lunr.ja", async () => {
+    const site = buildSite({
+        config: readExampleConfig("en"),
+        overrides: [searchLanguageConfig("ja")],
+        content: {
+            "posts/japanese.md": "---\ntitle: 日本語ラボ\ndate: 2026-12-01\n---\n日本語の検索テストです。検索エンジンを試します。\n",
+        },
+    });
+    const search = await runSearch(site, "日本語");
+    try {
+        assert.ok(search.results.some((result) => result.href === "/posts/japanese/"));
+        assert.ok(!search.session.pageErrors.length);
+        const lunrRequests = search.session.requests.filter((url) => url.includes("lunr-languages@1.24.0"));
+        const tinyseg = lunrRequests.findIndex((url) => url.endsWith("/tinyseg.js"));
+        const stemmer = lunrRequests.findIndex((url) => url.endsWith("/min/lunr.stemmer.support.min.js"));
+        const japanese = lunrRequests.findIndex((url) => url.endsWith("/min/lunr.ja.min.js"));
+        assert.ok(tinyseg >= 0 && tinyseg < stemmer && stemmer < japanese);
+        assert.deepEqual(search.session.responses.filter((response) => response.url.startsWith(search.origin) && response.status >= 400), []);
+    } finally {
+        await finishSearch(search);
+    }
+});
+
+test("unsupported language and Chinese fall back to the default pipeline without 404s", async () => {
+    for (const [lang, title, body, query, pathValue] of [
+        ["eo", "Fallback", "modernization dependency fallback", "modernization", "/posts/fallback/"],
+        ["zh-cn", "中文", "这是 中文关键词 测试 文本。Fallback word: modernization.", "modernization", "/posts/chinese/"],
+    ]) {
+        const site = buildSite({
+            config: readExampleConfig("en"),
+            overrides: [searchLanguageConfig(lang)],
+            content: {
+                [`posts/${lang === "eo" ? "fallback" : "chinese"}.md`]: `---\ntitle: ${title}\ndate: 2026-12-01\n---\n${body}\n`,
+            },
+        });
+        assert.match(site.stderr, /isn't supported by lunr/);
+        const search = await runSearch(site, query);
+        try {
+            assert.ok(search.results.some((result) => result.href === pathValue), `${lang} fallback should find its page`);
+            assert.ok(!search.session.pageErrors.length);
+            assert.ok(!search.session.requests.some((url) => url.includes("lunr-languages")));
+            assert.deepEqual(search.session.responses.filter((response) => response.url.startsWith(search.origin) && response.status >= 400), []);
+        } finally {
+            await finishSearch(search);
+        }
+    }
+});
