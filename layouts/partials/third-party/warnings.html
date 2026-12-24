@@ -9,9 +9,7 @@
     {{- warnf "MemE: Valine uses LeanCloud, which is scheduled to stop service on 2027-01-12. Existing loading is retained only for compatible backends; export and verify a migration now, see docs/valine-migration.md." -}}
 {{- end -}}
 
-{{- if eq hugo.Environment "production" -}}
-    {{- $analytics := partial "utils/google-analytics-config.html" . -}}
-    {{- if and $params.enableGoogleAnalytics $analytics.problem -}}
-        {{- warnf "MemE: %s. See docs/third-party-services.md." $analytics.problem -}}
-    {{- end -}}
+{{- $analytics := partial "utils/google-analytics-config.html" . -}}
+{{- if and $params.enableGoogleAnalytics $analytics.problem -}}
+    {{- warnf "MemE: %s. See docs/third-party-services.md." $analytics.problem -}}
 {{- end -}}
