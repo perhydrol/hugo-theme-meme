@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test --test-concurrency=1 phase1.test.mjs katex.test.mjs instant-page.test.mjs qrcode.test.mjs lunr.test.mjs matrix.test.mjs migration.test.mjs browser.test.mjs migration-browser.test.mjs",
-    "test:build": "node --test --test-concurrency=1 phase1.test.mjs katex.test.mjs instant-page.test.mjs qrcode.test.mjs lunr.test.mjs matrix.test.mjs migration.test.mjs",
+    "test": "node --test --test-concurrency=1 phase1.test.mjs katex.test.mjs instant-page.test.mjs qrcode.test.mjs lunr.test.mjs matrix.test.mjs migration.test.mjs scss.test.mjs browser.test.mjs migration-browser.test.mjs",
+    "test:build": "node --test --test-concurrency=1 phase1.test.mjs katex.test.mjs instant-page.test.mjs qrcode.test.mjs lunr.test.mjs matrix.test.mjs migration.test.mjs scss.test.mjs",
     "test:browser": "node --test --test-concurrency=1 browser.test.mjs migration-browser.test.mjs"
   },
   "devDependencies": {
