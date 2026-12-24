@@ -143,12 +143,10 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 
 // Font Family
 
+{{ $glyph := "" }}
 {{ if .Site.Params.enableChinesePunctuationGlyphCorrection }}
-    {{ .Scratch.Set "glyph" "'glyph-correction', " }}
-{{ else }}
-    {{ .Scratch.Set "glyph" "" }}
+    {{ $glyph = "'glyph-correction', " }}
 {{ end }}
-{{ $glyph := .Scratch.Get "glyph" }}
 
 {{ with .Site.Params.fontFamilySiteBrand }}
     $fontFamilySiteBrand: {{ $glyph }}{{ . }};
@@ -534,13 +532,10 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 
 {{ if eq .Site.Params.homeLayout "footage" }}
     // https://github.com/reuixiy/hugo-theme-meme/issues/51
+    {{ $homePoster := .Site.Params.homePoster }}
     {{ if strings.HasPrefix .Site.Params.homePoster "." }}
-        {{ $homePoster := printf `.%s` .Site.Params.homePoster }}
-        {{ .Scratch.Set "homePoster" $homePoster }}
-    {{ else }}
-        {{ .Scratch.Set "homePoster" .Site.Params.homePoster }}
+        {{ $homePoster = printf `.%s` .Site.Params.homePoster }}
     {{ end }}
-    {{ $homePoster := .Scratch.Get "homePoster" }}
 
     $homePoster: url({{ $homePoster }});
 
@@ -569,13 +564,10 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 // 404 Page
 
 // https://github.com/reuixiy/hugo-theme-meme/issues/51
+{{ $fofPoster := .Site.Params.fofPoster }}
 {{ if strings.HasPrefix .Site.Params.fofPoster "." }}
-    {{ $fofPoster := printf `.%s` .Site.Params.fofPoster }}
-    {{ .Scratch.Set "fofPoster" $fofPoster }}
-{{ else }}
-    {{ .Scratch.Set "fofPoster" .Site.Params.fofPoster }}
+    {{ $fofPoster = printf `.%s` .Site.Params.fofPoster }}
 {{ end }}
-{{ $fofPoster := .Scratch.Get "fofPoster" }}
 
 $fofPoster: url({{ $fofPoster }});
 

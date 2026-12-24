@@ -31,9 +31,11 @@
                     </li>
                 {{ end }}
             {{ else }}
-                <li class="menu-item{{ if or ($currentPage.IsMenuCurrent .Menu .) (and ($currentPage.HasMenuCurrent .Menu .) $.Site.Params.activeInSection) }} active{{ end }}">
+                {{- $isCurrent := $currentPage.IsMenuCurrent .Menu . -}}
+                {{- $isActive := or $isCurrent (and ($currentPage.HasMenuCurrent .Menu .) $.Site.Params.activeInSection) -}}
+                <li class="menu-item{{ if $isActive }} active{{ end }}">
                     {{- $linkType := (string .Pre) -}}
-                    <a href="{{ .URL }}"{{ if eq $linkType "external" }} target="_blank" rel="external noopener"{{ end }}>
+                    <a href="{{ .URL }}"{{ if eq $linkType "external" }} target="_blank" rel="external noopener"{{ end }}{{ if $isCurrent }} aria-current="page"{{ else if $isActive }} aria-current="true"{{ end }}>
                         {{- $iconName := (string .Post) -}}
                         {{- partial "utils/icon.html" (dict "$" $ "name" $iconName "class" .Identifier) -}}
                         {{- with .Name -}}

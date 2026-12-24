@@ -921,3 +921,76 @@ mainSections = ["posts"]
     site.cleanup();
   }
 });
+
+test("pages expose a skip link, current menu state and semantic summary containers", () => {
+  const site = buildSite(richTemplateSite());
+  try {
+    const home = site.read("index.html");
+    assert.match(home, /<body>\s*<a class="skip-link" href="#main">[^<]+<\/a>/);
+    assert.match(home, /<main class="main single" id="main">/);
+    assert.match(home, /<div class="summary p-summary">/);
+    const searchTemplate = home.match(/<template id="search-result" hidden>([\s\S]*?)<\/template>/);
+    assert.ok(searchTemplate, "rich fixture should render the search result template");
+    assert.match(searchTemplate[1], /<div class="summary"><\/div>/);
+    assert.doesNotMatch(home, /<summary\b/);
+
+    const categories = site.read("categories/index.html");
+    const activeItem = categories.match(/<li class="menu-item active">[\s\S]*?<\/li>/);
+    assert.ok(activeItem, "rich fixture should mark a current menu item");
+    assert.match(activeItem[0], /<a href="\/categories\/" aria-current="page"/);
+
+    const post = site.read("posts/alpha/index.html");
+    assert.match(post, /<a class="skip-link" href="#main">[^<]+<\/a>/);
+    assert.match(post, /<main class="main single" id="main">/);
+    assert.doesNotMatch(post, /<summary\b/);
+
+    assert.match(site.read("404.html"), /<main class="fof" id="main">/);
+  } finally {
+    site.cleanup();
+  }
+
+  for (const homeLayout of ["poetry", "footage"]) {
+    const site = buildSite({
+      ...richTemplateSite(),
+      overrides: [...richTemplateSite().overrides, `[params]\nhomeLayout = "${homeLayout}"\n`],
+    });
+    try {
+      assert.match(site.read("index.html"), /<main class="home" id="main">/);
+    } finally {
+      site.cleanup();
+    }
+  }
+});
+
+test("share page robots directive uses a content attribute and suppresses canonical", () => {
+  const site = buildSite({
+    ...richTemplateSite(),
+    layouts: {
+      "_default/single.html":
+        '{{ .Scratch.Set "share_page" true }}{{ partial "head.html" . }}<body><main id="main"></main></body>',
+    },
+  });
+  try {
+    const html = site.read("posts/alpha/index.html");
+    assert.match(html, /<meta name="robots" content="noindex,nofollow">/);
+    assert.doesNotMatch(html, /name="robots" value=/);
+    assert.doesNotMatch(html, /rel="canonical"/);
+  } finally {
+    site.cleanup();
+  }
+});
+
+test("entry stylesheet keeps local state and every language labels the skip link", () => {
+  const scss = fs.readFileSync(path.join(repoRoot, "assets", "scss", "main.scss"), "utf8");
+  assert.doesNotMatch(scss, /\.Scratch\b/);
+
+  const i18nDir = path.join(repoRoot, "i18n");
+  for (const file of fs.readdirSync(i18nDir).filter((name) => name.endsWith(".toml"))) {
+    const text = fs.readFileSync(path.join(i18nDir, file), "utf8");
+    assert.match(
+      text,
+      /^\[skipToContent\]\r?\nother = "[^"]+"$/m,
+      `${file} should define a skipToContent label`,
+    );
+  }
+});

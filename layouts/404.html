@@ -3,7 +3,7 @@
     {{ partial "head.html" . }}
     <body>
         <div class="container">
-            <main class="fof">
+            <main class="fof" id="main">
                 {{ with or .Site.Params.fofVideoWebm .Site.Params.fofVideoMp4 }}
                 <video poster="{{ $.Site.Params.fofPoster }}" playsinline autoplay muted loop>
                     {{ with $.Site.Params.fofVideoWebm }}

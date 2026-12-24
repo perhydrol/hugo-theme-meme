@@ -225,3 +225,6 @@ other = "Third-party content could not be loaded. Check your connection or conte
 
 [thirdPartyRetry]
 other = "Retry"
+
+[skipToContent]
+other = "Langsung ke konten"

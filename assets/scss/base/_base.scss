@@ -34,6 +34,21 @@
         position: relative;
     }
 
+    .skip-link {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 4;
+        padding: 0.5em 1em;
+        color: var(--color-contrast-high);
+        background-color: var(--color-bg);
+        transform: translateY(-100%);
+        transition: transform $duration;
+        &:focus {
+            transform: translateY(0);
+        }
+    }
+
     .main {
         padding: 2em 1em 15em;
         display: block;

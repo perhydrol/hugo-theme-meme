@@ -24,4 +24,5 @@
 
 - `_custom.scss` 不是独立 Sass 模块，不能包含 `@use`、`@forward` 或 `@import` 指令。
 - 通过条件分支产生的历史变量（如 `$primaryColorDarkH`、`$iconColor`、`$homePoster`）只在对应功能开启时可用，这与迁移前行为一致。
+- 入口中的临时值（字体修正前缀、首页与 404 poster）只使用 Go 模板局部变量，不读写页面共享 `.Scratch`。
 - `assets/scss` 模块使用 Dart Sass 2.3.0 验证；维护者工具链与 CI 固定同一版本，后续新版本需另行评估。

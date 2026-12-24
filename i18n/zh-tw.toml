@@ -225,3 +225,6 @@ other = "第三方內容載入失敗，請檢查網路或內容封鎖器後重�
 
 [thirdPartyRetry]
 other = "重試"
+
+[skipToContent]
+other = "跳至內容"

@@ -81,7 +81,7 @@
     {{ end }}
 
     {{ if .Scratch.Get "share_page" -}}
-        <meta name="robots" value="noindex,nofollow">
+        <meta name="robots" content="noindex,nofollow">
     {{ else -}}
         <!-- SEO -->
         <link rel="canonical" href="{{ .Permalink }}" />
