@@ -50,7 +50,7 @@ test("all four upgraded features enabled together uses the pinned 2026 targets",
         config: readExampleConfig("en"),
         overrides: [`
 defaultContentLanguage = "de"
-languageCode = "de"
+locale = "de"
 [params]
 mainSections = ["posts"]
 enableKaTeX = true

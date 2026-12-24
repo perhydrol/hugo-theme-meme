@@ -61,7 +61,7 @@
         "url": {{ $.Permalink }},
         "headline": {{ $rawTitle }},
         "description": {{ $description }},
-        "inLanguage" : "{{ $.Site.LanguageCode }}",
+        "inLanguage" : "{{ partial "utils/language-code.html" $ }}",
         "articleSection": {{ $.Section }},
         "wordCount": {{ $.WordCount }},
         {{ with $images -}}

@@ -10,7 +10,7 @@
 {{- end -}}
 {{- $key := replace $type "-" "_" -}}
 
-{{- $manifest := index $.Site.Data "dependencies" "meme" | default dict -}}
+{{- $manifest := index (partial "utils/site-data.html" $) "dependencies" "meme" | default dict -}}
 {{- $services := index $manifest "services" | default dict -}}
 {{- $serviceTypes := slice "busuanzi" "utterances" "giscus" -}}
 {{- $result := "" -}}

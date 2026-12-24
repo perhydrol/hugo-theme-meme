@@ -26,7 +26,7 @@ enableAlgoliaSearch = false
 
 function languageConfig(lang) {
     return `defaultContentLanguage = ${JSON.stringify(lang)}
-languageCode = ${JSON.stringify(lang)}
+locale = ${JSON.stringify(lang)}
 hasCJKLanguage = true
 ${searchOverride}`;
 }
@@ -142,7 +142,7 @@ test("unsupported languages and Chinese fall back without loading a language fil
 test("an existing explicit lunr_lang path override is still honoured on a German site", () => {
     const site = buildSite({
         config: readLegacyConfig(),
-        overrides: ['defaultContentLanguage = "de"\nlanguageCode = "de"\n'],
+        overrides: ['defaultContentLanguage = "de"\nlocale = "de"\n'],
     });
     try {
         const assets = lunrAssetSources(site);

@@ -1,5 +1,5 @@
 {{ if .Site.Params.enableSocials }}
-    {{ with .Site.Data.Socials }}
+    {{ with index (partial "utils/site-data.html" .) "Socials" }}
         <ul class="socials">
             {{- range sort .socials "weight" -}}
                 <li class="socials-item">

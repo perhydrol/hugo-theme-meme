@@ -16,7 +16,7 @@
         <link>{{ .Permalink }}</link>
         <description>{{ .Site.Params.siteDescription }}</description>
         <generator>Hugo {{ hugo.Version }} https://gohugo.io/</generator>
-        {{ with .Site.LanguageCode }}
+        {{ with partial "utils/language-code.html" . }}
             <language>{{ . }}</language>
         {{ end }}
         {{ with .Site.Params.author.email }}

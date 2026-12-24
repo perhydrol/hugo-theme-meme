@@ -40,10 +40,14 @@ export function readExampleConfig(name) {
 }
 
 export function readLegacyConfig() {
-    return fs.readFileSync(
+    const original = fs.readFileSync(
         path.join(repoRoot, "tests", "fixtures", "legacy-en-config.toml"),
         "utf8",
     );
+    // The fixture is kept as the original dependency-phase snapshot. Hugo 0.158
+    // removed the top-level languageCode key, so adapt only that key when the
+    // selected binary requires locale. The legacy dependency paths stay untouched.
+    return original.replace(/^languageCode\s*=/m, "locale =");
 }
 
 export const labPost = [

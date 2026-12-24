@@ -460,7 +460,7 @@ enableAlgoliaSearch = false
 
 function searchLanguageConfig(lang) {
     return `defaultContentLanguage = ${JSON.stringify(lang)}
-languageCode = ${JSON.stringify(lang)}
+locale = ${JSON.stringify(lang)}
 hasCJKLanguage = true
 ${searchOverride}`;
 }
@@ -641,7 +641,7 @@ test("unsupported language and Chinese fall back to the default pipeline without
 });
 
 const combinedOverride = `defaultContentLanguage = "de"
-languageCode = "de"
+locale = "de"
 [params]
 mainSections = ["posts"]
 enableKaTeX = true
