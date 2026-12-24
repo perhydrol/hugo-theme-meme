@@ -1,8 +1,3 @@
-{{- /* Hugo 0.158 replaced LanguageName with Label. */ -}}
-{{- $name := "" -}}
-{{- if ge hugo.Version "0.158.0" -}}
-    {{- $name = .Label | default .Lang -}}
-{{- else -}}
-    {{- $name = .LanguageName | default .Lang -}}
-{{- end -}}
+{{- /* Hugo 0.158+ uses Label instead of LanguageName. */ -}}
+{{- $name := .Label | default .Lang -}}
 {{- return $name -}}
