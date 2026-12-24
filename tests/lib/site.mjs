@@ -148,22 +148,34 @@ export function createSite({
         "warn",
         ...(process.env.HUGO_EXTRA_ARGS ? process.env.HUGO_EXTRA_ARGS.split(" ") : []),
     ];
-    const result = spawnSync(hugo, args, {
-        cwd: siteDir,
-        encoding: "utf8",
-        timeout: 180_000,
-        maxBuffer: 20 * 1024 * 1024,
-    });
+    const run = () =>
+        spawnSync(hugo, args, {
+            cwd: siteDir,
+            encoding: "utf8",
+            timeout: 180_000,
+            maxBuffer: 20 * 1024 * 1024,
+        });
+    let result = run();
 
-    return {
+    const site = {
         siteDir,
         publicDir,
         status: result.status,
         stdout: result.stdout ?? "",
         stderr: result.stderr ?? "",
         args,
+        rebuild() {
+            result = run();
+            site.status = result.status;
+            site.stdout = result.stdout ?? "";
+            site.stderr = result.stderr ?? "";
+            return site;
+        },
         read(relativePath) {
             return fs.readFileSync(path.join(publicDir, relativePath), "utf8");
+        },
+        writeSource(relativePath, contents) {
+            writeFile(path.join(siteDir, relativePath), contents);
         },
         exists(relativePath) {
             return fs.existsSync(path.join(publicDir, relativePath));
@@ -181,6 +193,7 @@ export function createSite({
             fs.rmSync(siteDir, { recursive: true, force: true });
         },
     };
+    return site;
 }
 
 export function buildSite(options = {}) {

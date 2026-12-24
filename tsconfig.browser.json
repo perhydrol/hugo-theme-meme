@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "types": []
+  },
+  "include": ["assets/ts/**/*.ts", "types/browser/**/*.d.ts"],
+  "exclude": ["assets/ts/sw.ts", "types/worker/**/*.d.ts"]
+}

@@ -1,7 +1,12 @@
 {{ if and .Site.Params.enableServiceWorker (eq hugo.Environment "production") }}
-    {{- $sw := resources.Get "js/sw.js" -}}
-    {{- $dummy := "" | resources.FromString "dummy.js" -}}
-    {{- $url := (slice $sw $dummy | resources.Concat "sw.js").RelPermalink -}}
+    {{- $buildOptions := dict
+        "format" "iife"
+        "target" "es2020"
+        "targetPath" "sw.js"
+        "minify" true
+    -}}
+    {{- $sw := resources.Get "ts/sw.ts" | js.Build $buildOptions -}}
+    {{- $url := $sw.RelPermalink -}}
 
     <script>
         if ('serviceWorker' in navigator) {

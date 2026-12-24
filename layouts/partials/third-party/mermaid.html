@@ -8,7 +8,7 @@
             el.parentElement.outerHTML = `<div class="mermaid">${el.innerText}</div>`;
         }
     );
-    const mermaidConfig = {
+    window.mermaidConfig = {
         startOnLoad: true,
         flowchart: {
             useMaxWidth: false,
@@ -16,7 +16,7 @@
         },
         theme: '{{ template "mermaid-theme" . }}'
     };
-    mermaid.initialize(mermaidConfig);
+    mermaid.initialize(window.mermaidConfig);
 </script>
 
 {{- define "mermaid-theme" -}}

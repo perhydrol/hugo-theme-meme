@@ -21,7 +21,8 @@ const MIME = {
     ".txt": "text/plain; charset=utf-8",
 };
 
-export function serve(publicDir) {
+export function serve(publicDir, { basePath = "/", port = 0 } = {}) {
+    const mount = `/${basePath.replace(/^\/+|\/+$/g, "")}`;
     const server = http.createServer((request, response) => {
         let pathname;
         try {
@@ -29,6 +30,17 @@ export function serve(publicDir) {
         } catch {
             response.writeHead(400).end();
             return;
+        }
+        if (mount !== "/") {
+            if (pathname === mount) {
+                response.writeHead(302, { location: `${mount}/${request.url.slice(pathname.length)}` }).end();
+                return;
+            }
+            if (!pathname.startsWith(`${mount}/`)) {
+                response.writeHead(404).end("not found");
+                return;
+            }
+            pathname = pathname.slice(mount.length);
         }
         let filename = path.join(publicDir, pathname);
         if (pathname.endsWith("/")) filename = path.join(filename, "index.html");
@@ -47,11 +59,16 @@ export function serve(publicDir) {
         fs.createReadStream(filename).pipe(response);
     });
     return new Promise((resolve) => {
-        server.listen(0, "127.0.0.1", () => {
+        server.listen(port, "127.0.0.1", () => {
             const { port } = server.address();
             resolve({
                 origin: `http://127.0.0.1:${port}`,
-                close: () => new Promise((done) => server.close(done)),
+                port,
+                close: () =>
+                    new Promise((done) => {
+                        server.close(() => done());
+                        server.closeAllConnections?.();
+                    }),
             });
         });
     });
@@ -97,11 +114,20 @@ export async function launchBrowser() {
 export async function openPage(
     browser,
     url,
-    { viewport, blockFonts = false, initScripts = [], ...contextOptions } = {},
+    {
+        viewport,
+        blockFonts = false,
+        initScripts = [],
+        routes = [],
+        ...contextOptions
+    } = {},
 ) {
     const context = await browser.newContext({ viewport, ...contextOptions });
     for (const script of initScripts) {
         await context.addInitScript({ content: script });
+    }
+    for (const { pattern, handler } of routes) {
+        await context.route(pattern, handler);
     }
     if (blockFonts) {
         await context.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, (route) => route.abort());

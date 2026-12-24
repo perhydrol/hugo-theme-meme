@@ -1,5 +1,14 @@
 {{- $path := (strings.TrimPrefix "/" (printf `%s/js/fedishare.js` .Site.LanguagePrefix)) -}}
-{{- $script := resources.Get "js/fedishare.js" | resources.ExecuteAsTemplate $path . | resources.Minify -}}
+{{- $timeout := .Site.Params.fedishareNodeinfoTimeout | default 5000 -}}
+{{- $sharingParams := dict "fedishare" (dict "nodeinfoTimeoutMs" $timeout) -}}
+{{- $buildOptions := dict
+    "format" "iife"
+    "target" "es2020"
+    "targetPath" $path
+    "params" $sharingParams
+    "minify" false
+-}}
+{{- $script := resources.Get "ts/fedishare.ts" | js.Build $buildOptions | resources.Minify -}}
 
 {{- if .Site.Params.enableFingerprint -}}
     {{- $script = $script | resources.Fingerprint -}}

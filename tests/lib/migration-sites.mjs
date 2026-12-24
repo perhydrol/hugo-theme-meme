@@ -39,7 +39,6 @@ enableGiscus = true
 
 export const multilingualOverride = `defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = true
-enableLangToggle = true
 
 [languages.en]
 label = "English"
@@ -53,6 +52,7 @@ weight = 2
 
 [params]
 mainSections = ["posts"]
+enableLangToggle = true
 `;
 
 export function migrationCases() {

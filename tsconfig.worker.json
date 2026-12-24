@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2020", "WebWorker"],
+    "types": []
+  },
+  "include": ["assets/ts/sw.ts", "types/worker/**/*.d.ts"],
+  "exclude": ["types/browser/**/*.d.ts"]
+}

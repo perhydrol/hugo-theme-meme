@@ -1,60 +1,139 @@
-{{- $scripts := slice "js/main.js" -}}
+{{- $forceHttps := and .Site.Params.enableForceHTTPS (eq hugo.Environment "production") | default false -}}
+{{- $header := and .Site.Params.enableHeader (eq .Site.Params.headerLayout "flex") | default false -}}
+{{- $navToggle := and $header .Site.Params.enableNavToggle | default false -}}
+{{- $backToTop := .Site.Params.enableBackToTopAutoHide | default false -}}
+{{- $darkMode := .Site.Params.enableDarkMode | default false -}}
+{{- $multilingual := and hugo.IsMultilingual .Site.Params.enableLangToggle | default false -}}
+{{- $copy := .Site.Params.enableCopy | default false -}}
+{{- $comments := and .Site.Params.enableComments (eq hugo.Environment "production") | default false -}}
+{{- $lunrSearch := .Site.Params.enableLunrSearch | default false -}}
+{{- $algoliaSearch := .Site.Params.enableAlgoliaSearch | default false -}}
+{{- $enableUtterances := and .Site.Params.enableUtterances (eq hugo.Environment "production") | default false -}}
+{{- $enableGiscus := and .Site.Params.enableGiscus (eq hugo.Environment "production") | default false -}}
 
-{{- if and .Site.Params.enableForceHTTPS (eq hugo.Environment "production") -}}
-    {{- $scripts = union $scripts (slice "js/force-https.js") -}}
+{{- $defines := dict
+    "MEME_ENABLE_FORCE_HTTPS" (printf "%t" $forceHttps)
+    "MEME_ENABLE_HEADER" (printf "%t" $header)
+    "MEME_ENABLE_NAV_TOGGLE" (printf "%t" $navToggle)
+    "MEME_ENABLE_BACK_TO_TOP" (printf "%t" $backToTop)
+    "MEME_ENABLE_DARK_MODE" (printf "%t" $darkMode)
+    "MEME_ENABLE_MULTILINGUAL" (printf "%t" $multilingual)
+    "MEME_ENABLE_COPY" (printf "%t" $copy)
+    "MEME_ENABLE_COMMENTS" (printf "%t" $comments)
+    "MEME_ENABLE_LUNR_SEARCH" (printf "%t" $lunrSearch)
+    "MEME_ENABLE_ALGOLIA_SEARCH" (printf "%t" $algoliaSearch)
+-}}
+
+{{- /* Only send the values consumed by enabled modules. No full site params object. */ -}}
+{{- $params := dict -}}
+
+{{- if $forceHttps -}}
+    {{- $host := (urls.Parse .Site.BaseURL).Host -}}
+    {{- $params = merge $params (dict "forceHttpsHost" $host) -}}
 {{- end -}}
 
-{{- if and .Site.Params.enableHeader (eq .Site.Params.headerLayout "flex") -}}
-    {{- $scripts = union $scripts (slice "js/header.js") -}}
+{{- if $header -}}
+    {{- $headerAutoHide := and .Site.Params.enableHeaderAutoHide $header | default false -}}
+    {{- $params = merge $params (dict "header" (dict "autoHide" $headerAutoHide)) -}}
+{{- end -}}
 
-    {{- if .Site.Params.enableNavToggle -}}
-        {{- $scripts = union $scripts (slice "js/nav-toggle.js") -}}
+{{- if $darkMode -}}
+    {{- $darkParams := dict
+        "overrideSystemPreferences" (.Site.Params.overrideSystemPreferences | default false)
+        "defaultTheme" (.Site.Params.defaultTheme | default "light")
+        "themeColor" (.Site.Params.themeColor | default "")
+        "themeColorDark" (.Site.Params.themeColorDark | default "")
+        "enableUtterances" $enableUtterances
+        "utterancesTheme" (.Site.Params.utterancesTheme | default "github-light")
+        "utterancesThemeDark" (.Site.Params.utterancesThemeDark | default "photon-dark")
+        "enableGiscus" $enableGiscus
+        "giscusTheme" (.Site.Params.giscusTheme | default "light")
+        "giscusThemeDark" (.Site.Params.giscusThemeDark | default "dark")
+        "mermaidTheme" (.Site.Params.mermaidTheme | default "default")
+        "mermaidThemeDark" (.Site.Params.mermaidThemeDark | default "dark")
+    -}}
+    {{- $params = merge $params (dict "darkMode" $darkParams) -}}
+{{- end -}}
+
+{{- if $copy -}}
+    {{- $clipboardSource := partial "utils/lib.html" (dict "$" . "type" "clipboard") -}}
+    {{- $copyParams := dict
+        "copyText" (i18n "copy")
+        "copiedText" (i18n "copied")
+        "errorText" "Error"
+        "autoHide" (.Site.Params.enableCopyAutoHide | default false)
+        "clipboardSource" $clipboardSource
+    -}}
+    {{- $params = merge $params (dict "copy" $copyParams) -}}
+{{- end -}}
+
+{{- if $comments -}}
+    {{- $commentsParams := dict "autoLoad" (.Site.Params.autoLoadComments | default false) -}}
+    {{- $params = merge $params (dict "comments" $commentsParams) -}}
+{{- end -}}
+
+{{- $searchStrings := dict
+    "none" (i18n "searchResultsNone" (dict "Term" "{}"))
+    "one" (i18n "searchResultsTitle" (dict "Count" 1 "Term" "{}"))
+    "other" (i18n "searchResultsTitle" (dict "Count" 13579 "Term" "{}"))
+-}}
+
+{{- if $lunrSearch -}}
+    {{- $indexPage := (.Site.GetPage "").OutputFormats.Get "SearchIndex" -}}
+    {{- $indexURL := "" -}}
+    {{- with $indexPage -}}
+        {{- $indexURL = .RelPermalink -}}
     {{- end -}}
+    {{- $lunrParams := dict
+        "language" (partial "utils/lunr-language.html" .)
+        "indexUrl" $indexURL
+        "enableNavToggle" $navToggle
+        "strings" $searchStrings
+    -}}
+    {{- $params = merge $params (dict "lunr" $lunrParams) -}}
 {{- end -}}
 
-{{- if .Site.Params.enableBackToTopAutoHide -}}
-    {{- $scripts = union $scripts (slice "js/back-to-top.js") -}}
+{{- if $algoliaSearch -}}
+    {{- $algoliaParams := dict
+        "appId" (.Site.Params.algoliaAppId | default "")
+        "apiKey" (.Site.Params.algoliaApiKey | default "")
+        "indexName" (.Site.Params.algoliaIndexName | default "")
+        "enableNavToggle" $navToggle
+        "strings" $searchStrings
+    -}}
+    {{- $params = merge $params (dict "algolia" $algoliaParams) -}}
 {{- end -}}
 
-{{- if .Site.Params.enableDarkMode -}}
-    {{- $scripts = union $scripts (slice "js/dark-mode.js") -}}
+{{- /* External libraries keep their deferred, ordered classic-script loading. */ -}}
+{{- $externalScripts := slice -}}
+{{- if $lunrSearch -}}
+    {{- $externalScripts = union $externalScripts (partial "third-party/lunr-search.html" .) -}}
+{{- end -}}
+{{- if $algoliaSearch -}}
+    {{- $externalScripts = union $externalScripts (partial "third-party/algolia-search.html" .) -}}
+{{- end -}}
+{{- range $externalScripts -}}
+    <script src="{{ . }}" defer></script>
 {{- end -}}
 
-{{- if and hugo.IsMultilingual .Site.Params.enableLangToggle -}}
-    {{- $scripts = union $scripts (slice "js/multilingual.js") -}}
-{{- end -}}
+{{- $buildPath := strings.TrimPrefix "/" (printf "%s/js/meme.build.js" .Site.LanguagePrefix) -}}
+{{- $buildOptions := dict
+    "format" "iife"
+    "target" "es2020"
+    "targetPath" $buildPath
+    "params" $params
+    "defines" $defines
+    "minify" false
+-}}
+{{- $mainScript := resources.Get "ts/main.ts" | js.Build $buildOptions -}}
 
-{{- if .Site.Params.enableCopy -}}
-    {{- $scripts = union $scripts (slice "js/copy.js") -}}
-{{- end -}}
-
-{{- if and .Site.Params.enableComments (eq hugo.Environment "production") -}}
-    {{- $scripts = union $scripts (slice "js/comments.js") -}}
-{{- end -}}
-
-{{- if .Site.Params.enableLunrSearch -}}
-    {{- $scripts = union $scripts (partial "third-party/lunr-search.html" .) -}}
-{{- end -}}
-
-{{- if .Site.Params.enableAlgoliaSearch -}}
-    {{- $scripts = union $scripts (partial "third-party/algolia-search.html" .) -}}
-{{- end -}}
-
-{{- $scripts = union $scripts (slice "js/custom.js") -}}
-
-{{- $processedScripts := slice ("" | resources.FromString "dummy.js") -}}
-{{- range $scripts -}}
-    {{- if or (findRE `^https?:` .) (hasPrefix . "/") -}}
-        <script src="{{ . }}" defer></script>
-    {{- else -}}
-        {{- $path := printf "%s/%s" $.Lang (. | replaceRE `\.js$` "-rendered.js") -}}
-        {{- $processedScripts = union $processedScripts (slice (resources.Get . | resources.ExecuteAsTemplate $path $)) -}}
-    {{- end -}}
-{{- end -}}
+{{- $customPath := printf "%s/js/custom-rendered.js" .Lang -}}
+{{- $customScript := resources.Get "js/custom.js" | resources.ExecuteAsTemplate $customPath . -}}
+{{- $separator := resources.FromString (printf "_meme/%s/separator.js" .Lang) "\n;\n" -}}
 
 {{- $path := (strings.TrimPrefix "/" (printf `%s/js/meme.js` .Site.LanguagePrefix)) -}}
+{{- $script := (slice $mainScript $separator $customScript) | resources.Concat $path | resources.Minify -}}
 
-{{- $script := $processedScripts | resources.Concat $path | resources.Minify -}}
 {{- if .Site.Params.enableFingerprint -}}
     {{- $script = $script | resources.Fingerprint -}}
     <script src="{{ $script.RelPermalink }}"
