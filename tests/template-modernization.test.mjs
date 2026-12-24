@@ -260,6 +260,11 @@ test("list page year, month, zodiac, archive and pagination state stay local to 
             (m) => m[1].trim(),
         );
         assert.deepEqual(page2Titles, ["Beta 2024", "Chinese New Year"]);
+        assert.match(page2, /\/js\/meme\.min\.[0-9a-f]{64}\.js/);
+        assert.doesNotMatch(page2, /\/js\/fedishare\.min\./);
+        const fedishare = site.read("fedishare.html");
+        assert.match(fedishare, /\/js\/fedishare\.min\.[0-9a-f]{64}\.js/);
+        assert.doesNotMatch(fedishare, /\/js\/meme\.min\./);
     } finally {
         site.cleanup();
     }

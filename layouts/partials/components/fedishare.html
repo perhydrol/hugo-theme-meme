@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="{{ partial "utils/language-code.html" . }}">
-    {{ .Scratch.Set "fedishare_page" true -}}
     {{ partial "head.html" . }}
-    {{ .Scratch.Delete "fedishare_page" -}}
     {{
         $projects := dict
             "calckey" "share?text={text}"

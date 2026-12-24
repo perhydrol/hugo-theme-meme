@@ -30,7 +30,13 @@
 
     <!-- JavaScript -->
     {{ if ne .Kind "404" }}
-        {{ if .Scratch.Get "fedishare_page" }}
+        {{- $isFedisharePage := false -}}
+        {{- range templates.Current.Ancestors -}}
+            {{- if eq .Name "_partials/components/fedishare.html" -}}
+                {{- $isFedisharePage = true -}}
+            {{- end -}}
+        {{- end -}}
+        {{ if $isFedisharePage }}
             {{ partial "components/fedishare-script.html" . }}
         {{ else }}
             {{ partial "script.html" . }}

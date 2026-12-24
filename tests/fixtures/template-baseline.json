@@ -3281,7 +3281,19 @@
       ],
       "scripts": [
         {
-          "src": "/js/fedishare.min.d597a7d6fab929b9ecccd14dae521e5caa033e3cc450973cf0f5e667789a7076.js"
+          "src": "https://cdn.jsdelivr.net/npm/lunr@2.3.9/lunr.min.js",
+          "defer": true
+        },
+        {
+          "src": "https://cdn.jsdelivr.net/npm/algoliasearch@5.68.0/dist/algoliasearch.umd.js",
+          "defer": true
+        },
+        {
+          "src": "https://cdn.jsdelivr.net/npm/instantsearch.js@5.0.1/dist/instantsearch.production.min.js",
+          "defer": true
+        },
+        {
+          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
         },
         {
           "type": "application/ld+json",
