@@ -4,5 +4,6 @@
     "src" $src
     "integrity" $integrity
     "disableMenu" (.Site.Params.disableMathJaxMenu | default false)
+    "fonts" (.Site.Params.mathjaxFontsPath | default "")
 -}}
 <script type="application/json" id="mathjax-config">{{ $config | jsonify | safeJS }}</script>

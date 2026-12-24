@@ -578,6 +578,10 @@ uglyURLs = false
     # 是否禁用 MathJax 的右鍵選單
     disableMathJaxMenu = false
 
+    # （可選）MathJax v4 字體與擴充資源的基礎路徑。留空時，
+    # 同源腳本使用腳本目錄下的 fonts/，外部腳本使用上游 jsDelivr 字體套件。
+    # mathjaxFontsPath = "/vendor/mathjax/fonts"
+
 
     ######################################
     # Mermaid (https://github.com/mermaid-js/mermaid)

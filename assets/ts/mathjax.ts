@@ -5,6 +5,7 @@ interface MathJaxConfig {
   src: string;
   integrity: string;
   disableMenu: boolean;
+  fonts: string;
 }
 
 interface MathJaxRuntime {
@@ -30,14 +31,44 @@ function readMathJaxConfig(value: unknown): MathJaxConfig | null {
     src,
     integrity: typeof value.integrity === "string" ? value.integrity : "",
     disableMenu: value.disableMenu === true,
+    fonts: typeof value.fonts === "string" ? value.fonts : "",
   };
 }
 
-function createConfiguration(disableMenu: boolean): Record<string, unknown> {
-  const configuration: Record<string, unknown> = {
-    loader: {
-      load: ["[tex]/mhchem"],
+function resolveFontsPath(src: string, configured: string): string | null {
+  if (configured !== "") {
+    try {
+      return new URL(configured, window.location.href).href.replace(/\/+$/, "");
+    } catch {
+      return configured;
+    }
+  }
+  try {
+    const source = new URL(src, window.location.href);
+    if (source.origin === window.location.origin) {
+      return new URL("./fonts", source).href.replace(/\/+$/, "");
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function createConfiguration(
+  disableMenu: boolean,
+  fontsPath: string | null,
+): Record<string, unknown> {
+  const loader: Record<string, unknown> = {
+    load: ["[tex]/mhchem"],
+    failed: (error: unknown): void => {
+      console.error("Could not initialize MathJax", error);
     },
+  };
+  if (fontsPath !== null) {
+    loader.paths = { fonts: fontsPath };
+  }
+  const configuration: Record<string, unknown> = {
+    loader,
     tex: {
       inlineMath: { "[+]": [["$", "$"]] },
       tags: "ams",
@@ -79,7 +110,10 @@ async function initialize(): Promise<void> {
   const scope = window as WindowWithMathJax;
   try {
     if (scope.MathJax === undefined) {
-      scope.MathJax = createConfiguration(config.disableMenu);
+      scope.MathJax = createConfiguration(
+        config.disableMenu,
+        resolveFontsPath(config.src, config.fonts),
+      );
       await loadExternalScript({
         src: config.src,
         integrity: config.integrity,

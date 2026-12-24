@@ -635,6 +635,11 @@ uglyURLs = false
 
     disableMathJaxMenu = false
 
+    # Optional MathJax v4 fonts base path. Leave empty to use
+    # "<mathjax script dir>/fonts" for same-origin scripts, or the
+    # upstream jsDelivr font packages for external scripts.
+    # mathjaxFontsPath = "/vendor/mathjax/fonts"
+
 
     ######################################
     # Mermaid (https://github.com/mermaid-js/mermaid)
