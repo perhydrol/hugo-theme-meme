@@ -2,19 +2,19 @@
   "name": "hugo-theme-meme",
   "private": true,
   "description": "Local maintainer tooling for the MemE Hugo theme",
-  "packageManager": "pnpm@12.30.1",
-  "engines": {
-    "node": ">=20.19.0"
-  },
   "scripts": {
     "typecheck": "tsc -p tsconfig.browser.json --noEmit && tsc -p tsconfig.worker.json --noEmit",
     "lint": "oxlint assets/ts",
-    "format:check": "oxfmt --check assets/ts package.json tsconfig.base.json tsconfig.browser.json tsconfig.worker.json .oxlintrc.json tests/lib/migration-sites.mjs tests/migration-report.mjs",
-    "format": "oxfmt --write assets/ts package.json tsconfig.base.json tsconfig.browser.json tsconfig.worker.json .oxlintrc.json tests/lib/migration-sites.mjs tests/migration-report.mjs"
+    "format:check": "oxfmt --check assets/ts types tests/migration.test.mjs tests/migration-browser.test.mjs tests/migration-report.mjs tests/lib/migration-sites.mjs package.json tsconfig.base.json tsconfig.browser.json tsconfig.worker.json .oxlintrc.json",
+    "format": "oxfmt --write assets/ts types tests/migration.test.mjs tests/migration-browser.test.mjs tests/migration-report.mjs tests/lib/migration-sites.mjs package.json tsconfig.base.json tsconfig.browser.json tsconfig.worker.json .oxlintrc.json"
   },
   "devDependencies": {
     "oxfmt": "0.84.0",
     "oxlint": "1.99.0",
     "typescript": "7.1.2"
-  }
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "packageManager": "pnpm@12.30.1"
 }

@@ -1,120 +1,117 @@
 import { isPromiseLike, isRecord, onDomReady } from "./lib/dom";
 import {
-    appendSearchResult,
-    closeSearchNavigation,
-    detachChildren,
-    searchHeading,
-    searchTarget,
-    truncateToEndOfSentence,
-    type SearchStrings,
+  appendSearchResult,
+  closeSearchNavigation,
+  detachChildren,
+  searchHeading,
+  searchTarget,
+  truncateToEndOfSentence,
+  type SearchStrings,
 } from "./lib/search";
 
 export interface AlgoliaSearchOptions {
-    appId: string;
-    apiKey: string;
-    indexName: string;
-    enableNavToggle: boolean;
-    strings: SearchStrings;
+  appId: string;
+  apiKey: string;
+  indexName: string;
+  enableNavToggle: boolean;
+  strings: SearchStrings;
 }
 
 function reportAsyncFailure(value: unknown): void {
-    if (isPromiseLike(value)) {
-        void Promise.resolve(value).catch((error: unknown) => {
-            console.error("Search request failed", error);
-        });
-    }
+  if (isPromiseLike(value)) {
+    void Promise.resolve(value).catch((error: unknown) => {
+      console.error("Search request failed", error);
+    });
+  }
 }
 
 export function initAlgoliaSearch(options: AlgoliaSearchOptions): void {
-    onDomReady(() => {
-        if (typeof instantsearch !== "function") {
-            console.error("InstantSearch is not available; search was not initialized.");
-            return;
-        }
+  onDomReady(() => {
+    if (typeof instantsearch !== "function") {
+      console.error("InstantSearch is not available; search was not initialized.");
+      return;
+    }
 
-        let search: InstantSearchInstance;
-        try {
-            search = instantsearch({
-                appId: options.appId,
-                apiKey: options.apiKey,
-                indexName: options.indexName,
-            });
-        } catch (error: unknown) {
-            console.error("InstantSearch could not be initialized", error);
-            return;
-        }
+    let search: InstantSearchInstance;
+    try {
+      search = instantsearch({
+        appId: options.appId,
+        apiKey: options.apiKey,
+        indexName: options.indexName,
+      });
+    } catch (error: unknown) {
+      console.error("InstantSearch could not be initialized", error);
+      return;
+    }
 
-        search.addWidget({
-            init(widgetOptions) {
-                const helper = widgetOptions.helper;
-                const input = document.getElementById("search-input");
-                if (!(input instanceof HTMLInputElement)) {
-                    return;
-                }
-                input.addEventListener("input", () => {
-                    try {
-                        reportAsyncFailure(helper.setQuery(input.value).search());
-                    } catch (error: unknown) {
-                        console.error("Search request failed", error);
-                    }
-                });
-            },
+    search.addWidget({
+      init(widgetOptions) {
+        const helper = widgetOptions.helper;
+        const input = document.getElementById("search-input");
+        if (!(input instanceof HTMLInputElement)) {
+          return;
+        }
+        input.addEventListener("input", () => {
+          try {
+            reportAsyncFailure(helper.setQuery(input.value).search());
+          } catch (error: unknown) {
+            console.error("Search request failed", error);
+          }
         });
-
-        search.addWidget({
-            render(widgetOptions) {
-                const term =
-                    typeof widgetOptions.state.query === "string"
-                        ? widgetOptions.state.query
-                        : "";
-                if (term === "") {
-                    return;
-                }
-
-                const hits = widgetOptions.results.hits;
-                const results = Array.isArray(hits) ? hits : [];
-                const target = searchTarget();
-                if (target === null) {
-                    console.error("Search could not find a result container");
-                    return;
-                }
-                detachChildren(target);
-
-                const title = searchHeading(options.strings, results.length, term);
-                target.appendChild(title);
-                document.title = title.textContent ?? "";
-
-                const template = document.getElementById("search-result");
-                if (template instanceof HTMLTemplateElement) {
-                    for (const hit of results) {
-                        if (!isRecord(hit)) {
-                            continue;
-                        }
-                        const href = typeof hit.url === "string" ? hit.url : "";
-                        if (href === "") {
-                            continue;
-                        }
-                        const resultTitle = typeof hit.title === "string" ? hit.title : "";
-                        const summary = typeof hit.summary === "string" ? hit.summary : "";
-                        appendSearchResult(target, template, {
-                            href,
-                            title: resultTitle,
-                            summary: truncateToEndOfSentence(summary, 70),
-                        });
-                    }
-                }
-                title.scrollIntoView(true);
-
-                if (options.enableNavToggle) {
-                    closeSearchNavigation();
-                }
-            },
-        });
-
-        try {
-            reportAsyncFailure(search.start());
-        } catch (error: unknown) {
-            console.error("Search could not start", error);
-        }
+      },
     });
+
+    search.addWidget({
+      render(widgetOptions) {
+        const term = typeof widgetOptions.state.query === "string" ? widgetOptions.state.query : "";
+        if (term === "") {
+          return;
+        }
+
+        const hits = widgetOptions.results.hits;
+        const results = Array.isArray(hits) ? hits : [];
+        const target = searchTarget();
+        if (target === null) {
+          console.error("Search could not find a result container");
+          return;
+        }
+        detachChildren(target);
+
+        const title = searchHeading(options.strings, results.length, term);
+        target.appendChild(title);
+        document.title = title.textContent ?? "";
+
+        const template = document.getElementById("search-result");
+        if (template instanceof HTMLTemplateElement) {
+          for (const hit of results) {
+            if (!isRecord(hit)) {
+              continue;
+            }
+            const href = typeof hit.url === "string" ? hit.url : "";
+            if (href === "") {
+              continue;
+            }
+            const resultTitle = typeof hit.title === "string" ? hit.title : "";
+            const summary = typeof hit.summary === "string" ? hit.summary : "";
+            appendSearchResult(target, template, {
+              href,
+              title: resultTitle,
+              summary: truncateToEndOfSentence(summary, 70),
+            });
+          }
+        }
+        title.scrollIntoView(true);
+
+        if (options.enableNavToggle) {
+          closeSearchNavigation();
+        }
+      },
+    });
+
+    try {
+      reportAsyncFailure(search.start());
+    } catch (error: unknown) {
+      console.error("Search could not start", error);
+    }
+  });
 }

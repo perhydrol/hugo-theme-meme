@@ -56,30 +56,30 @@ enableLangToggle = true
 `;
 
 export function migrationCases() {
-    return [
-        {
-            name: "default",
-            config: readExampleConfig("en"),
-            overrides: [],
-            baseURL: "http://127.0.0.1:1314/",
-        },
-        {
-            name: "all-off",
-            config: readExampleConfig("en"),
-            overrides: [allOffOverride],
-            baseURL: "http://127.0.0.1:1314/",
-        },
-        {
-            name: "production-full",
-            config: readExampleConfig("en"),
-            overrides: [productionOverride],
-            baseURL: "http://127.0.0.1:1314/",
-        },
-        {
-            name: "multilingual-subpath",
-            config: readExampleConfig("en"),
-            overrides: [multilingualOverride],
-            baseURL: "http://127.0.0.1:1314/docs/",
-        },
-    ];
+  return [
+    {
+      name: "default",
+      config: readExampleConfig("en"),
+      overrides: [],
+      baseURL: "http://127.0.0.1:1314/",
+    },
+    {
+      name: "all-off",
+      config: readExampleConfig("en"),
+      overrides: [allOffOverride],
+      baseURL: "http://127.0.0.1:1314/",
+    },
+    {
+      name: "production-full",
+      config: readExampleConfig("en"),
+      overrides: [productionOverride],
+      baseURL: "http://127.0.0.1:1314/",
+    },
+    {
+      name: "multilingual-subpath",
+      config: readExampleConfig("en"),
+      overrides: [multilingualOverride],
+      baseURL: "http://127.0.0.1:1314/docs/",
+    },
+  ];
 }

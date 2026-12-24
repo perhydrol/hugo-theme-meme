@@ -1245,6 +1245,12 @@ uglyURLs = false
     #       downloaded at build time. There
     #       might be build delays.
 
+    fedishareNodeinfoTimeout = 5000
+    # Note: Milliseconds to wait for a Fediverse
+    #       instance’s NodeInfo response before
+    #       falling back to Mastodon-compatible
+    #       sharing.
+
 
     ######################################
     # Related Posts

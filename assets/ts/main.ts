@@ -3,11 +3,7 @@ import { initAlgoliaSearch } from "./algolia-search";
 import { initBackToTop } from "./back-to-top";
 import { initComments } from "./comments";
 import { initCopy } from "./copy";
-import {
-    initDarkModeEarly,
-    initDarkModeInteraction,
-    type DarkModeController,
-} from "./dark-mode";
+import { initDarkModeEarly, initDarkModeInteraction, type DarkModeController } from "./dark-mode";
 import { initForceHttps } from "./force-https";
 import { initHeader } from "./header";
 import { delayTime, throttle } from "./lib/throttle";
@@ -20,57 +16,57 @@ import { initNavToggle } from "./nav-toggle";
 // not add code, listeners or dependency requests to the final bundle.
 
 if (MEME_ENABLE_FORCE_HTTPS) {
-    initForceHttps(params.forceHttpsHost);
+  initForceHttps(params.forceHttpsHost);
 }
 
 if (MEME_ENABLE_HEADER) {
-    initHeader(params.header);
+  initHeader(params.header);
 }
 
 if (MEME_ENABLE_NAV_TOGGLE) {
-    initNavToggle();
+  initNavToggle();
 }
 
 if (MEME_ENABLE_BACK_TO_TOP) {
-    initBackToTop();
+  initBackToTop();
 }
 
 let darkMode: DarkModeController | null = null;
 if (MEME_ENABLE_DARK_MODE) {
-    darkMode = initDarkModeEarly(params.darkMode);
-    initDarkModeInteraction(darkMode);
+  darkMode = initDarkModeEarly(params.darkMode);
+  initDarkModeInteraction(darkMode);
 }
 
 if (MEME_ENABLE_MULTILINGUAL) {
-    initMultilingual();
+  initMultilingual();
 }
 
 if (MEME_ENABLE_COPY) {
-    initCopy(params.copy);
+  initCopy(params.copy);
 }
 
 if (MEME_ENABLE_COMMENTS) {
-    initComments(params.comments);
+  initComments(params.comments);
 }
 
 if (MEME_ENABLE_LUNR_SEARCH) {
-    initLunrSearch(params.lunr);
+  initLunrSearch(params.lunr);
 }
 
 if (MEME_ENABLE_ALGOLIA_SEARCH) {
-    initAlgoliaSearch(params.algolia);
+  initAlgoliaSearch(params.algolia);
 }
 
 // Compatibility surface for custom.js and site template overrides.
 window.throttle = throttle;
 window.delayTime = delayTime;
 window.meme = {
-    throttle,
-    delayTime,
-    ...(darkMode === null
-        ? {}
-        : {
-              getCurrentTheme: darkMode.getCurrentTheme,
-              changeMode: darkMode.changeMode,
-          }),
+  throttle,
+  delayTime,
+  ...(darkMode === null
+    ? {}
+    : {
+        getCurrentTheme: darkMode.getCurrentTheme,
+        changeMode: darkMode.changeMode,
+      }),
 };
