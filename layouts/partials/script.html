@@ -139,7 +139,7 @@
 {{- end -}}
 {{- range $externalScripts -}}
     {{- $integrity := partial "utils/lib-integrity.html" (dict "$" $ "type" .type "lang" .lang "url" .url) -}}
-    <script src="{{ .url }}" defer{{ with $integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}></script>
+    <script src="{{ .url }}" defer data-cfasync="false"{{ with $integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}></script>
 {{- end -}}
 
 {{- $buildPath := strings.TrimPrefix "/" (printf "%s/js/meme.build.js" .Site.LanguagePrefix) -}}
@@ -162,9 +162,9 @@
 
 {{- if .Site.Params.enableFingerprint -}}
     {{- $script = $script | resources.Fingerprint -}}
-    <script src="{{ $script.RelPermalink }}"
+    <script src="{{ $script.RelPermalink }}" data-cfasync="false"
     {{- if .Site.Params.enableSRI }} integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous"{{- end -}}
     ></script>
 {{- else -}}
-    <script src="{{ $script.RelPermalink }}"></script>
+    <script src="{{ $script.RelPermalink }}" data-cfasync="false"></script>
 {{- end }}

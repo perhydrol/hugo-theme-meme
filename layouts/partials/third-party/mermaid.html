@@ -12,5 +12,5 @@
     "useCurrentTheme" (.Site.Params.enableDarkMode | default false)
     "initialTheme" $initialTheme
 -}}
-<script src="{{ $src }}" defer{{ with $integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}></script>
+<script src="{{ $src }}" defer data-cfasync="false"{{ with $integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}></script>
 <script type="application/json" id="mermaid-config">{{ $config | jsonify | safeJS }}</script>

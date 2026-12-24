@@ -12,9 +12,9 @@
 
 {{- if .Site.Params.enableFingerprint -}}
     {{- $script = $script | resources.Fingerprint -}}
-    <script src="{{ $script.RelPermalink }}"
+    <script src="{{ $script.RelPermalink }}" data-cfasync="false"
     {{- if .Site.Params.enableSRI }} integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous"{{- end -}}
     ></script>
 {{- else -}}
-    <script src="{{ $script.RelPermalink }}"></script>
+    <script src="{{ $script.RelPermalink }}" data-cfasync="false"></script>
 {{- end }}

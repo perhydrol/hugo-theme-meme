@@ -2,5 +2,5 @@
 {{- $integrity := partial "utils/lib-integrity.html" (dict "$" . "type" "qrcode" "url" $src) -}}
 {{- $config := dict "data" .Permalink -}}
 
-<script src="{{ $src }}" defer{{ with $integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}></script>
+<script src="{{ $src }}" defer data-cfasync="false"{{ with $integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}></script>
 <script type="application/json" id="qrcode-config">{{ $config | jsonify | safeJS }}</script>
