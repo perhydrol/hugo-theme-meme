@@ -498,7 +498,7 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
     @include postNav.styles();
 {{ end }}
 
-{{ if .Site.Params.enableComments }}
+{{ if or .Site.Params.enableComments .Site.Params.lazyLoadThirdParty }}
     @include comments.styles($duration: $duration);
 {{ end }}
 

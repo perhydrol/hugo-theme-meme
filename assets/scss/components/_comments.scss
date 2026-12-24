@@ -1,20 +1,35 @@
 @use "../utils/functions" as fn;
 
 @mixin styles($duration) {
-    .load-comments {
+    .load-comments,
+    .third-party-deferred {
         margin-top: 5em;
         text-align: center;
     }
 
-    #load-comments {
+    #load-comments,
+    .third-party-load-button,
+    .third-party-retry {
         cursor: pointer;
         display: inline-block;
         background-color: var(--color-contrast-lower);
         padding: 0.5em 1em;
         border-radius: 1em;
         transition: background-color $duration;
+        border: 0;
+        font: inherit;
+        color: inherit;
         &:hover {
             background-color: fn.alpha(var(--color-primary), 0.3);
         }
+    }
+
+    .third-party-status {
+        margin-top: 0.75em;
+        color: var(--color-contrast-medium);
+    }
+
+    .third-party-retry {
+        margin-left: 0.75em;
     }
 }
