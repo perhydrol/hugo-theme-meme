@@ -104,7 +104,7 @@ test("default paths resolve from the manifest with exact versions", () => {
             "/npm/mathjax@3.1.2/es5/tex-mml-chtml.js",
             "/npm/medium-zoom@1.1.2/dist/medium-zoom.min.js",
             "/npm/mermaid@8.8.3/dist/mermaid.min.js",
-            "/npm/qrcode-generator@1.4.4/qrcode.min.js",
+            "/npm/qrcode-generator@2.0.4/dist/qrcode.js",
             "/npm/valine@1.4.14/dist/Valine.min.js",
             "https://giscus.app/client.js",
             "https://utteranc.es/client.js",

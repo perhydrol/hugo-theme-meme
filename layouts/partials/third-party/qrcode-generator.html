@@ -6,7 +6,8 @@
     const typeNumber = 0;
     const errorCorrectionLevel = 'L';
     const qr = qrcode(typeNumber, errorCorrectionLevel);
-    qr.addData('{{ .Permalink }}');
+    qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+    qr.addData({{ .Permalink | jsonify | safeJS }});
     qr.make();
     document.getElementById('qrcode-img').innerHTML = qr.createImgTag();
 </script>

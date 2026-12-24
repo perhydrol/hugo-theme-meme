@@ -1476,7 +1476,7 @@ uglyURLs = false
         # mathjax = "/npm/mathjax@3.1.2/es5/tex-mml-chtml.js"
         # medium_zoom = "/npm/medium-zoom@1.1.2/dist/medium-zoom.min.js"
         # mermaid = "/npm/mermaid@8.8.3/dist/mermaid.min.js"
-        # qrcode = "/npm/qrcode-generator@1.4.4/qrcode.min.js"
+        # qrcode = "/npm/qrcode-generator@2.0.4/dist/qrcode.js"
         # valine = "/npm/valine@1.4.14/dist/Valine.min.js"
         # 完整的服務地址會整體替換，不與 host 拼接：
         # busuanzi = "https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"

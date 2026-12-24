@@ -4,6 +4,7 @@
 import test, { before, after } from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
+import { createRequire } from "node:module";
 import { buildSite, readExampleConfig } from "./lib/site.mjs";
 import { ensurePackage } from "./lib/packages.mjs";
 import { serve, launchBrowser, openPage } from "./browser.mjs";
@@ -210,6 +211,137 @@ const instantPagePages = {
     "posts/target.md": "---\ntitle: Target\n---\nTarget page.\n",
     "posts/touch-target.md": "---\ntitle: Touch Target\n---\nTouch target page.\n",
 };
+
+const require = createRequire(import.meta.url);
+const jsQRPath = require.resolve("jsqr");
+
+const qrcodeOverride = `[params]
+mainSections = ["posts"]
+enablePostShare = true
+displayPostShare = true
+postShareItems = ["qrcode"]
+enableMediumZoom = false
+enableInstantPage = false
+enableLunrSearch = false
+enableAlgoliaSearch = false
+enableComments = false
+enableCopy = false
+enableKaTeX = false
+enableMathJax = false
+enableMermaid = false
+`;
+
+const longQrSlug = `long-${"segment-".repeat(18)}end`;
+const qrPages = {
+    "posts/qr-normal.md": `---
+title: "QR Normal"
+date: 2026-12-01
+url: "/posts/qr-normal/"
+---
+body
+`,
+    "posts/qr-chinese.md": `---
+title: "QR Chinese"
+date: 2026-12-01
+url: "/posts/中文-路径/"
+---
+body
+`,
+    "posts/qr-long.md": `---
+title: "QR Long"
+date: 2026-12-01
+url: "/posts/${longQrSlug}/"
+---
+body
+`,
+};
+
+async function decodeQrInPage(page) {
+    return page.evaluate(() => {
+        const img = document.querySelector("#qrcode-img img");
+        const canvas = document.createElement("canvas");
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const context = canvas.getContext("2d");
+        context.drawImage(img, 0, 0);
+        const image = context.getImageData(0, 0, canvas.width, canvas.height);
+        const result = window.jsQR(image.data, image.width, image.height);
+        return {
+            data: result?.data ?? null,
+            canonical: document.querySelector('link[rel="canonical"]')?.getAttribute("href"),
+            qrScript: document.querySelector('script[src*="qrcode-generator"]')?.getAttribute("src"),
+        };
+    });
+}
+
+test("qrcode-generator 2.0.4 decodes normal, Chinese-path and long URLs exactly", async () => {
+    const site = buildSite({
+        config: readExampleConfig("en"),
+        overrides: [qrcodeOverride],
+        content: qrPages,
+    });
+    const server = await serve(site.publicDir);
+    try {
+        const pageUrls = [
+            "/posts/qr-normal/",
+            "/posts/%E4%B8%AD%E6%96%87-%E8%B7%AF%E5%BE%84/",
+            `/posts/${longQrSlug}/`,
+        ];
+        for (const pageUrl of pageUrls) {
+            const session = await openPage(browser, server.origin + pageUrl);
+            try {
+                const { page, pageErrors } = session;
+                await page.waitForFunction(
+                    () => {
+                        const img = document.querySelector("#qrcode-img img");
+                        return Boolean(img && img.complete && img.naturalWidth > 0);
+                    },
+                    null,
+                    { timeout: 15000 },
+                );
+                await page.addScriptTag({ path: jsQRPath });
+                const decoded = await decodeQrInPage(page);
+                assert.equal(decoded.qrScript, "https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js");
+                assert.ok(decoded.canonical, "page has a canonical URL");
+                assert.equal(decoded.data, decoded.canonical, `QR for ${pageUrl} must match the page permalink`);
+                assert.deepEqual(pageErrors, []);
+            } finally {
+                await session.context.close();
+            }
+        }
+
+        // Query-string, percent-encoded and raw UTF-8 input through the loaded browser global.
+        const queryUrl =
+            "http://127.0.0.1:1314/posts/qr-normal/?a=1&b=two%20words&q=%E4%B8%AD%E6%96%87&raw=中文";
+        const session = await openPage(browser, server.origin + pageUrls[0]);
+        try {
+            await session.page.waitForFunction(() => typeof window.qrcode === "function");
+            await session.page.addScriptTag({ path: jsQRPath });
+            const decodedQuery = await session.page.evaluate(async (url) => {
+                const qr = qrcode(0, "L");
+                qr.addData(url);
+                qr.make();
+                const img = new Image();
+                img.src = qr.createDataURL();
+                await img.decode();
+                const canvas = document.createElement("canvas");
+                canvas.width = img.naturalWidth;
+                canvas.height = img.naturalHeight;
+                const context = canvas.getContext("2d");
+                context.drawImage(img, 0, 0);
+                const image = context.getImageData(0, 0, canvas.width, canvas.height);
+                return window.jsQR(image.data, image.width, image.height)?.data ?? null;
+            }, queryUrl);
+            assert.equal(decodedQuery, queryUrl);
+            assert.deepEqual(session.pageErrors, []);
+        } finally {
+            await session.context.close();
+        }
+    } finally {
+        await server.close();
+        site.cleanup();
+    }
+});
 
 test("instant.page 5.2.0 module preloads only eligible internal links", async () => {
     const site = buildSite({

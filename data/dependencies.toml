@@ -72,9 +72,9 @@
         mermaid = "dist/mermaid.min.js"
 
 [meme.npm.qrcode-generator]
-    version = "1.4.4"
+    version = "2.0.4"
     [meme.npm.qrcode-generator.assets]
-        qrcode = "qrcode.min.js"
+        qrcode = "dist/qrcode.js"
 
 [meme.npm.valine]
     version = "1.4.14"
