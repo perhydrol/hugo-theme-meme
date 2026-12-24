@@ -94,8 +94,15 @@ export async function launchBrowser() {
     }
 }
 
-export async function openPage(browser, url, { viewport, blockFonts = false, ...contextOptions } = {}) {
+export async function openPage(
+    browser,
+    url,
+    { viewport, blockFonts = false, initScripts = [], ...contextOptions } = {},
+) {
     const context = await browser.newContext({ viewport, ...contextOptions });
+    for (const script of initScripts) {
+        await context.addInitScript({ content: script });
+    }
     if (blockFonts) {
         await context.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, (route) => route.abort());
     }

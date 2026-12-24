@@ -7,6 +7,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { buildSite, readExampleConfig } from "./lib/site.mjs";
 import { ensurePackage } from "./lib/packages.mjs";
+import { observeLunr } from "./lib/lunr-observer.mjs";
 import { serve, launchBrowser, openPage } from "./browser.mjs";
 
 let browser;
@@ -468,7 +469,10 @@ async function runSearch(site, query) {
     const server = await serve(site.publicDir);
     let session;
     try {
-        session = await openPage(browser, server.origin + "/", { blockFonts: true });
+        session = await openPage(browser, server.origin + "/", {
+            blockFonts: true,
+            initScripts: [observeLunr],
+        });
         const { page } = session;
         await page.waitForSelector("#search-input", { state: "attached" });
         await page.locator("#search-input").focus();
@@ -493,6 +497,12 @@ async function runSearch(site, query) {
                 text: link.textContent,
                 href: link.getAttribute("href"),
             })),
+            lunr: {
+                calls: window.__memeLunrObserver.calls,
+                plugins: window.__memeLunrObserver.plugins,
+                hasGerman: typeof window.lunr?.de === "function",
+                hasJapanese: typeof window.lunr?.ja === "function",
+            },
         }));
         return { ...result, session, site, server, origin: server.origin };
     } catch (error) {
@@ -527,6 +537,8 @@ test("English search normalizes NFD index text and NFD queries to NFC", async ()
         const requests = search.session.requests;
         assert.ok(requests.some((url) => url.includes("lunr@2.3.9/lunr.min.js")));
         assert.ok(!requests.some((url) => url.includes("lunr-languages")));
+        assert.equal(search.lunr.calls, 1);
+        assert.deepEqual(search.lunr.plugins, []);
         assert.equal(search.session.responses.filter((response) => response.url.startsWith(search.origin) && response.status >= 400).length, 0);
     } finally {
         await finishSearch(search);
@@ -566,6 +578,9 @@ test("German (de-de) search loads lunr.de and matches Haus to Häuser", async ()
         assert.ok(lunrRequests.some((url) => url.endsWith("/min/lunr.stemmer.support.min.js")));
         assert.ok(lunrRequests.some((url) => url.endsWith("/min/lunr.de.min.js")));
         assert.ok(!lunrRequests.some((url) => url.endsWith("/min/lunr.de-de.min.js")));
+        assert.equal(search.lunr.calls, 1);
+        assert.equal(search.lunr.plugins.length, 1, "the German plugin is registered");
+        assert.ok(search.lunr.plugins[0] === search.lunr.de, "the builder receives lunr.de itself");
         assert.deepEqual(search.session.responses.filter((response) => response.url.startsWith(search.origin) && response.status >= 400), []);
     } finally {
         await finishSearch(search);
@@ -589,6 +604,9 @@ test("Japanese search loads tinyseg before stemmer support and lunr.ja", async (
         const stemmer = lunrRequests.findIndex((url) => url.endsWith("/min/lunr.stemmer.support.min.js"));
         const japanese = lunrRequests.findIndex((url) => url.endsWith("/min/lunr.ja.min.js"));
         assert.ok(tinyseg >= 0 && tinyseg < stemmer && stemmer < japanese);
+        assert.equal(search.lunr.calls, 1);
+        assert.equal(search.lunr.plugins.length, 1, "the Japanese plugin is registered");
+        assert.ok(search.lunr.plugins[0] === search.lunr.ja, "the builder receives lunr.ja itself");
         assert.deepEqual(search.session.responses.filter((response) => response.url.startsWith(search.origin) && response.status >= 400), []);
     } finally {
         await finishSearch(search);
@@ -613,6 +631,8 @@ test("unsupported language and Chinese fall back to the default pipeline without
             assert.ok(search.results.some((result) => result.href === pathValue), `${lang} fallback should find its page`);
             assert.ok(!search.session.pageErrors.length);
             assert.ok(!search.session.requests.some((url) => url.includes("lunr-languages")));
+            assert.equal(search.lunr.calls, 1);
+            assert.deepEqual(search.lunr.plugins, [], `${lang} must use Lunr's default pipeline`);
             assert.deepEqual(search.session.responses.filter((response) => response.url.startsWith(search.origin) && response.status >= 400), []);
         } finally {
             await finishSearch(search);
@@ -727,6 +747,9 @@ test("all four modernized libraries work together on one enabled production site
             const searchRequests = search.session.requests;
             assert.ok(searchRequests.some((url) => url.includes("lunr-languages@1.24.0/min/lunr.de.min.js")));
             assert.ok(searchRequests.some((url) => url.endsWith("/min/lunr.stemmer.support.min.js")));
+            assert.equal(search.lunr.calls, 1);
+            assert.equal(search.lunr.plugins.length, 1);
+            assert.ok(search.lunr.plugins[0] === search.lunr.de);
             assert.ok(searchRequests.some((url) => url.includes("instant.page@5.2.0/instantpage.js")));
             assert.deepEqual(
                 search.session.responses.filter(
