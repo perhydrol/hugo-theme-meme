@@ -86,7 +86,8 @@ npm test                # 全部
 - **Dart Sass 2.3.0 样式迁移**（`scss.test.mjs`）
   - 默认与非默认字号、行高、宽度、时长下，首字下沉边距/行高、列表标记宽高、锚点过渡、内边距、`--header-height`、`--max-width` 与响应式断点数值均正确
   - 全关配置不输出主题切换、语言切换、导航按钮、搜索、分享、评论、返回顶部、暗色主题和搜索响应式规则；默认配置保留对应规则；暗色默认主题和自定义主色按参数输出媒体查询与属性主题
-  - 站点 `_custom.scss` 支持纯 CSS、引用历史变量与调用 `blur`/`tabSize` 等混入，输出位于主题 CSS 末尾且不产生弃用警告
+  - 站点 `_custom.scss` 支持纯 CSS、引用历史变量与调用 `blur`/`tabSize` 等混入，输出位于主题 CSS 末尾且不产生弃用警告；兼容桥的 `str-replace`、`strip-unit`、`defineColorHSL`、`light-theme`、`dark-theme` 均有断言
+  - 弃用守卫同时识别 Hugo 的 `Dart Sass:` 警告前缀与原始 `DEPRECATED`/`DEPRECATION WARNING` 文本；方式与 `migrationCases()` 按名称取样，不依赖数组顺序
   - 修改站点 `_custom.scss` 后正常指纹重建并替换旧内容；多语言子路径下 `en`/`de` 样式隔离，字体路径带子路径，CSS 指纹与 SRI 摘要匹配最终字节
   - 主题源码保护检查：不存在 `@import`，也不存在 `calc()` 内 Sass 插值
 - **TypeScript 迁移行为**（`migration-browser.test.mjs`）
@@ -125,7 +126,7 @@ npm test                # 全部
 - 验证节点：`2.3.0` 下 8 个样站（三份示例配置、default、all-off、production-full、multilingual-subpath、custom-override）全部构建通过，无 Sass 弃用警告
 - 浏览器：Google Chrome `159.0.8154.113`（headless）；40 对整页截图 SHA-256 全部一致，计算样式仅 `--header-height` 自定义属性原始表示不同；未运行 Firefox、Safari、Chrome 90 等旧引擎
 - `npm ci`：从 `tests/package-lock.json` 安装 2 个包成功
-- `npm test`：**78 / 78 通过**（40 条构建用例 + 38 条浏览器用例），`fail=0`、`skipped=0`
-- 负向验证：临时硬编码代码内边距后 `SCSS arithmetic` 用例失败，恢复后通过
+- `npm test`：**80 / 80 通过**（42 条构建用例 + 38 条浏览器用例），`fail=0`、`skipped=0`
+- 负向验证：临时硬编码代码内边距后 `SCSS arithmetic` 用例失败；临时把 `string.unquote` 改回全局 `unquote` 后弃用守卫失败（捕获 `DEPRECATED [global-builtin]`）；均恢复后重跑通过
 - 检查结果：`pnpm typecheck`、`pnpm lint`、`pnpm format:check` 均退出码 0
 - 体积、样站矩阵、兼容例外与未验证项见 [Dart Sass 迁移交付报告](../docs/dart-sass-migration-handoff.md)

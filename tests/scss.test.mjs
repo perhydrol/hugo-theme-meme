@@ -33,7 +33,16 @@ function soleCss(site) {
 }
 
 function assertNoDeprecations(stderr) {
-  assert.ok(!/DEPRECATED \[/.test(stderr), `unexpected Sass deprecation:\n${stderr}`);
+  assert.ok(
+    !/Dart Sass:/.test(stderr) && !/\b(?:DEPRECATED|DEPRECATION WARNING)\b/.test(stderr),
+    `unexpected Dart Sass warning:\n${stderr}`,
+  );
+}
+
+function migrationCase(name) {
+  const found = migrationCases().find((entry) => entry.name === name);
+  assert.ok(found, `missing migration sample: ${name}`);
+  return found;
 }
 
 function parseAttributes(raw) {
@@ -113,8 +122,19 @@ listWidth = 44
   }
 });
 
+test("deprecation guard rejects Hugo and raw Dart Sass warning formats", () => {
+  for (const warning of [
+    "WARN  Dart Sass: DEPRECATED [import]: Sass @import rules are deprecated",
+    "WARN  Dart Sass: DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated",
+    "DEPRECATED [if-function]: The Sass if() function.",
+  ]) {
+    assert.throws(() => assertNoDeprecations(warning));
+  }
+  assert.doesNotThrow(() => assertNoDeprecations(""));
+});
+
 test("SCSS feature flags conditionally emit themes, navigation, search, and responsive rules", () => {
-  const allOff = buildSite(migrationCases()[1]);
+  const allOff = buildSite(migrationCase("all-off"));
   try {
     assertNoDeprecations(allOff.stderr);
     const css = soleCss(allOff).text;
@@ -136,7 +156,7 @@ test("SCSS feature flags conditionally emit themes, navigation, search, and resp
     allOff.cleanup();
   }
 
-  const enabled = buildSite(migrationCases()[0]);
+  const enabled = buildSite(migrationCase("default"));
   try {
     assertNoDeprecations(enabled.stderr);
     const css = soleCss(enabled).text;
@@ -188,7 +208,7 @@ const customScss = `.custom-pure { border: 1px solid #123456; }
 }
 `;
 
-test("site custom SCSS override keeps CSS, legacy variables, and theme mixins without Sass imports", () => {
+test("site custom SCSS override keeps CSS, legacy variables, and theme mixins", () => {
   const site = buildSite({
     config: readExampleConfig("en"),
     overrides: [
@@ -210,6 +230,49 @@ duration = 0.7
         `.custom-pure{border:1px solid #123456}.custom-vars{font-size:17px;line-height:1.9;width:40em;padding-left:38em;transition-duration:.7s;max-width:765px;color:hsla(var(--color-primary-h), var(--color-primary-s), var(--color-primary-l), 0.5);-webkit-backdrop-filter:saturate(180%) blur(1em);backdrop-filter:saturate(180%) blur(1em);-moz-tab-size:4;tab-size:4}`,
       ),
       "custom override should be appended after theme CSS",
+    );
+  } finally {
+    site.cleanup();
+  }
+});
+
+test("compatibility bridge exposes historical functions and mixins to site overrides", () => {
+  const site = buildSite({
+    config: readExampleConfig("en"),
+    extraFiles: {
+      "assets/scss/custom/_custom.scss": `.bridge-functions {
+  content: str-replace("a-b-c", "-", "_");
+  z-index: strip-unit(12px);
+}
+.bridge-colors {
+  @include defineColorHSL(--custom-color, 10, 20%, 30%);
+  color: var(--custom-color);
+}
+.bridge-light { @include light-theme; }
+.bridge-dark { @include dark-theme; }
+`,
+    },
+  });
+  try {
+    assertNoDeprecations(site.stderr);
+    const css = soleCss(site).text;
+    assert.ok(
+      css.includes('.bridge-functions{content:"a_b_c";z-index:12}'),
+      "str-replace and strip-unit should remain available",
+    );
+    assert.ok(
+      css.includes(
+        ".bridge-colors{--custom-color:hsl(10, 20%, 30%);--custom-color-h:10;--custom-color-s:20%;--custom-color-l:30%;color:var(--custom-color)}",
+      ),
+      "defineColorHSL should remain available",
+    );
+    assert.ok(
+      css.includes('.bridge-light{--theme-name: "light";--color-primary:hsl(220, 90%, 56%);'),
+      "light-theme should remain available",
+    );
+    assert.ok(
+      css.includes('.bridge-dark{--theme-name: "dark";--color-primary:hsl(201, 65%, 62%);'),
+      "dark-theme should remain available",
     );
   } finally {
     site.cleanup();

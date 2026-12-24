@@ -64,9 +64,11 @@
 
 ## 6. 测试与维护者检查
 
-- `npm test`（`tests/`，Dart Sass `2.3.0`）：**78 / 78 通过**（40 条构建用例 + 38 条浏览器用例），`fail=0`、`skipped=0`。
-- 新增 `scss.test.mjs`（6 条）：默认/非默认算术数值、条件输出、全关无残留、暗色默认主题与主色、用户覆盖纯 CSS/历史变量/混入、覆盖增量重建、多语言子路径隔离与指纹/SRI、源码无 `@import` 与 `calc()` 插值。
-- 负向验证：临时把 `_single.scss` 的 `math.div` 内边距替换为硬编码 `2px 4px`，`SCSS arithmetic` 用例按非默认期望失败（退出码 1）；恢复文件后重跑通过（退出码 0）。
+- `npm test`（`tests/`，Dart Sass `2.3.0`）：**80 / 80 通过**（42 条构建用例 + 38 条浏览器用例），`fail=0`、`skipped=0`。
+- 新增 `scss.test.mjs`（8 条）：默认/非默认算术数值、条件输出、全关无残留、暗色默认主题与主色、用户覆盖纯 CSS/历史变量/混入、兼容桥函数与主题混入、覆盖增量重建、多语言子路径隔离与指纹/SRI、弃用警告格式守卫、源码无 `@import` 与 `calc()` 插值。
+- 负向验证：
+  - 临时把 `_single.scss` 的 `math.div` 内边距替换为硬编码 `2px 4px`，`SCSS arithmetic` 用例按非默认期望失败（退出码 1）；恢复文件后重跑通过（退出码 0）。
+  - 临时把 `utils/_mixins.scss` 的 `string.unquote` 改回全局 `unquote`，弃用守卫捕获 `WARN Dart Sass: DEPRECATED [global-builtin]` 并失败（退出码 1）；恢复后重跑通过（退出码 0）。
 - 指纹/SRI 组合沿用并扩展现有测试：CSS 与 JS 的 SHA-256 文件名、SHA-256/SHA-384 SRI 与最终字节一致，关闭时无 integrity。
 - 维护者检查：`pnpm typecheck`、`pnpm lint`、`pnpm format:check` 均退出码 0。
 - 独立构建：在无前端依赖的最终提交工作区中，用独立 Dart Sass `2.3.0` 构建 `en`、`zh-cn`、`zh-tw` 三份示例配置，均生成非空指纹 CSS、主 JS 与 Fedishare JS；详见 `tests/README.md` 迁移验证记录。
