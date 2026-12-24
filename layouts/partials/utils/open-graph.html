@@ -18,9 +18,9 @@
 <meta property="og:site_name" content="{{ $.Site.Title }}" />
 <meta property="og:locale" content="{{ $.Site.Language.Lang }}" />
 {{- if and hugo.IsMultilingual $.IsTranslated -}}
-    {{- range $.Site.Languages -}}
-        {{ if ne .Lang $.Site.Language.Lang }}
-            <meta property="og:locale:alternate" content="{{ . }}" />
+    {{- range partial "utils/languages.html" $ -}}
+        {{ if ne .lang $.Site.Language.Lang }}
+            <meta property="og:locale:alternate" content="{{ .lang }}" />
         {{ end }}
     {{- end -}}
 {{- end -}}

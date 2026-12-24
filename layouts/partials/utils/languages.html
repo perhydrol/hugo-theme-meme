@@ -1,0 +1,21 @@
+{{- /* Normalized site language list for Hugo before and after .Site.Languages was removed. */ -}}
+{{- $languages := slice -}}
+{{- if ge hugo.Version "0.156.0" -}}
+    {{- range hugo.Sites -}}
+        {{- $language := .Language -}}
+        {{- $languages = $languages | append (dict
+            "lang" $language.Lang
+            "name" (partial "utils/language-name.html" $language)
+            "url" .Home.RelPermalink
+        ) -}}
+    {{- end -}}
+{{- else -}}
+    {{- range site.Languages -}}
+        {{- $languages = $languages | append (dict
+            "lang" .Lang
+            "name" (partial "utils/language-name.html" .)
+            "url" (.Lang | relURL)
+        ) -}}
+    {{- end -}}
+{{- end -}}
+{{- return $languages -}}

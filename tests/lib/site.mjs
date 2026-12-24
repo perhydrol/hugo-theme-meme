@@ -91,6 +91,8 @@ export function createSite({
     data = {},
     layouts = {},
     extraFiles = {},
+    baseURL = "http://127.0.0.1:1314/",
+    environment = "production",
 } = {}) {
     const siteDir = fs.mkdtempSync(path.join(os.tmpdir(), "meme-lab-"));
     const publicDir = path.join(siteDir, "public");
@@ -137,9 +139,9 @@ export function createSite({
         "--config",
         configNames.join(","),
         "--baseURL",
-        "http://127.0.0.1:1314/",
+        baseURL,
         "--environment",
-        "production",
+        environment,
         "--gc",
         "--cleanDestinationDir",
         "--logLevel",
