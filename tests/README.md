@@ -100,6 +100,13 @@ npm test                # 全部
   - CSP：测试服务器下发仅同源强制策略后，主题、搜索、KaTeX 与主题切换仍正常；带引号、尖括号和非 ASCII 字符的标题、搜索结果与 Mermaid 源码保持文本节点而非 HTML
   - 构建期 Fediverse：站点 `data/fediverse_instances.toml` 的本地实例列表优先于远程请求
   - 真实固定包集成：`mathjax@4.1.3`（含本地 `@mathjax/mathjax-newcm-font@4.1.3`、`@mathjax/mathjax-mhchem-font-extension@4.1.3`）渲染行内/独立/AMS/mhchem/长公式并保持同源；缺少本地字体包时报告失败、保留原始 TeX 且不回落公共 CDN；`mermaid@9.4.3` 渲染多图、保存源码并在主题切换后重绘；`algoliasearch@5.68.0` + `instantsearch.js@5.0.1` 使用受限搜索 Key 完成查询与结果渲染
+- **Hugo 模板架构现代化**（`template-modernization.test.mjs`）
+  - 固定样站的结构化基线：输出路径、重定向、canonical、head 元数据、脚本顺序、正文 token（保留 `pre` 空白）、重复 ID、JSON/XML 解析结果与资源指纹
+  - 主题副本插桩验证首页、文章、栏目/嵌套栏目、分类集合/词条、标签集合/词条、404、SearchIndex、Algolia、RSS、Atom 的默认命中与基础布局；删除分类模板后的兜底
+  - 站点同路径覆盖、六组 `custom/` 扩展入口的出现次数与顺序、普通局部模板覆盖、完整页面模板覆盖、Render Hooks 覆盖与主题无全局钩子
+  - 列表年份/月份/生肖/i18nYear、跨年归档、空栏目、分页、`hideInHomepage`、显式 false/空值/页面参数优先级、站点数据与语言辅助模板
+  - 本地搜索纯文本与 Algolia HTML 字段/顺序/类型、订阅嵌套栏目/唯一 ID/绝对链接/空站/单篇/多语言子路径、输出格式组合、Hugo server 增量重建
+  - 引号、尖括号、实体、中文/日文与 Markdown 在 HTML、JSON-LD、搜索和订阅中的转义边界
 - **TypeScript 迁移行为**（`migration-browser.test.mjs`）
   - A：共享 `throttle` 的首调用/尾调用及回调上下文、连续滚动、页头自动隐藏、返回顶部、单次菜单切换、resize/滚动收起、多语言悬停与跳转、单语言无切换器、仅生产且同主机强制 HTTPS、缺失目标节点、404 无脚本
   - B：首屏偏好设置早于 `DOMContentLoaded`、系统/用户/强制覆盖、三态循环、meta 颜色、同源多标签 `storage` 同步、Giscus/Utterances `postMessage` 主题、Mermaid 配置可见与重绘、评论自动/手动单次加载、无提供方、脚本失败、代码块/行号表复制、自动隐藏、原生成功与拒绝、polyfill 成功与失败、带引号/换行/中文/模板插值文案
@@ -150,3 +157,13 @@ npm test                # 全部
 - `npm test`：**105 / 105 通过**（54 条构建用例 + 51 条浏览器用例），`fail=0`、`skipped=0`；其中第三方治理用例 25 条（12 条构建 + 13 条浏览器）
 - 检查结果：`pnpm typecheck`、`pnpm lint`、`pnpm format:check` 均退出码 0
 - 未验证范围：Chrome 90 / Firefox 90 / Safari 15.0 真机、真实付费 Algolia 服务与真实密钥、Giscus/Utterances/Disqus/Valine/Remark42 线上后端；服务清单、迁移指南、CSP 示例与版本决定分别见 [第三方服务参考表](../docs/third-party-services.md)、[Valine 迁移指南](../docs/valine-migration.md)、[Gitalk 移除指南](../docs/gitalk-migration.md)、[CSP 示例](../docs/content-security-policy.md) 与 [升级决定记录](../docs/third-party-upgrade-decisions.md)
+
+## Hugo 模板架构现代化验证记录（2026-12-24）
+
+- 开工基线：`76ea192`；Hugo `v0.173.0-25edd77351ed79b7d1d576d192f449f2f7d6bd59 windows/amd64`；Dart Sass `2.3.0`
+- 操作系统：Microsoft Windows 10 IoT Enterprise LTSC `10.0.19044`，64 位
+- 浏览器：Google Chrome `159.0.8154.113`（headless，`playwright-core@1.66.1`）；未运行 Firefox、Safari 或旧版本浏览器
+- `npm run test:build`：**68 / 68 通过**（含新增模板用例 14 条）；`npm run test:browser`：**51 / 51 通过**；`fail=0`、`skipped=0`
+- 检查结果：`pnpm typecheck`、`pnpm lint`、`pnpm format:check` 均退出码 0
+- 结构化输出差异仅两项并已解释：修复 `fedishare_page` 共享 Scratch 导致的 `page/2` 脚本污染；修复 Windows 下嵌套栏目路径分隔符
+- 缓存评估：正式计时收益落在波动范围，未保留新增缓存；性能原始记录、查找对照表与保留状态见 [模板现代化交付报告](../docs/hugo-template-modernization-handoff.md) 与 [查找与覆盖对照表](../docs/template-lookup.md)
