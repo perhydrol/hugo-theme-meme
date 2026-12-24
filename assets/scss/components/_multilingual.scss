@@ -1,31 +1,33 @@
-#lang-switcher {
-    position: relative;
-    z-index: 4;
-    color: var(--color-contrast-medium);
-}
-
-#langs {
-    display: none;
-    position: absolute;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    li {
-        width: max-content;
-    }
-}
-
-@if ($headerLayoutFlex) {
+@mixin styles($header-layout-flex) {
     #lang-switcher {
-        display: inline-block;
+        position: relative;
+        z-index: 4;
+        color: var(--color-contrast-medium);
     }
+
     #langs {
-        left: 0;
-        right: 0;
+        display: none;
+        position: absolute;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        li {
+            width: max-content;
+        }
     }
-} @else {
-    #lang-switcher {
-        padding: 1em;
-        float: left;
+
+    @if ($header-layout-flex) {
+        #lang-switcher {
+            display: inline-block;
+        }
+        #langs {
+            left: 0;
+            right: 0;
+        }
+    } @else {
+        #lang-switcher {
+            padding: 1em;
+            float: left;
+        }
     }
 }

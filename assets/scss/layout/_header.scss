@@ -1,90 +1,90 @@
-.header {
-    z-index: 3;
-}
+@use "sass:math";
+@use "../utils/functions" as fn;
+@use "../utils/mixins" as mx;
 
-@if ($headerLayoutFlex) {
+@mixin styles($font-size, $duration, $post-width, $list-width, $header-layout-flex, $enable-header-auto-hide, $header-background: null, $site-brand-svg: false, $site-brand-svg-width: null, $site-brand-svg-height: null, $site-brand-svg-fill: null, $site-brand-font-size: null, $site-brand-font-color: null) {
     .header {
-        position: fixed;
-        width: 100vw;
+        z-index: 3;
     }
-    .header-wrapper {
-        padding: 1em 0;
-        @include blur;
-        background: $headerBackground;
-        transition: background $duration;
-    }
-    .header-inner {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin: 0 auto;
-        max-width: $postWidth;
-    }
-    .header-inner.list {
-        max-width: $listWidth;
-    }
-    .site-brand {
-        margin-right: 1em;
-    }
-} @else {
-    .header {
-        position: relative;
-        background: $headerBackground;
-    }
-    .site-brand {
-        text-align: center;
-    }
-}
 
-$brandHeight: null;
-@if ($siteBrandSVG) {
-    .brand {
-        width: $siteBrandSVGWidth;
-        height: $siteBrandSVGHeight;
-        fill: $siteBrandSVGFill;
-    }
-    $brandHeight: $siteBrandSVGHeight;
-} @else {
-    .brand {
-        font-size: $siteBrandFontSize;
-        color: $siteBrandFontColor;
-        text-decoration: none;
-        &:hover {
-            color: $siteBrandFontColor;
+    @if ($header-layout-flex) {
+        .header {
+            position: fixed;
+            width: 100vw;
+        }
+        .header-wrapper {
+            padding: 1em 0;
+            @include mx.blur;
+            background: $header-background;
+            transition: background $duration;
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0 auto;
+            max-width: $post-width;
+        }
+        .header-inner.list {
+            max-width: $list-width;
+        }
+        .site-brand {
+            margin-right: 1em;
+        }
+    } @else {
+        .header {
+            position: relative;
+            background: $header-background;
+        }
+        .site-brand {
+            text-align: center;
         }
     }
-    /* $siteBrandFontSize * {body line-height} */
-    $brandHeight: $fontSize * strip-unit($siteBrandFontSize) * 1.618;
-}
 
-@if ($headerLayoutFlex) {
-    :root {
-        /* This is an approximate calculation, it won't cover all scenarios */
-        --header-height: calc(
-            max(
-                /* brand */
-                #{$brandHeight},
-                /* menu */
-                #{$fontSize * 0.8 * 1.5} /* {.nav font-size} * {.menu line-height} */
-            )
-            /* .header-wrapper top+bottom margin */
-            + #{$fontSize * 2}
-        );
+    $brandHeight: null;
+    @if ($site-brand-svg) {
+        .brand {
+            width: $site-brand-svg-width;
+            height: $site-brand-svg-height;
+            fill: $site-brand-svg-fill;
+        }
+        $brandHeight: $site-brand-svg-height;
+    } @else {
+        .brand {
+            font-size: $site-brand-font-size;
+            color: $site-brand-font-color;
+            text-decoration: none;
+            &:hover {
+                color: $site-brand-font-color;
+            }
+        }
+        /* $site-brand-font-size * {body line-height} */
+        $brandHeight: $font-size * fn.strip-unit($site-brand-font-size) * 1.618;
     }
 
-    /* Scrolling fix for anchors being hidden below the header */
-    *[id] {
-        scroll-margin-top: var(--header-height);
-    }
-}
+    @if ($header-layout-flex) {
+        $menu-height: $font-size * 0.8 * 1.5;
+        $header-height: math.max($brandHeight, $menu-height) + $font-size * 2;
 
-@if ($enableHeaderAutoHide and $headerLayoutFlex) {
-    .header {
-        top: 0;
-        transition: top 0.3s ease-in-out;
-    
-        &.hide {
-            top: calc(var(--header-height) * -1);
+        :root {
+            /* This is an approximate calculation, it won't cover all scenarios */
+            --header-height: #{$header-height};
+        }
+
+        /* Scrolling fix for anchors being hidden below the header */
+        *[id] {
+            scroll-margin-top: var(--header-height);
+        }
+    }
+
+    @if ($enable-header-auto-hide and $header-layout-flex) {
+        .header {
+            top: 0;
+            transition: top 0.3s ease-in-out;
+        
+            &.hide {
+                top: calc(var(--header-height) * -1);
+            }
         }
     }
 }

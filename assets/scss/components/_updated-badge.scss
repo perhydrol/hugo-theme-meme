@@ -1,12 +1,16 @@
-.updated-badge-container {
-    margin-top: 5em;
-    text-align: center;
-}
+@use "../utils/functions" as fn;
 
-.updated-badge-left {
-    fill: var(--color-contrast-low);
-}
+@mixin styles() {
+    .updated-badge-container {
+        margin-top: 5em;
+        text-align: center;
+    }
 
-.updated-badge-right {
-    fill: alpha(var(--color-primary), 0.5);
+    .updated-badge-left {
+        fill: var(--color-contrast-low);
+    }
+
+    .updated-badge-right {
+        fill: fn.alpha(var(--color-primary), 0.5);
+    }
 }

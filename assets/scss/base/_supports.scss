@@ -1,7 +1,9 @@
-@if ($headerLayoutFlex) {
-    @supports not ((backdrop-filter: none) or (-webkit-backdrop-filter: none)) {
-        .header-wrapper {
-            background-color: var(--color-bg);
+@mixin styles($header-layout-flex) {
+    @if ($header-layout-flex) {
+        @supports not ((backdrop-filter: none) or (-webkit-backdrop-filter: none)) {
+            .header-wrapper {
+                background-color: var(--color-bg);
+            }
         }
     }
 }

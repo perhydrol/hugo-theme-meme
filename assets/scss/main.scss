@@ -1,3 +1,49 @@
+@use "utils/functions" as fn;
+@use "utils/mixins" as mx;
+@use "base/base" as base;
+@use "base/scrollbar" as scrollbar;
+@use "base/font-family" as fontFamily;
+@use "base/glyph-correction" as glyphCorrection;
+@use "base/emphasis-point" as emphasisPoint;
+@use "base/indent" as indent;
+@use "themes/light" as light;
+@use "themes/dark" as dark;
+@use "components/theme-switcher" as themeSwitcher;
+@use "layout/header" as header;
+@use "components/nav-toggle" as navToggle;
+@use "layout/menu" as menu;
+@use "layout/list" as list;
+@use "layout/single" as single;
+@use "layout/footer" as footer;
+@use "components/multilingual" as multilingual;
+@use "components/post-meta" as postMeta;
+@use "components/post-copyright" as postCopyright;
+@use "components/updated-badge" as updatedBadge;
+@use "components/post-gitinfo" as postGitinfo;
+@use "components/post-share" as postShare;
+@use "components/related-posts" as relatedPosts;
+@use "components/post-tags" as postTags;
+@use "components/minimal-footer" as minimalFooter;
+@use "components/minimal-footer-about" as minimalFooterAbout;
+@use "components/post-nav" as postNav;
+@use "components/comments" as comments;
+@use "components/back-to-top" as backToTop;
+@use "components/highlight" as highlight;
+@use "components/socials" as socials;
+@use "pages/home-poetry" as homePoetry;
+@use "pages/home-footage" as homeFootage;
+@use "pages/home-posts" as homePosts;
+@use "pages/tree-categories" as treeCategories;
+@use "pages/tag-cloud" as tagCloud;
+@use "pages/404" as page404;
+@use "third-party/medium-zoom" as mediumZoom;
+@use "third-party/busuanzi" as busuanzi;
+@use "components/search" as search;
+@use "base/max-width" as maxWidth;
+@use "base/responsive" as responsive;
+@use "base/data-attributes" as dataAttributes;
+@use "base/supports" as supports;
+
 {{ with .Site.Params.fontSize | default 16 }}
     $fontSize: {{ . }}px;
 {{ end }}
@@ -78,18 +124,18 @@
 $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 
 
-// Utilities
-
-@import "utils/functions";
-@import "utils/mixins";
-
-
 // Base
 
-@import "base/base";
+@include base.styles(
+    $font-size: $fontSize,
+    $duration: $duration,
+    $header-layout-flex: $headerLayoutFlex,
+    $enable-smooth-scroll: $enableSmoothScroll,
+    $tab-size: $tabSize
+);
 
 {{ if .Site.Params.customizeScrollbar }}
-    @import "base/scrollbar";
+    @include scrollbar.styles();
 {{ end }}
 
 
@@ -135,12 +181,43 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
     $fontFamilyBody: {{ $glyph }}{{ . }};
 {{ end }}
 
-@import "base/font-family";
+@include fontFamily.styles(
+{{- with .Site.Params.fontFamilySiteBrand }}
+    $site-brand: $fontFamilySiteBrand,
+{{- end }}
+{{- with .Site.Params.fontFamilyMenu }}
+    $menu: $fontFamilyMenu,
+{{- end }}
+{{- with .Site.Params.fontFamilyTitle }}
+    $title: $fontFamilyTitle,
+{{- end }}
+{{- with .Site.Params.fontFamilyHeadings }}
+    $headings: $fontFamilyHeadings,
+{{- end }}
+{{- with .Site.Params.fontFamilyCode }}
+    $code: $fontFamilyCode,
+{{- end }}
+{{- with .Site.Params.fontFamilyQuote }}
+    $quote: $fontFamilyQuote,
+{{- end }}
+{{- with .Site.Params.fontFamilyTOC }}
+    $toc: $fontFamilyTOC,
+{{- end }}
+{{- with .Site.Params.fontFamilyCaption }}
+    $caption: $fontFamilyCaption,
+{{- end }}
+{{- with .Site.Params.fontFamilyFooter }}
+    $footer: $fontFamilyFooter,
+{{- end }}
+{{- with .Site.Params.fontFamilyBody }}
+    $body: $fontFamilyBody,
+{{- end }}
+);
 
 // Chinese Punctuation Glyph Correction
 
 {{ if .Site.Params.enableChinesePunctuationGlyphCorrection }}
-    @import "base/glyph-correction";
+    @include glyphCorrection.styles($base-rel-url: $baseRelURL);
 
     // Magic adjustment for zh-cn
     .drop-cap {
@@ -151,13 +228,13 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 // Emphasis Point
 
 {{ if .Site.Params.enableEmphasisPoint }}
-    @import "base/emphasis-point";
+    @include emphasisPoint.styles();
 {{ end }}
 
 // Paragraph Indents
 
 {{ if .Site.Params.enableParagraphIndent }}
-    @import "base/indent";
+    @include indent.styles();
 {{ end }}
 
 
@@ -192,7 +269,13 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
     $enableHighlight: false;
 {{ end }}
 
-@import "themes/light";
+@include light.styles(
+    $primary-h: $primaryColorLightH,
+    $primary-s: $primaryColorLightS,
+    $primary-l: $primaryColorLightL,
+    $enable-highlight: $enableHighlight,
+    $default-theme: $defaultTheme
+);
 
 // Dark Mode
 
@@ -212,8 +295,17 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
         {{ end }}
     {{ end }}
 
-    @import "themes/dark";
-    @import "components/theme-switcher";
+    @include dark.styles(
+        $primary-h: $primaryColorDarkH,
+        $primary-s: $primaryColorDarkS,
+        $primary-l: $primaryColorDarkL,
+        $enable-highlight: $enableHighlight,
+        $default-theme: $defaultTheme
+    );
+    @include themeSwitcher.styles(
+        $duration: $duration,
+        $header-layout-flex: $headerLayoutFlex
+    );
 {{ end }}
 
 
@@ -235,10 +327,30 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
         $siteBrandFontColor: {{ .Site.Params.siteBrandFontColor }};
     {{ end }}
 
-    @import 'layout/header';
+    @include header.styles(
+        $font-size: $fontSize,
+        $duration: $duration,
+        $post-width: $postWidth,
+        $list-width: $listWidth,
+        $header-layout-flex: $headerLayoutFlex,
+        $enable-header-auto-hide: $enableHeaderAutoHide,
+        $header-background: $headerBackground,
+        $site-brand-svg: $siteBrandSVG,
+        {{- if .Site.Params.siteBrandSVG }}
+        $site-brand-svg-width: $siteBrandSVGWidth,
+        $site-brand-svg-height: $siteBrandSVGHeight,
+        $site-brand-svg-fill: $siteBrandSVGFill
+        {{- else }}
+        $site-brand-font-size: $siteBrandFontSize,
+        $site-brand-font-color: $siteBrandFontColor
+        {{- end }}
+    );
 
     {{ if and (eq .Site.Params.headerLayout "flex") .Site.Params.enableNavToggle }}
-        @import 'components/nav-toggle';
+        @include navToggle.styles(
+            $duration: $duration,
+            $header-background: $headerBackground
+        );
     {{ end }}
 {{ end }}
 
@@ -246,7 +358,7 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 // Menu Bar
 
 {{ if or .Site.Params.enableMenu (eq .Site.Params.headerLayout "flex") }}
-    @import 'layout/menu';
+    @include menu.styles($header-layout-flex: $headerLayoutFlex);
 {{ end }}
 
 
@@ -259,7 +371,14 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
     $listDatePosition: left;
 {{ end }}
 
-@import "layout/list";
+@include list.styles(
+    $font-size: $fontSize,
+    $duration: $duration,
+    $list-width: $listWidth,
+    {{- if or (eq .Site.Params.listDatePosition "right") (eq .Site.Params.listDatePosition "left") }}
+    $list-date-position: $listDatePosition
+    {{- end }}
+);
 
 
 // Single Page
@@ -276,7 +395,18 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
     $footnoteReturnLinkIcon: false;
 {{ end }}
 
-@import "layout/single";
+@include single.styles(
+    $font-size: $fontSize,
+    $line-height: $lineHeight,
+    $duration: $duration,
+    $post-width: $postWidth,
+    $enable-anchor-auto-hide: $enableAnchorAutoHide,
+    $footnote-return-link-icon: $footnoteReturnLinkIcon,
+    $enable-overflow-y: $enableOverflowY,
+    $max-height: $maxHeight,
+    $enable-copy: $enableCopy,
+    $enable-copy-auto-hide: $enableCopyAutoHide
+);
 
 
 // Footer
@@ -292,30 +422,33 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
         $iconAnimation: false;
     {{ end }}
 
-    @import "layout/footer";
+    @include footer.styles(
+        $icon-animation: $iconAnimation{{ with .Site.Params.iconColor }},
+        $icon-color: $iconColor{{ end }}
+    );
 {{ end }}
 
 
 // Components
 
 {{ if and hugo.IsMultilingual .Site.Params.enableLangToggle }}
-    @import "components/multilingual";
+    @include multilingual.styles($header-layout-flex: $headerLayoutFlex);
 {{ end }}
 
 {{ if or .Site.Params.enablePostMeta .Site.Params.enablePostMetaInHome }}
-    @import "components/post-meta";
+    @include postMeta.styles();
 {{ end }}
 
 {{ if .Site.Params.enablePostCopyright }}
-    @import "components/post-copyright";
+    @include postCopyright.styles();
 {{ end }}
 
 {{ if .Site.Params.enablePostUpdatedBadge }}
-    @import "components/updated-badge";
+    @include updatedBadge.styles();
 {{ end }}
 
 {{ if .Site.Params.enablePostGitInfo }}
-    @import "components/post-gitinfo";
+    @include postGitinfo.styles();
 {{ end }}
 
 {{ if .Site.Params.enablePostShare }}
@@ -337,31 +470,36 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
         $shareViaQRCode: false;
     {{ end }}
 
-    @import "components/post-share";
+    @include postShare.styles(
+        $duration: $duration,
+        $display-share-on-text: $displayShareOnText,
+        $share-via-qr-code: $shareViaQRCode,
+        $share-on-fediverse: $shareOnFediverse
+    );
 {{ end }}
 
 {{ if .Site.Params.enableRelatedPosts }}
-    @import "components/related-posts";
+    @include relatedPosts.styles();
 {{ end }}
 
 {{ if .Site.Params.enablePostTags }}
-    @import "components/post-tags";
+    @include postTags.styles();
 {{ end }}
 
 {{ if .Site.Params.enableMinimalFooter }}
-    @import "components/minimal-footer";
+    @include minimalFooter.styles();
 {{ end }}
 
 {{ if .Site.Params.enableAboutPageMinimalFooter }}
-    @import "components/minimal-footer-about";
+    @include minimalFooterAbout.styles();
 {{ end }}
 
 {{ if .Site.Params.enablePostNav }}
-    @import "components/post-nav";
+    @include postNav.styles();
 {{ end }}
 
 {{ if .Site.Params.enableComments }}
-    @import "components/comments";
+    @include comments.styles($duration: $duration);
 {{ end }}
 
 {{ if .Site.Params.enableBackToTop }}
@@ -371,15 +509,18 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
         $enableBackToTopAutoHide: false;
     {{ end }}
 
-    @import "components/back-to-top";
+    @include backToTop.styles($enable-back-to-top-auto-hide: $enableBackToTopAutoHide);
 {{ end }}
 
 {{ if .Site.Params.enableHighlight }}
-    @import "components/highlight";
+    @include highlight.styles(
+        $enable-overflow-y: $enableOverflowY,
+        $max-height: $maxHeight
+    );
 {{ end }}
 
 {{ if .Site.Params.enableSocials }}
-    @import "components/socials";
+    @include socials.styles($duration: $duration);
 {{ end }}
 
 
@@ -388,7 +529,7 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 {{ if eq .Site.Params.homeLayout "poetry" }}
     $homeLinksPadding: {{ .Site.Params.homeLinksPadding }}em;
 
-    @import "pages/home-poetry";
+    @include homePoetry.styles($home-links-padding: $homeLinksPadding);
 {{ end }}
 
 {{ if eq .Site.Params.homeLayout "footage" }}
@@ -403,25 +544,25 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 
     $homePoster: url({{ $homePoster }});
 
-    @import "pages/home-footage";
+    @include homeFootage.styles($home-poster: $homePoster);
 {{ end }}
 
 {{ if eq .Site.Params.homeLayout "posts" }}
-    @import "pages/home-posts";
+    @include homePosts.styles($line-height: $lineHeight);
 {{ end }}
 
 
 // Categories Page
 
 {{ if .Site.Params.enableTree }}
-    @import "pages/tree-categories";
+    @include treeCategories.styles();
 {{ end }}
 
 
 // Tags Page
 
 {{ if .Site.Params.enableTagCloud }}
-    @import "pages/tag-cloud";
+    @include tagCloud.styles();
 {{ end }}
 
 
@@ -438,7 +579,7 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 
 $fofPoster: url({{ $fofPoster }});
 
-@import "pages/404";
+@include page404.styles($fof-poster: $fofPoster);
 
 
 // Third Party
@@ -446,14 +587,14 @@ $fofPoster: url({{ $fofPoster }});
 // Medium Zoom
 
 {{ if .Site.Params.enableMediumZoom }}
-    @import "third-party/medium-zoom";
+    @include mediumZoom.styles();
 {{ end }}
 
 // Busuanzi Site UV And PV
 
 {{ if .Site.Params.enableFooter }}
     {{ if and .Site.Params.displayBusuanziSiteUVAndPV (eq hugo.Environment "production") }}
-        @import "third-party/busuanzi";
+        @include busuanzi.styles();
     {{ end }}
 {{ end }}
 
@@ -461,7 +602,7 @@ $fofPoster: url({{ $fofPoster }});
 
 {{ if and (eq .Site.Params.headerLayout "flex") (or .Site.Params.enableLunrSearch .Site.Params.enableAlgoliaSearch) }}
     $enableSearch: true;
-    @import "components/search";
+    @include search.styles($duration: $duration);
 {{ else }}
     $enableSearch: false;
 {{ end }}
@@ -477,23 +618,63 @@ $greaterWidth: null;
     $greaterWidth: $listWidth;
 }
 
-@import "base/max-width";
+$maxWidth: maxWidth.value($fontSize, $greaterWidth);
 :root {
     --max-width: #{$maxWidth};
 }
-@import "base/responsive";
+@include responsive.styles(
+    $max-width: $maxWidth,
+    $display-back-to-top-on-mobile: $displayBackToTopOnMobile,
+    $header-layout-flex: $headerLayoutFlex,
+    $enable-nav-toggle: $enableNavToggle,
+    $duration: $duration,
+    $enable-search: $enableSearch{{ if .Site.Params.enableNavToggle }},
+    $nav-height: $navHeight{{ end }}
+);
 
 
 // Data Attributes
 
-@import "base/data-attributes";
+@include dataAttributes.styles();
 
 
 // @supports()
 
-@import "base/supports";
+@include supports.styles($header-layout-flex: $headerLayoutFlex);
 
+
+// Compatibility bridge for existing site overrides. It defines the historical
+// global Sass helpers before the site override content is appended below.
+
+@function alpha($color, $opacity) {
+    @return fn.alpha($color, $opacity);
+}
+@function str-replace($string, $search, $replace: '') {
+    @return fn.str-replace($string, $search, $replace);
+}
+@function strip-unit($number) {
+    @return fn.strip-unit($number);
+}
+@mixin defineColorHSL($color, $hue, $saturation, $lightness) {
+    @include mx.defineColorHSL($color, $hue, $saturation, $lightness);
+}
+@mixin blur {
+    @include mx.blur;
+}
+@mixin tabSize {
+    @include mx.tabSize($tabSize);
+}
+@mixin light-theme {
+    @include light.light-theme($primaryColorLightH, $primaryColorLightS, $primaryColorLightL, $enableHighlight);
+}
+{{ if .Site.Params.enableDarkMode }}
+@mixin dark-theme {
+    @include dark.dark-theme($primaryColorDarkH, $primaryColorDarkS, $primaryColorDarkL, $enableHighlight);
+}
+{{ end }}
 
 // Custom
 
-@import "custom/custom";
+{{- with resources.Get "scss/custom/_custom.scss" }}
+{{ .Content }}
+{{- end }}

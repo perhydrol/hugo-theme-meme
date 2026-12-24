@@ -1,16 +1,20 @@
-.load-comments {
-    margin-top: 5em;
-    text-align: center;
-}
+@use "../utils/functions" as fn;
 
-#load-comments {
-    cursor: pointer;
-    display: inline-block;
-    background-color: var(--color-contrast-lower);
-    padding: 0.5em 1em;
-    border-radius: 1em;
-    transition: background-color $duration;
-    &:hover {
-        background-color: alpha(var(--color-primary), 0.3);
+@mixin styles($duration) {
+    .load-comments {
+        margin-top: 5em;
+        text-align: center;
+    }
+
+    #load-comments {
+        cursor: pointer;
+        display: inline-block;
+        background-color: var(--color-contrast-lower);
+        padding: 0.5em 1em;
+        border-radius: 1em;
+        transition: background-color $duration;
+        &:hover {
+            background-color: fn.alpha(var(--color-primary), 0.3);
+        }
     }
 }

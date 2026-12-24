@@ -1,8 +1,10 @@
-.tag-cloud {
-    text-align: center;
-}
+@mixin styles() {
+    .tag-cloud {
+        text-align: center;
+    }
 
-.tag-cloud-item {
-    margin: 0.5rem;
-    display: inline-block;
+    .tag-cloud-item {
+        margin: 0.5rem;
+        display: inline-block;
+    }
 }

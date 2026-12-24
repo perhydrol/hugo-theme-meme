@@ -1,15 +1,17 @@
+@use "../utils/mixins" as mx;
+
 // https://codyhouse.co/ds/globals/colors
 // https://github.com/dracula/dracula-theme/
 
-@mixin dark-theme {
+@mixin dark-theme($primary-h, $primary-s, $primary-l, $enable-highlight) {
     --theme-name: "dark";
-    @include defineColorHSL(--color-primary, $primaryColorDarkH, $primaryColorDarkS, $primaryColorDarkL);
-    @include defineColorHSL(--color-bg, 231, 14%, 10%);
-    @include defineColorHSL(--color-contrast-lower, 230, 12%, 18%);
-    @include defineColorHSL(--color-contrast-low, 240, 2%, 37%);
-    @include defineColorHSL(--color-contrast-medium, 80, 2%, 69%);
-    @include defineColorHSL(--color-contrast-high, 69, 9%, 84%);
-    @include defineColorHSL(--color-contrast-higher, 60, 6%, 90%);
+    @include mx.defineColorHSL(--color-primary, $primary-h, $primary-s, $primary-l);
+    @include mx.defineColorHSL(--color-bg, 231, 14%, 10%);
+    @include mx.defineColorHSL(--color-contrast-lower, 230, 12%, 18%);
+    @include mx.defineColorHSL(--color-contrast-low, 240, 2%, 37%);
+    @include mx.defineColorHSL(--color-contrast-medium, 80, 2%, 69%);
+    @include mx.defineColorHSL(--color-contrast-high, 69, 9%, 84%);
+    @include mx.defineColorHSL(--color-contrast-higher, 60, 6%, 90%);
     .theme-icon-system {
         display: none;
     }
@@ -23,7 +25,7 @@
         filter: brightness(75%);
     }
 
-    @if ($enableHighlight) {
+    @if ($enable-highlight) {
         /* https://xyproto.github.io/splash/docs/all.html */
         /* Color values matching dracula style */
 
@@ -40,18 +42,20 @@
     }
 }
 
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) {
-        @include dark-theme;
+@mixin styles($primary-h, $primary-s, $primary-l, $enable-highlight, $default-theme) {
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) {
+            @include dark-theme($primary-h, $primary-s, $primary-l, $enable-highlight);
+        }
     }
-}
 
-@if ($defaultTheme == "dark") {
-    :root {
-        @include dark-theme;
-    }
-} @else {
-    :root[data-theme="dark"] {
-        @include dark-theme;
+    @if ($default-theme == "dark") {
+        :root {
+            @include dark-theme($primary-h, $primary-s, $primary-l, $enable-highlight);
+        }
+    } @else {
+        :root[data-theme="dark"] {
+            @include dark-theme($primary-h, $primary-s, $primary-l, $enable-highlight);
+        }
     }
 }

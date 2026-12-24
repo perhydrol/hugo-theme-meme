@@ -1,3 +1,5 @@
-.medium-zoom-overlay, .medium-zoom-image--opened {
-    z-index: 5;
+@mixin styles() {
+    .medium-zoom-overlay, .medium-zoom-image--opened {
+        z-index: 5;
+    }
 }

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { buildSite, createSite, readExampleConfig } from "./lib/site.mjs";
+import { buildSite, createSite, readExampleConfig, repoRoot } from "./lib/site.mjs";
 import { migrationCases, multilingualOverride } from "./lib/migration-sites.mjs";
 
 function normalize(value) {
@@ -30,6 +30,10 @@ function soleCss(site) {
   const entries = cssEntries(site);
   assert.equal(entries.length, 1, "expected one generated stylesheet");
   return entries[0];
+}
+
+function assertNoDeprecations(stderr) {
+  assert.ok(!/DEPRECATED \[/.test(stderr), `unexpected Sass deprecation:\n${stderr}`);
 }
 
 function parseAttributes(raw) {
@@ -63,6 +67,7 @@ listWidth = 42
     ],
   });
   try {
+    assertNoDeprecations(defaults.stderr);
     const css = soleCss(defaults).text;
     assert.match(
       css,
@@ -72,6 +77,7 @@ listWidth = 42
     assert.match(css, /\.anchor-link\{opacity:var\(--anchor-opacity\);transition:all \.25s\}/);
     assert.match(css, /(?:^|})code\{padding:2px 4px;/);
     assert.match(css, /:root\{--max-width: 752px\}/);
+    assert.match(css, /:root\{--header-height: 57\.888px\}/);
     assert.match(css, /@media\(max-width: 752px\)/);
   } finally {
     defaults.cleanup();
@@ -90,6 +96,7 @@ listWidth = 44
     ],
   });
   try {
+    assertNoDeprecations(custom.stderr);
     const css = soleCss(custom).text;
     assert.match(
       css,
@@ -99,6 +106,7 @@ listWidth = 44
     assert.match(css, /\.anchor-link\{opacity:var\(--anchor-opacity\);transition:all \.4s\}/);
     assert.match(css, /(?:^|})code\{padding:2\.5px 5px;/);
     assert.match(css, /:root\{--max-width: 1100px\}/);
+    assert.match(css, /:root\{--header-height: 72\.36px\}/);
     assert.match(css, /@media\(max-width: 1100px\)/);
   } finally {
     custom.cleanup();
@@ -108,6 +116,7 @@ listWidth = 44
 test("SCSS feature flags conditionally emit themes, navigation, search, and responsive rules", () => {
   const allOff = buildSite(migrationCases()[1]);
   try {
+    assertNoDeprecations(allOff.stderr);
     const css = soleCss(allOff).text;
     for (const selector of [
       "#theme-switcher",
@@ -129,6 +138,7 @@ test("SCSS feature flags conditionally emit themes, navigation, search, and resp
 
   const enabled = buildSite(migrationCases()[0]);
   try {
+    assertNoDeprecations(enabled.stderr);
     const css = soleCss(enabled).text;
     assert.ok(css.includes("@media(prefers-color-scheme: dark)"));
     assert.ok(css.includes(":root[data-theme=dark]"));
@@ -152,6 +162,7 @@ primaryColorDark = "210, 50%, 40%"
     ],
   });
   try {
+    assertNoDeprecations(darkDefault.stderr);
     const css = soleCss(darkDefault).text;
     assert.match(css, /:root\{--theme-name: "dark";--color-primary:hsl\(210, 50%, 40%\)/);
     assert.match(css, /:root\[data-theme=light\]\{--theme-name: "light"/);
@@ -192,6 +203,7 @@ duration = 0.7
     extraFiles: { "assets/scss/custom/_custom.scss": customScss },
   });
   try {
+    assertNoDeprecations(site.stderr);
     const css = soleCss(site).text;
     assert.ok(
       css.endsWith(
@@ -213,6 +225,7 @@ test("editing the site custom SCSS override rebuilds only through the normal fin
   });
   try {
     assert.equal(site.status, 0, `${site.stdout}\n${site.stderr}`);
+    assertNoDeprecations(site.stderr);
     const before = soleCss(site);
     assert.ok(before.text.includes(".custom-a{color:red}"));
     assert.ok(!before.text.includes(".custom-b"));
@@ -220,6 +233,7 @@ test("editing the site custom SCSS override rebuilds only through the normal fin
     site.writeSource("assets/scss/custom/_custom.scss", ".custom-b { color: blue; }\n");
     site.rebuild();
     assert.equal(site.status, 0, `${site.stdout}\n${site.stderr}`);
+    assertNoDeprecations(site.stderr);
     const after = soleCss(site);
     assert.notEqual(after.path, before.path);
     assert.ok(after.text.includes(".custom-b{color:blue}"));
@@ -246,6 +260,7 @@ enableChinesePunctuationGlyphCorrection = true
     baseURL: "http://127.0.0.1:1314/docs/",
   });
   try {
+    assertNoDeprecations(site.stderr);
     const entries = cssEntries(site);
     assert.equal(entries.length, 2);
     assert.deepEqual(
@@ -269,5 +284,25 @@ enableChinesePunctuationGlyphCorrection = true
     }
   } finally {
     site.cleanup();
+  }
+});
+
+test("theme SCSS uses modules without @import or interpolated calc expressions", () => {
+  const scssRoot = path.join(repoRoot, "assets", "scss");
+  const files = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith(".scss")) files.push(full);
+    }
+  };
+  walk(scssRoot);
+  assert.ok(files.length > 0);
+  for (const file of files) {
+    const source = fs.readFileSync(file, "utf8");
+    const relative = normalize(path.relative(repoRoot, file));
+    assert.ok(!/@import\b/.test(source), `${relative} still uses @import`);
+    assert.ok(!/calc\([^;]*#\{/.test(source), `${relative} interpolates Sass values inside calc()`);
   }
 });

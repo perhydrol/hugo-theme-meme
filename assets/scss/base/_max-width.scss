@@ -1,1 +1,5 @@
-$maxWidth: $fontSize * (strip-unit($greaterWidth) + 5);
+@use "../utils/functions" as fn;
+
+@function value($font-size, $greater-width) {
+    @return $font-size * (fn.strip-unit($greater-width) + 5);
+}

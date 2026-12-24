@@ -17,7 +17,7 @@
 
 // Tab Size
 
-@mixin tabSize {
-    -moz-tab-size: $tabSize;
-    tab-size: $tabSize;
+@mixin tabSize($size) {
+    -moz-tab-size: $size;
+    tab-size: $size;
 }
