@@ -96,9 +96,10 @@ listWidth = 42
       css,
       /\.anchor-link\{opacity:var\(--anchor-opacity\);transition:all calc\(var\(--duration\)\/2\)\}/,
     );
+    assert.match(css, /\.post-body\{margin-top:5em !important;font-weight:500\}/);
     assert.match(
       css,
-      /blockquote\{margin:2em 0;padding-left:1em;color:var\(--color-contrast-high\);font-weight:500;border-left:3px solid var\(--color-contrast-low\)\}/,
+      /blockquote\{margin:2em 0;padding-left:1em;color:var\(--color-contrast-high\);font-weight:400;border-left:3px solid var\(--color-contrast-low\)\}/,
     );
     assert.match(
       css,

@@ -24,6 +24,7 @@
 
     .post-body {
         margin-top: 5em !important;
+        font-weight: 500;
         a {
             text-decoration: underline;
             text-decoration-color: var(--color-contrast-low);
@@ -80,7 +81,7 @@
         margin: 2em 0;
         padding-left: 1em;
         color: var(--color-contrast-high);
-        font-weight: 500;
+        font-weight: 400;
         border-left: 3px solid var(--color-contrast-low);
         a {
             color: var(--color-contrast-high);
