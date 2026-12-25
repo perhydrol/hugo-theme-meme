@@ -1,8 +1,6 @@
-@use "sass:math";
-@use "../utils/functions" as fn;
 @use "../utils/mixins" as mx;
 
-@mixin styles($font-size, $duration, $post-width, $list-width, $header-layout-flex, $enable-header-auto-hide, $header-background: null, $site-brand-svg: false, $site-brand-svg-width: null, $site-brand-svg-height: null, $site-brand-svg-fill: null, $site-brand-font-size: null, $site-brand-font-color: null) {
+@mixin styles($header-layout-flex, $enable-header-auto-hide, $site-brand-svg) {
     .header {
         z-index: 3;
     }
@@ -15,18 +13,18 @@
         .header-wrapper {
             padding: 1em 0;
             @include mx.blur;
-            background: $header-background;
-            transition: background $duration;
+            background: var(--header-background);
+            transition: background var(--duration);
         }
         .header-inner {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin: 0 auto;
-            max-width: $post-width;
+            max-width: var(--post-width);
         }
         .header-inner.list {
-            max-width: $list-width;
+            max-width: var(--list-width);
         }
         .site-brand {
             margin-right: 1em;
@@ -34,43 +32,31 @@
     } @else {
         .header {
             position: relative;
-            background: $header-background;
+            background: var(--header-background);
         }
         .site-brand {
             text-align: center;
         }
     }
 
-    $brandHeight: null;
     @if ($site-brand-svg) {
         .brand {
-            width: $site-brand-svg-width;
-            height: $site-brand-svg-height;
-            fill: $site-brand-svg-fill;
+            width: var(--site-brand-svg-width);
+            height: var(--site-brand-svg-height);
+            fill: var(--site-brand-svg-fill);
         }
-        $brandHeight: $site-brand-svg-height;
     } @else {
         .brand {
-            font-size: $site-brand-font-size;
-            color: $site-brand-font-color;
+            font-size: var(--site-brand-font-size);
+            color: var(--site-brand-font-color);
             text-decoration: none;
             &:hover {
-                color: $site-brand-font-color;
+                color: var(--site-brand-font-color);
             }
         }
-        /* $site-brand-font-size * {body line-height} */
-        $brandHeight: $font-size * fn.strip-unit($site-brand-font-size) * 1.618;
     }
 
     @if ($header-layout-flex) {
-        $menu-height: $font-size * 0.8 * 1.5;
-        $header-height: math.max($brandHeight, $menu-height) + $font-size * 2;
-
-        :root {
-            /* This is an approximate calculation, it won't cover all scenarios */
-            --header-height: #{$header-height};
-        }
-
         /* Scrolling fix for anchors being hidden below the header */
         *[id] {
             scroll-margin-top: var(--header-height);

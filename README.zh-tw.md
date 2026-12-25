@@ -80,7 +80,7 @@ MemE 透過 Hugo 管道實現使用 SCSS 生成 CSS，而非靜態的 CSS 檔案
 
 直接新建一個 `~/blog/assets/scss/custom/_custom.scss` 並將你自己的樣式加入其中，就能覆蓋主題的 `~/blog/themes/meme/assets/scss/custom/_custom.scss` 檔案，且其會正確地被應用。
 
-主題 SCSS 已遷移到 Dart Sass 模組（`@use`），不再使用 `@import`。你的 `_custom.scss` 會被附加在主題 CSS 之後，因此現有的純 CSS 以及使用 `$fontSize`、`$duration`、`$postWidth`、`alpha()`、`blur` 或 `tabSize` 等歷史變數和混入的寫法仍然有效。由於 `_custom.scss` 不是獨立模組載入的，請不要在檔案中寫入 `@use`、`@forward` 或 `@import` 指令。契約、遷移範例與已知限制見 [assets/scss/main.md](assets/scss/main.md) 和 [assets/scss/custom/_custom.md](assets/scss/custom/_custom.md)。
+主題 SCSS 已遷移到 Dart Sass 模組（`@use`），不再使用 `@import`。你的 `_custom.scss` 會被附加在主題 CSS 之後，因此現有的純 CSS 以及使用 `$fontSize`、`$duration`、`$postWidth`、`alpha()`、`blur` 或 `tabSize` 等歷史變數和混入的寫法仍然有效。由於 `_custom.scss` 不是獨立模組載入的，請不要在檔案中寫入 `@use`、`@forward` 或 `@import` 指令。契約、遷移範例與已知限制見 [assets/scss/main.md](assets/scss/main.md) 和 [assets/scss/custom/_custom.md](assets/scss/custom/_custom.md)。站點樣式參數會在主題規則之前輸出為 `:root` CSS 自訂屬性（例如 `--font-size`、`--duration`、`--post-width` 與主題顏色分量），因此 `_custom.scss` 也可以直接用一般 CSS 覆寫它們；功能開關與響應式斷點仍屬於 `assets/scss/main.md` 記錄的編譯期分支。
 
 事實上，在 Hugo 中你可以覆蓋主題的任何模板，見這個非官方的映象網頁：<https://gohugobrasil.netlify.com/themes/customizing/>
 

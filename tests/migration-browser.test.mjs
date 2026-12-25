@@ -2321,3 +2321,72 @@ window.__inlineCopied = '{{ i18n "copied" }}';
     assert.deepEqual(pageErrors, []);
   });
 });
+
+test("style parameters resolve through CSS custom properties and site overrides", async () => {
+  const site = buildSite({
+    config: readExampleConfig("en"),
+    overrides: [
+      quiet,
+      `[params]
+fontSize = 16
+lineHeight = 2
+duration = 0.5
+postWidth = 42
+listWidth = 42
+primaryColorLight = "220, 90%, 56%"
+`,
+    ],
+    content: {
+      "posts/css-vars.md": `---
+title: CSS Variables
+date: 2025-01-01T00:00:00Z
+---
+
+## Heading
+
+First paragraph.
+`,
+    },
+    extraFiles: {
+      "assets/scss/custom/_custom.scss": `:root { --duration: 0.8s; }
+.custom-var-probe { color: var(--color-primary); }
+`,
+    },
+  });
+  await withPage(site, "/posts/css-vars/", async ({ page, pageErrors }) => {
+    const result = await page.evaluate(() => {
+      const root = getComputedStyle(document.documentElement);
+      const drop = document.querySelector(".drop-cap");
+      const anchor = document.querySelector(".anchor-link");
+      const dropStyle = getComputedStyle(drop);
+      const anchorStyle = getComputedStyle(anchor);
+      const probe = document.createElement("div");
+      probe.className = "custom-var-probe";
+      const expected = document.createElement("div");
+      expected.style.color = "hsl(220, 90%, 56%)";
+      document.body.append(probe, expected);
+      return {
+        fontSize: root.getPropertyValue("--font-size").trim(),
+        duration: root.getPropertyValue("--duration").trim(),
+        primaryMatches: getComputedStyle(probe).color === getComputedStyle(expected).color,
+        dropFontSize: dropStyle.fontSize,
+        dropMarginRight: dropStyle.marginRight,
+        dropMarginTop: dropStyle.marginTop,
+        dropLineHeight: dropStyle.lineHeight,
+        anchorTransition: anchorStyle.transitionDuration,
+      };
+    });
+    assert.equal(result.fontSize, "16px");
+    assert.equal(result.duration, "0.8s");
+    assert.equal(result.primaryMatches, true);
+    assert.equal(result.dropFontSize, "48px");
+    assert.equal(result.dropMarginRight, "16px");
+    assert.equal(result.dropMarginTop, "8px");
+    assert.equal(result.dropLineHeight, "32px");
+    assert.ok(result.anchorTransition.startsWith("0.4s"));
+    assert.equal(await page.evaluate(() => matchMedia("(max-width: 752px)").matches), false);
+    await page.setViewportSize({ width: 740, height: 900 });
+    assert.equal(await page.evaluate(() => matchMedia("(max-width: 752px)").matches), true);
+    assert.deepEqual(pageErrors, []);
+  });
+});

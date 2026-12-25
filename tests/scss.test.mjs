@@ -62,7 +62,7 @@ function stylesheetLink(site, htmlPath) {
   return links[0];
 }
 
-test("SCSS arithmetic uses math.div and preserves computed spacing, transitions, and padding", () => {
+test("style parameters compile to CSS custom properties and keep computed formulas", () => {
   const defaults = buildSite({
     config: readExampleConfig("en"),
     overrides: [
@@ -78,16 +78,30 @@ listWidth = 42
   try {
     assertNoDeprecations(defaults.stderr);
     const css = soleCss(defaults).text;
+    assert.match(css, /^:root\{--font-size:16px;--tab-size:4;--line-height:2;/);
+    assert.match(css, /--post-width:42em/);
+    assert.match(css, /--list-width:42em/);
+    assert.match(css, /--duration:0\.5s/);
+    assert.match(css, /--max-width:752px/);
+    assert.match(css, /--header-height:57\.888px/);
     assert.match(
       css,
-      /\.drop-cap\{float:left;font-size:48px;margin-right:16px;margin-top:8px;line-height:32px\}/,
+      /\.drop-cap\{float:left;font-size:calc\(var\(--font-size\)\*3\);margin-right:calc\(var\(--line-height\)\*var\(--font-size\) - var\(--font-size\)\);margin-top:calc\(var\(--font-size\)\/var\(--line-height\)\);line-height:calc\(var\(--line-height\)\*var\(--font-size\)\)\}/,
     );
-    assert.match(css, /\.list-item ::before\{[^}]*width:5\.3333333333px;height:5\.3333333333px/);
-    assert.match(css, /\.anchor-link\{opacity:var\(--anchor-opacity\);transition:all \.25s\}/);
-    assert.match(css, /(?:^|})code\{padding:2px 4px;/);
-    assert.match(css, /:root\{--max-width: 752px\}/);
-    assert.match(css, /:root\{--header-height: 57\.888px\}/);
+    assert.match(
+      css,
+      /\.list-item ::before\{[^}]*width:calc\(var\(--font-size\)\/3\);height:calc\(var\(--font-size\)\/3\)/,
+    );
+    assert.match(
+      css,
+      /\.anchor-link\{opacity:var\(--anchor-opacity\);transition:all calc\(var\(--duration\)\/2\)\}/,
+    );
+    assert.match(
+      css,
+      /(?:^|})code\{padding:calc\(var\(--font-size\)\/8\) calc\(var\(--font-size\)\/4\);/,
+    );
     assert.match(css, /@media\(max-width: 752px\)/);
+    assert.doesNotMatch(css, /\.drop-cap\{float:left;font-size:48px/);
   } finally {
     defaults.cleanup();
   }
@@ -107,18 +121,81 @@ listWidth = 44
   try {
     assertNoDeprecations(custom.stderr);
     const css = soleCss(custom).text;
-    assert.match(
-      css,
-      /\.drop-cap\{float:left;font-size:60px;margin-right:30px;margin-top:8px;line-height:50px\}/,
-    );
-    assert.match(css, /\.list-item ::before\{[^}]*width:6\.6666666667px;height:6\.6666666667px/);
-    assert.match(css, /\.anchor-link\{opacity:var\(--anchor-opacity\);transition:all \.4s\}/);
-    assert.match(css, /(?:^|})code\{padding:2\.5px 5px;/);
-    assert.match(css, /:root\{--max-width: 1100px\}/);
-    assert.match(css, /:root\{--header-height: 72\.36px\}/);
+    assert.match(css, /^:root\{--font-size:20px;--tab-size:4;--line-height:2\.5;/);
+    assert.match(css, /--post-width:50em/);
+    assert.match(css, /--list-width:44em/);
+    assert.match(css, /--duration:0\.8s/);
+    assert.match(css, /--max-width:1100px/);
+    assert.match(css, /--header-height:72\.36px/);
     assert.match(css, /@media\(max-width: 1100px\)/);
+    assert.match(css, /\.drop-cap\{float:left;font-size:calc\(var\(--font-size\)\*3\);/);
+    assert.doesNotMatch(css, /\.drop-cap\{float:left;font-size:60px/);
   } finally {
     custom.cleanup();
+  }
+});
+
+test("style parameter changes only rewrite the CSS custom property block", () => {
+  const baseConfig = readExampleConfig("en");
+  const baseOverrides = [`timeZone = "UTC"\n[params]\nmainSections = ["posts"]\n`];
+  const base = buildSite({
+    config: baseConfig,
+    overrides: [
+      ...baseOverrides,
+      `[params]
+duration = 0.5
+lineHeight = 1.618
+tabSize = 4
+primaryColorLight = "220, 90%, 56%"
+primaryColorDark = "201, 65%, 62%"
+fontFamilyBody = "'IBM Plex Serif', serif"
+iconColor = "#f06292"
+headerBackground = "linear-gradient(90deg, #f795331a 0, #f370551a 15%, #ef4e7b1a 30%, #a166ab1a 44%, #5073b81a 58%, #1098ad1a 72%, #07b39b1a 86%, #6dba821a 100%)"
+`,
+    ],
+  });
+  const variant = buildSite({
+    config: baseConfig,
+    overrides: [
+      ...baseOverrides,
+      `[params]
+duration = 0.8
+lineHeight = 2.2
+tabSize = 2
+primaryColorLight = "123, 45%, 67%"
+primaryColorDark = "210, 50%, 40%"
+fontFamilyBody = "'Noto Serif', serif"
+iconColor = "#123456"
+headerBackground = "linear-gradient(90deg, #111 0, #222 100%)"
+`,
+    ],
+  });
+  try {
+    assertNoDeprecations(base.stderr);
+    assertNoDeprecations(variant.stderr);
+    const split = (css) => {
+      const end = css.indexOf("}") + 1;
+      assert.ok(css.startsWith(":root{") && end > 1);
+      return [css.slice(0, end), css.slice(end)];
+    };
+    const [baseVars, baseTheme] = split(soleCss(base).text);
+    const [variantVars, variantTheme] = split(soleCss(variant).text);
+    assert.notEqual(baseVars, variantVars);
+    assert.match(baseVars, /--duration:0\.5s/);
+    assert.match(variantVars, /--duration:0\.8s/);
+    assert.match(variantVars, /--line-height:2\.2/);
+    assert.match(variantVars, /--tab-size:2/);
+    assert.match(variantVars, /--primary-color-light-h:123/);
+    assert.match(variantVars, /--font-family-body:'Noto Serif', serif/);
+    assert.match(variantVars, /--icon-color:#123456/);
+    assert.equal(
+      variantTheme,
+      baseTheme,
+      "theme CSS should stay byte-identical when only runtime style values change",
+    );
+  } finally {
+    base.cleanup();
+    variant.cleanup();
   }
 });
 
@@ -184,11 +261,18 @@ primaryColorDark = "210, 50%, 40%"
   try {
     assertNoDeprecations(darkDefault.stderr);
     const css = soleCss(darkDefault).text;
-    assert.match(css, /:root\{--theme-name: "dark";--color-primary:hsl\(210, 50%, 40%\)/);
+    assert.match(
+      css,
+      /:root\{--font-size:18px;[^}]*--primary-color-light-h:123;[^}]*--primary-color-dark-h:210;[^}]*--primary-color-dark-s:50%;--primary-color-dark-l:40%/,
+    );
+    assert.match(
+      css,
+      /:root\{--theme-name: "dark";--color-primary:hsl\(var\(--primary-color-dark-h\), var\(--primary-color-dark-s\), var\(--primary-color-dark-l\)\)/,
+    );
     assert.match(css, /:root\[data-theme=light\]\{--theme-name: "light"/);
     assert.match(css, /@media\(prefers-color-scheme: light\)/);
-    assert.ok(css.includes("--color-primary-h:210;"));
-    assert.ok(css.includes("--color-primary-h:123;"));
+    assert.ok(css.includes("--color-primary-h:var(--primary-color-dark-h)"));
+    assert.ok(css.includes("--color-primary-h:var(--primary-color-light-h)"));
   } finally {
     darkDefault.cleanup();
   }
@@ -345,6 +429,49 @@ enableChinesePunctuationGlyphCorrection = true
       const expected = crypto.createHash(algorithm).update(entry.bytes).digest("base64");
       assert.equal(digest, expected);
     }
+  } finally {
+    site.cleanup();
+  }
+});
+
+test("site custom SCSS can override CSS custom properties after the variable block", () => {
+  const site = buildSite({
+    config: readExampleConfig("en"),
+    extraFiles: {
+      "assets/scss/custom/_custom.scss": ":root { --font-size: 20px; --duration: 1s; }\n",
+    },
+  });
+  try {
+    assertNoDeprecations(site.stderr);
+    const css = soleCss(site).text;
+    assert.match(css, /^:root\{--font-size:18px;/);
+    assert.match(css, /:root\{--font-size:\s*20px;--duration:\s*1s\}\s*$/);
+  } finally {
+    site.cleanup();
+  }
+});
+
+test("SVG brand style variables and header height are emitted for the SVG branch", () => {
+  const site = buildSite({
+    config: readExampleConfig("en"),
+    overrides: [
+      `[params]
+siteBrandSVG = true
+fontSize = 20
+`,
+    ],
+  });
+  try {
+    assertNoDeprecations(site.stderr);
+    const css = soleCss(site).text;
+    assert.match(css, /--site-brand-svg-width:250px/);
+    assert.match(css, /--site-brand-svg-height:100px/);
+    assert.match(css, /--site-brand-svg-fill:#fff/);
+    assert.match(css, /--header-height:140px/);
+    assert.match(
+      css,
+      /\.brand\{width:var\(--site-brand-svg-width\);height:var\(--site-brand-svg-height\);fill:var\(--site-brand-svg-fill\)\}/,
+    );
   } finally {
     site.cleanup();
   }

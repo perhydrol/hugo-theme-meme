@@ -1,6 +1,6 @@
 @use "../utils/functions" as fn;
 
-@mixin styles($icon-animation, $icon-color: null) {
+@mixin styles($icon-animation) {
     .footer {
         position: absolute;
         bottom: 0;
@@ -24,10 +24,8 @@
         margin: 0 0.25em 0.3em;
     }
 
-    @if $icon-color != null {
-        .footer-icon {
-            fill: $icon-color;
-        }
+    .footer-icon {
+        fill: var(--icon-color);
     }
 
     @if ($icon-animation) {

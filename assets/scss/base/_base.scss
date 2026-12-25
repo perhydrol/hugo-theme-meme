@@ -1,7 +1,7 @@
 @use "../utils/functions" as fn;
 @use "../utils/mixins" as mx;
 
-@mixin styles($font-size, $duration, $header-layout-flex, $enable-smooth-scroll, $tab-size) {
+@mixin styles($header-layout-flex, $enable-smooth-scroll) {
     @if ($enable-smooth-scroll) {
         html {
             scroll-behavior: smooth;
@@ -12,20 +12,20 @@
         margin: 0;
         width: 100%;
         height: 100%;
-        font-size: $font-size;
+        font-size: var(--font-size);
         text-size-adjust: none;
         -webkit-text-size-adjust: none;
         -moz-text-size-adjust: none;
     }
 
     body {
-        @include mx.tabSize($tab-size);
+        @include mx.tabSize(var(--tab-size));
         color: var(--color-contrast-high);
         background-color: var(--color-bg);
         overflow-wrap: break-word;
         word-wrap: break-word;
         line-height: 1.618;
-        transition: all $duration;
+        transition: all var(--duration);
     }
 
     .container {
@@ -43,7 +43,7 @@
         color: var(--color-contrast-high);
         background-color: var(--color-bg);
         transform: translateY(-100%);
-        transition: transform $duration;
+        transition: transform var(--duration);
         &:focus {
             transform: translateY(0);
         }
@@ -105,7 +105,7 @@
     a {
         color: var(--color-contrast-high);
         text-decoration: none;
-        transition: all $duration;
+        transition: all var(--duration);
         &:hover {
             color: var(--color-primary);
         }

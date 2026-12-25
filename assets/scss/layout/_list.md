@@ -6,7 +6,7 @@
 
 ## 契约
 
-- 接收字号、时长、列表宽度和可空日期位置；两个三等分尺寸使用 `math.div` 保持宽高相等。
-- 导出：`@mixin styles($font-size, $duration, $list-width, $list-date-position: null)`。
-- 模块依赖：`sass:math`。
+- 只接收可空日期位置；列表宽度、字号和时长通过 `--list-width`、`--font-size`、`--duration` 读取，两个三等分标记尺寸使用 CSS `calc(var(--font-size) / 3)`。
+- 导出：`@mixin styles($list-date-position: null)`。
+- 模块依赖：无外部模块依赖。
 - 由 `assets/scss/main.scss` 在原输出位置显式调用；模块本身不在加载时输出 CSS。

@@ -1,7 +1,9 @@
 {{- $path := (strings.TrimPrefix "/" (printf `%s/css/meme.min.css` .Site.LanguagePrefix)) -}}
-{{- $options := (dict "targetPath" $path "outputStyle" "compressed") -}}
+{{- $options := (dict "targetPath" (printf "%s/styles/main-rendered.css" .Lang) "outputStyle" "compressed") -}}
 
-{{- $style := resources.Get "scss/main.scss" | resources.ExecuteAsTemplate (printf "%s/styles/main-rendered.scss" .Lang) . | toCSS $options -}}
+{{- $theme := resources.Get "scss/main.scss" | resources.ExecuteAsTemplate (printf "%s/styles/main-rendered.scss" .Lang) . | toCSS $options -}}
+{{- $vars := resources.FromString (printf "%s/styles/style-vars.css" .Lang) (partial "utils/style-vars.html" .) -}}
+{{- $style := slice $vars $theme | resources.Concat $path -}}
 {{- if .Site.Params.enableFingerprint -}}
     {{- $style = $style | resources.Fingerprint -}}
     <link rel="stylesheet" href="{{ $style.RelPermalink }}"

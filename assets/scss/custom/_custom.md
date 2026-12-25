@@ -3,7 +3,7 @@
 ## 职责
 
 - 站点级样式覆盖入口。站点创建自己的 `assets/scss/custom/_custom.scss` 后，Hugo `resources.Get` 优先解析站点资源，否则回退到主题内的空文件。
-- 入口把该文件内容追加到 `assets/scss/main.scss` 渲染结果末尾，再参与统一的压缩、指纹和 SRI 流程；不引入单独的构建步骤。
+- 入口仅在覆盖文件内容非空时，把历史 Sass 变量、函数、混入与该文件内容追加到 `assets/scss/main.scss` 渲染结果末尾，再参与统一的压缩、指纹和 SRI 流程；不引入单独的构建步骤，空覆盖不改变主题编译输入。
 
 ## 契约
 
@@ -38,7 +38,17 @@
 }
 ```
 
-新样式优先使用主题的 CSS 自定义属性（如 `var(--color-primary)`）和普通 CSS，减少对内部 Sass 变量的依赖。
+新样式优先使用主题的 CSS 自定义属性（如 `var(--color-primary)`、`var(--font-size)`、`var(--duration)`）和普通 CSS，减少对内部 Sass 变量的依赖。主题样式参数均已输出为 `:root` CSS 自定义属性，可直接在覆盖文件中重新赋值，例如：
+
+```scss
+:root {
+  --font-size: 20px;
+  --post-width: 44em;
+  --duration: 0.8s;
+}
+```
+
+该 `:root` 覆盖位于主题变量块和规则之后，按普通 CSS 级联生效，同时不需要重新计算 Sass。兼容层只在覆盖文件内容非空时注入，因此纯 CSS 覆盖不会改变主题编译输入。
 
 ## 已知限制
 

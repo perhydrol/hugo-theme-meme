@@ -1,4 +1,4 @@
-@mixin styles($line-height) {
+@mixin styles() {
     article.content.post.home {
         margin-top: 5em;
     }
@@ -8,7 +8,7 @@
     }
 
     .summary {
-        line-height: $line-height;
+        line-height: var(--line-height);
         display: block;
     }
 

@@ -1,6 +1,6 @@
 @use "../utils/functions" as fn;
 
-@mixin styles($enable-overflow-y, $max-height) {
+@mixin styles($enable-overflow-y) {
     .highlight {
         font-size: 0.8rem;
         margin: 2rem 0;
@@ -34,7 +34,7 @@
 
     @if ($enable-overflow-y) {
         .lntable, .highlight > pre {
-            max-height: $max-height;
+            max-height: var(--max-height);
         }
     }
 

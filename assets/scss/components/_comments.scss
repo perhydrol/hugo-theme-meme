@@ -1,6 +1,6 @@
 @use "../utils/functions" as fn;
 
-@mixin styles($duration) {
+@mixin styles() {
     .load-comments,
     .third-party-deferred {
         margin-top: 5em;
@@ -15,7 +15,7 @@
         background-color: var(--color-contrast-lower);
         padding: 0.5em 1em;
         border-radius: 1em;
-        transition: background-color $duration;
+        transition: background-color var(--duration);
         border: 0;
         font: inherit;
         color: inherit;

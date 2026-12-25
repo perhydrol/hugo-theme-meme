@@ -1,7 +1,7 @@
-@mixin styles($home-poster) {
+@mixin styles() {
     .home {
         &::before {
-            background-image: $home-poster;
+            background-image: var(--home-poster, none);
             background-repeat: no-repeat;
             background-size: cover;
             background-position: 50% 50%;

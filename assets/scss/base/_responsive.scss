@@ -1,4 +1,4 @@
-@mixin styles($max-width, $display-back-to-top-on-mobile, $header-layout-flex, $enable-nav-toggle, $duration, $enable-search, $nav-height: null) {
+@mixin styles($max-width, $display-back-to-top-on-mobile, $header-layout-flex, $enable-nav-toggle, $enable-search) {
     @media (max-width: $max-width) {
         .main-inner {
             width: auto !important;
@@ -52,7 +52,7 @@
                 .header.open {
                     .nav {
                         display: block;
-                        animation: appear $duration;
+                        animation: appear var(--duration);
                         animation-iteration-count: 1;
                         animation-fill-mode: forwards;
                     }
@@ -66,14 +66,14 @@
                         }
                         100% {
                             opacity: 1;
-                            height: $nav-height;
+                            height: var(--nav-height);
                             margin: 2em 0;
                             transform: scaleY(1);
                             transform-origin: top;
                         }
                     }
                     .nav-curtain {
-                        animation: appearCurtain $duration;
+                        animation: appearCurtain var(--duration);
                         animation-iteration-count: 1;
                         animation-fill-mode: forwards;
                     }
@@ -91,14 +91,14 @@
                 .header.fade {
                     .nav {
                         display: block;
-                        animation: fade $duration;
+                        animation: fade var(--duration);
                         animation-iteration-count: 1;
                         animation-fill-mode: forwards;
                     }
                     @keyframes fade {
                         0% {
                             opacity: 1;
-                            height: $nav-height;
+                            height: var(--nav-height);
                             margin: 2em 0;
                             transform: scaleY(1);
                             transform-origin: top;
@@ -112,7 +112,7 @@
                         }
                     }
                     .nav-curtain {
-                        animation: fadeCurtain $duration;
+                        animation: fadeCurtain var(--duration);
                         animation-iteration-count: 1;
                         animation-fill-mode: forwards;
                     }

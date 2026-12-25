@@ -1,7 +1,7 @@
-@mixin styles($fof-poster) {
+@mixin styles() {
     .fof {
         &::before {
-            background-image: $fof-poster;
+            background-image: var(--fof-poster, none);
             background-repeat: no-repeat;
             background-size: cover;
             background-position: 50% 50%;

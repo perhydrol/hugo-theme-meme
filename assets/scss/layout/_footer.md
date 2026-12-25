@@ -6,7 +6,7 @@
 
 ## 契约
 
-- 接收动画开关和可空图标颜色；未配置颜色时不输出 `fill` 规则。
-- 导出：`@mixin styles($icon-animation, $icon-color: null)`。
+- 只接收动画开关；图标颜色读取 `--icon-color`（默认由变量块提供 `currentColor`）。
+- 导出：`@mixin styles($icon-animation)`。
 - 模块依赖：`../utils/functions`（命名空间 `fn`）。
 - 由 `assets/scss/main.scss` 在原输出位置显式调用；模块本身不在加载时输出 CSS。

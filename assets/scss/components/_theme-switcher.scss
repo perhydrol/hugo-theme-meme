@@ -1,4 +1,4 @@
-@mixin styles($duration, $header-layout-flex) {
+@mixin styles($header-layout-flex) {
     #theme-switcher {
         border: none;
         padding: 0;
@@ -7,7 +7,7 @@
         cursor: pointer;
 
         color: var(--color-contrast-medium);
-        transition: color $duration;
+        transition: color var(--duration);
         z-index: 4;
 
         &:hover {

@@ -1,6 +1,6 @@
 @use "../utils/functions" as fn;
 
-@mixin styles($duration, $display-share-on-text, $share-via-qr-code, $share-on-fediverse) {
+@mixin styles($display-share-on-text, $share-via-qr-code, $share-on-fediverse) {
     .post-share {
         margin-top: 5rem;
         color: fn.alpha(var(--color-contrast-medium), 0.8);
@@ -34,7 +34,7 @@
     .share-item {
         display: inline-block;
         .icon {
-            transition: fill $duration;
+            transition: fill var(--duration);
         }
     }
 
@@ -126,7 +126,7 @@
             position: absolute;
             transform: translate(calc(-100% + 1em), calc(-100% - 1em));
             opacity: 0;
-            transition: opacity $duration;
+            transition: opacity var(--duration);
             img {
                 display: none;
             }

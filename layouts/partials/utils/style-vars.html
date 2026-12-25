@@ -1,0 +1,83 @@
+{{- $cfg := partial "utils/style-config.html" . -}}
+{{- $p := .Site.Params -}}
+{{- $vars := slice
+    (printf "--font-size:%.10gpx" $cfg.fontSize)
+    (printf "--tab-size:%.10g" $cfg.tabSize)
+    (printf "--line-height:%.10g" $cfg.lineHeight)
+    (printf "--post-width:%.10gem" $cfg.postWidth)
+    (printf "--list-width:%.10gem" $cfg.listWidth)
+    (printf "--duration:%.10gs" $cfg.duration)
+    (printf "--max-height:%.10gem" $cfg.maxHeight)
+    (printf "--max-width:%.10gpx" $cfg.maxWidth)
+    (printf "--primary-color-light-h:%d" $cfg.primaryColorLightH)
+    (printf "--primary-color-light-s:%d%%" $cfg.primaryColorLightS)
+    (printf "--primary-color-light-l:%d%%" $cfg.primaryColorLightL)
+-}}
+{{- if $p.enableDarkMode -}}
+    {{- $vars = $vars | append
+        (printf "--primary-color-dark-h:%d" $cfg.primaryColorDarkH)
+        (printf "--primary-color-dark-s:%d%%" $cfg.primaryColorDarkS)
+        (printf "--primary-color-dark-l:%d%%" $cfg.primaryColorDarkL)
+    -}}
+{{- end -}}
+{{- $glyph := cond $p.enableChinesePunctuationGlyphCorrection "'glyph-correction', " "" -}}
+{{- range $key, $value := dict
+    "font-family-site-brand" $p.fontFamilySiteBrand
+    "font-family-menu" $p.fontFamilyMenu
+    "font-family-title" $p.fontFamilyTitle
+    "font-family-headings" $p.fontFamilyHeadings
+    "font-family-code" $p.fontFamilyCode
+    "font-family-quote" $p.fontFamilyQuote
+    "font-family-toc" $p.fontFamilyTOC
+    "font-family-caption" $p.fontFamilyCaption
+    "font-family-footer" $p.fontFamilyFooter
+    "font-family-body" $p.fontFamilyBody
+-}}
+    {{- with $value -}}
+        {{- $vars = $vars | append (printf "--%s:%s%s" $key $glyph .) -}}
+    {{- end -}}
+{{- end -}}
+{{- if $p.enableHeader -}}
+    {{- $vars = $vars | append (printf "--header-background:%s" ($p.headerBackground | default "none")) -}}
+    {{- if $p.siteBrandSVG -}}
+        {{- $vars = $vars | append
+            (printf "--site-brand-svg-width:%.10gpx" (float ($p.siteBrandSVGWidth | default 0)))
+            (printf "--site-brand-svg-height:%.10gpx" (float ($p.siteBrandSVGHeight | default 0)))
+            (printf "--site-brand-svg-fill:%s" ($p.siteBrandSVGFill | default "currentColor"))
+        -}}
+    {{- else -}}
+        {{- $vars = $vars | append
+            (printf "--site-brand-font-size:%.10gem" (float ($p.siteBrandFontSize | default 1)))
+            (printf "--site-brand-font-color:%s" ($p.siteBrandFontColor | default "inherit"))
+        -}}
+    {{- end -}}
+    {{- if eq $p.headerLayout "flex" -}}
+        {{- $vars = $vars | append (printf "--header-height:%.10gpx" $cfg.headerHeight) -}}
+    {{- end -}}
+{{- end -}}
+{{- if $p.enableNavToggle -}}
+    {{- $vars = $vars | append (printf "--nav-height:%s" ($p.navHeight | default "10em")) -}}
+{{- end -}}
+{{- if $p.enableFooter -}}
+    {{- $vars = $vars | append (printf "--icon-color:%s" ($p.iconColor | default "currentColor")) -}}
+{{- end -}}
+{{- if eq $p.homeLayout "poetry" -}}
+    {{- $vars = $vars | append (printf "--home-links-padding:%.10gem" (float ($p.homeLinksPadding | default 1))) -}}
+{{- end -}}
+{{- if eq $p.homeLayout "footage" -}}
+    {{- $poster := $p.homePoster -}}
+    {{- if strings.HasPrefix $poster "." -}}
+        {{- $poster = printf ".%s" $poster -}}
+    {{- end -}}
+    {{- with $poster -}}
+        {{- $vars = $vars | append (printf "--home-poster:url(%s)" .) -}}
+    {{- end -}}
+{{- end -}}
+{{- $fofPoster := $p.fofPoster -}}
+{{- if strings.HasPrefix $fofPoster "." -}}
+    {{- $fofPoster = printf ".%s" $fofPoster -}}
+{{- end -}}
+{{- with $fofPoster -}}
+    {{- $vars = $vars | append (printf "--fof-poster:url(%s)" .) -}}
+{{- end -}}
+{{- return (printf ":root{%s}" (delimit $vars ";") | safeCSS) -}}

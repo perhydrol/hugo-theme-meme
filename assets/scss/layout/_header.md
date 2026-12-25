@@ -6,7 +6,8 @@
 
 ## 契约
 
-- 接收字号、时长、宽度、页头模式、背景、品牌 SVG/文字参数；页头高度由 `math.max()` 在编译期计算，避免 `calc()` 插值。
-- 导出：`@mixin styles($font-size, $duration, $post-width, $list-width, $header-layout-flex, $enable-header-auto-hide, $header-background: null, $site-brand-svg: false, $site-brand-svg-width: null, $site-brand-svg-height: null, $site-brand-svg-fill: null, $site-brand-font-size: null, $site-brand-font-color: null)`。
-- 模块依赖：`sass:math`、`../utils/functions`（命名空间 `fn`）、`../utils/mixins`（命名空间 `mx`）。
+- 只接收页头布局、自动隐藏与品牌 SVG 开关；字号、时长、宽度、背景和品牌样式通过 `--font-size`、`--duration`、`--post-width`、`--list-width`、`--header-background`、`--site-brand-*` 读取。
+- `--header-height` 初始值由 `style-config.html` 计算后写入变量块，`assets/ts/header.ts` 运行时仍会覆盖测量值；本模块只引用该变量。
+- 导出：`@mixin styles($header-layout-flex, $enable-header-auto-hide, $site-brand-svg)`。
+- 模块依赖：`../utils/mixins`（命名空间 `mx`）。
 - 由 `assets/scss/main.scss` 在原输出位置显式调用；模块本身不在加载时输出 CSS。

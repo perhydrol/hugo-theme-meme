@@ -83,10 +83,11 @@ npm test                # 全部
   - 指纹开/关与 SRI 开/关四种组合：文件名 SHA-256 与最终字节一致，SHA-256/SHA-384 SRI 值与最终字节一致，关闭指纹时没有 integrity
   - 只改英文 `copy` 文案后重建：德语主包路径和字节不变；同条件下的增量产物与全新站点产物逐字节一致
   - 三份示例配置均生成非空 CSS 和主脚本；生产全开生成 `sw.js`，Fedishare 独立脚本非空
-- **Dart Sass 2.3.0 样式迁移**（`scss.test.mjs`）
-  - 默认与非默认字号、行高、宽度、时长下，首字下沉边距/行高、列表标记宽高、锚点过渡、内边距、`--header-height`、`--max-width` 与响应式断点数值均正确
-  - 全关配置不输出主题切换、语言切换、导航按钮、搜索、分享、评论、返回顶部、暗色主题和搜索响应式规则；默认配置保留对应规则；暗色默认主题和自定义主色按参数输出媒体查询与属性主题
-  - 站点 `_custom.scss` 支持纯 CSS、引用历史变量与调用 `blur`/`tabSize` 等混入，输出位于主题 CSS 末尾且不产生弃用警告；兼容桥的 `str-replace`、`strip-unit`、`defineColorHSL`、`light-theme`、`dark-theme` 均有断言
+- **Dart Sass 2.3.0 样式迁移与 CSS 自定义属性架构**（`scss.test.mjs`、`migration-browser.test.mjs`）
+  - 站点样式参数输出为最终 CSS 开头的前置 `:root` 变量块；默认与非默认字号、行高、宽度、时长、主色、字体、背景、图标色等只改变变量块，主题规则字节保持一致
+  - 默认与非默认值下，首字下沉、列表标记、锚点过渡、内边距、`--header-height`、`--max-width` 与响应式断点通过 `var()`/`calc()` 及变量值保持原计算语义；SVG 品牌分支和浏览器计算样式均有断言
+  - 全关配置不输出主题切换、语言切换、导航按钮、搜索、分享、评论、返回顶部、暗色主题和搜索响应式规则；默认配置保留对应规则；暗色默认主题和自定义主色按参数输出媒体查询、属性主题与变量引用
+  - 站点 `_custom.scss` 支持纯 CSS、历史变量与 `blur`/`tabSize` 等混入，并可直接在 `:root` 覆盖 `--font-size`/`--duration` 等自定义属性；输出位于主题 CSS 末尾且不产生弃用警告；兼容桥的 `str-replace`、`strip-unit`、`defineColorHSL`、`light-theme`、`dark-theme` 均有断言
   - 弃用守卫同时识别 Hugo 的 `Dart Sass:` 警告前缀与原始 `DEPRECATED`/`DEPRECATION WARNING` 文本；方式与 `migrationCases()` 按名称取样，不依赖数组顺序
   - 修改站点 `_custom.scss` 后正常指纹重建并替换旧内容；多语言子路径下 `en`/`de` 样式隔离，字体路径带子路径，CSS 指纹与 SRI 摘要匹配最终字节
   - 主题源码保护检查：不存在 `@import`，也不存在 `calc()` 内 Sass 插值

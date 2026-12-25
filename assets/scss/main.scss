@@ -44,26 +44,8 @@
 @use "base/data-attributes" as dataAttributes;
 @use "base/supports" as supports;
 
-{{ with .Site.Params.fontSize | default 16 }}
-    $fontSize: {{ . }}px;
-{{ end }}
-{{ with .Site.Params.tabSize | default 4 }}
-    $tabSize: {{ . }};
-{{ end }}
-{{ with .Site.Params.lineHeight | default 2 }}
-    $lineHeight: {{ . }};
-{{ end }}
-
-{{ with .Site.Params.postWidth | default 42 }}
-    $postWidth: {{ . }}em;
-{{ end }}
-{{ with .Site.Params.listWidth | default 42 }}
-    $listWidth: {{ . }}em;
-{{ end }}
-
-{{ with .Site.Params.duration | default 0.5 }}
-    $duration: {{ . }}s;
-{{ end }}
+{{- $p := .Site.Params -}}
+{{- $cfg := partial "utils/style-config.html" . -}}
 
 {{ if eq .Site.Params.headerLayout "flex" }}
     $headerLayoutFlex: true;
@@ -79,10 +61,6 @@
 
 {{ if .Site.Params.enableNavToggle }}
     $enableNavToggle: true;
-
-    {{ with .Site.Params.navHeight | default "10em" }}
-        $navHeight: {{ . }};
-    {{ end }}
 {{ else }}
     $enableNavToggle: false;
 {{ end }}
@@ -97,10 +75,6 @@
     $enableOverflowY: true;
 {{ else }}
     $enableOverflowY: false;
-{{ end }}
-
-{{ with .Site.Params.maxHeight | default 20 }}
-    $maxHeight: {{ . }}em;
 {{ end }}
 
 {{ if .Site.Params.enableCopy }}
@@ -122,16 +96,14 @@
 {{ end }}
 
 $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
+$responsiveMaxWidth: {{ printf "%.10gpx" $cfg.maxWidth }};
 
 
 // Base
 
 @include base.styles(
-    $font-size: $fontSize,
-    $duration: $duration,
     $header-layout-flex: $headerLayoutFlex,
-    $enable-smooth-scroll: $enableSmoothScroll,
-    $tab-size: $tabSize
+    $enable-smooth-scroll: $enableSmoothScroll
 );
 
 {{ if .Site.Params.customizeScrollbar }}
@@ -143,74 +115,7 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 
 // Font Family
 
-{{ $glyph := "" }}
-{{ if .Site.Params.enableChinesePunctuationGlyphCorrection }}
-    {{ $glyph = "'glyph-correction', " }}
-{{ end }}
-
-{{ with .Site.Params.fontFamilySiteBrand }}
-    $fontFamilySiteBrand: {{ $glyph }}{{ . }};
-{{ end }}
-{{ with .Site.Params.fontFamilyMenu }}
-    $fontFamilyMenu: {{ $glyph }}{{ . }};
-{{ end }}
-{{ with .Site.Params.fontFamilyTitle }}
-    $fontFamilyTitle: {{ $glyph }}{{ . }};
-{{ end }}
-{{ with .Site.Params.fontFamilyHeadings }}
-    $fontFamilyHeadings: {{ $glyph }}{{ . }};
-{{ end }}
-{{ with .Site.Params.fontFamilyCode }}
-    $fontFamilyCode: {{ $glyph }}{{ . }};
-{{ end }}
-{{ with .Site.Params.fontFamilyQuote }}
-    $fontFamilyQuote: {{ $glyph }}{{ . }};
-{{ end }}
-{{ with .Site.Params.fontFamilyTOC }}
-    $fontFamilyTOC: {{ $glyph }}{{ . }};
-{{ end }}
-{{ with .Site.Params.fontFamilyCaption }}
-    $fontFamilyCaption: {{ $glyph }}{{ . }};
-{{ end }}
-{{ with .Site.Params.fontFamilyFooter }}
-    $fontFamilyFooter: {{ $glyph }}{{ . }};
-{{ end }}
-{{ with .Site.Params.fontFamilyBody }}
-    $fontFamilyBody: {{ $glyph }}{{ . }};
-{{ end }}
-
-@include fontFamily.styles(
-{{- with .Site.Params.fontFamilySiteBrand }}
-    $site-brand: $fontFamilySiteBrand,
-{{- end }}
-{{- with .Site.Params.fontFamilyMenu }}
-    $menu: $fontFamilyMenu,
-{{- end }}
-{{- with .Site.Params.fontFamilyTitle }}
-    $title: $fontFamilyTitle,
-{{- end }}
-{{- with .Site.Params.fontFamilyHeadings }}
-    $headings: $fontFamilyHeadings,
-{{- end }}
-{{- with .Site.Params.fontFamilyCode }}
-    $code: $fontFamilyCode,
-{{- end }}
-{{- with .Site.Params.fontFamilyQuote }}
-    $quote: $fontFamilyQuote,
-{{- end }}
-{{- with .Site.Params.fontFamilyTOC }}
-    $toc: $fontFamilyTOC,
-{{- end }}
-{{- with .Site.Params.fontFamilyCaption }}
-    $caption: $fontFamilyCaption,
-{{- end }}
-{{- with .Site.Params.fontFamilyFooter }}
-    $footer: $fontFamilyFooter,
-{{- end }}
-{{- with .Site.Params.fontFamilyBody }}
-    $body: $fontFamilyBody,
-{{- end }}
-);
+@include fontFamily.styles();
 
 // Chinese Punctuation Glyph Correction
 
@@ -240,21 +145,6 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 
 // Light
 
-{{ with .Site.Params.primaryColorLight | default "220, 90%, 56%" }}
-    {{ $number := (split (replace . "%" "") ", ") }}
-    {{ range $index, $value := $number }}
-        {{ if eq $index 0 }}
-            $primaryColorLightH: {{ $value | int }};
-        {{ end }}
-        {{ if eq $index 1 }}
-            $primaryColorLightS: {{ $value | int }}%;
-        {{ end }}
-        {{ if eq $index 2 }}
-            $primaryColorLightL: {{ $value | int }}%;
-        {{ end }}
-    {{ end }}
-{{ end }}
-
 {{ if and .Site.Params.enableDarkMode (eq .Site.Params.defaultTheme "dark") }}
     $defaultTheme: dark;
 {{ else }}
@@ -268,9 +158,9 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 {{ end }}
 
 @include light.styles(
-    $primary-h: $primaryColorLightH,
-    $primary-s: $primaryColorLightS,
-    $primary-l: $primaryColorLightL,
+    $primary-h: var(--primary-color-light-h),
+    $primary-s: var(--primary-color-light-s),
+    $primary-l: var(--primary-color-light-l),
     $enable-highlight: $enableHighlight,
     $default-theme: $defaultTheme
 );
@@ -278,30 +168,14 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 // Dark Mode
 
 {{ if .Site.Params.enableDarkMode }}
-    {{ with .Site.Params.primaryColorDark | default "201, 65%, 62%" }}
-        {{ $number := (split (replace . "%" "") ", ") }}
-        {{ range $index, $value := $number }}
-            {{ if eq $index 0 }}
-                $primaryColorDarkH: {{ $value | int }};
-            {{ end }}
-            {{ if eq $index 1 }}
-                $primaryColorDarkS: {{ $value | int }}%;
-            {{ end }}
-            {{ if eq $index 2 }}
-                $primaryColorDarkL: {{ $value | int }}%;
-            {{ end }}
-        {{ end }}
-    {{ end }}
-
     @include dark.styles(
-        $primary-h: $primaryColorDarkH,
-        $primary-s: $primaryColorDarkS,
-        $primary-l: $primaryColorDarkL,
+        $primary-h: var(--primary-color-dark-h),
+        $primary-s: var(--primary-color-dark-s),
+        $primary-l: var(--primary-color-dark-l),
         $enable-highlight: $enableHighlight,
         $default-theme: $defaultTheme
     );
     @include themeSwitcher.styles(
-        $duration: $duration,
         $header-layout-flex: $headerLayoutFlex
     );
 {{ end }}
@@ -310,45 +184,20 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 // Header
 
 {{ if .Site.Params.enableHeader }}
-    {{ with .Site.Params.headerBackground }}
-        $headerBackground: {{ . }};
-    {{ end }}
-
     {{ if .Site.Params.siteBrandSVG }}
         $siteBrandSVG: true;
-        $siteBrandSVGWidth: {{ .Site.Params.siteBrandSVGWidth }}px;
-        $siteBrandSVGHeight: {{ .Site.Params.siteBrandSVGHeight }}px;
-        $siteBrandSVGFill: {{ .Site.Params.siteBrandSVGFill }};
     {{ else }}
         $siteBrandSVG: false;
-        $siteBrandFontSize: {{ .Site.Params.siteBrandFontSize }}em;
-        $siteBrandFontColor: {{ .Site.Params.siteBrandFontColor }};
     {{ end }}
 
     @include header.styles(
-        $font-size: $fontSize,
-        $duration: $duration,
-        $post-width: $postWidth,
-        $list-width: $listWidth,
         $header-layout-flex: $headerLayoutFlex,
         $enable-header-auto-hide: $enableHeaderAutoHide,
-        $header-background: $headerBackground,
-        $site-brand-svg: $siteBrandSVG,
-        {{- if .Site.Params.siteBrandSVG }}
-        $site-brand-svg-width: $siteBrandSVGWidth,
-        $site-brand-svg-height: $siteBrandSVGHeight,
-        $site-brand-svg-fill: $siteBrandSVGFill
-        {{- else }}
-        $site-brand-font-size: $siteBrandFontSize,
-        $site-brand-font-color: $siteBrandFontColor
-        {{- end }}
+        $site-brand-svg: $siteBrandSVG
     );
 
     {{ if and (eq .Site.Params.headerLayout "flex") .Site.Params.enableNavToggle }}
-        @include navToggle.styles(
-            $duration: $duration,
-            $header-background: $headerBackground
-        );
+        @include navToggle.styles();
     {{ end }}
 {{ end }}
 
@@ -370,9 +219,6 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 {{ end }}
 
 @include list.styles(
-    $font-size: $fontSize,
-    $duration: $duration,
-    $list-width: $listWidth,
     {{- if or (eq .Site.Params.listDatePosition "right") (eq .Site.Params.listDatePosition "left") }}
     $list-date-position: $listDatePosition
     {{- end }}
@@ -394,14 +240,9 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 {{ end }}
 
 @include single.styles(
-    $font-size: $fontSize,
-    $line-height: $lineHeight,
-    $duration: $duration,
-    $post-width: $postWidth,
     $enable-anchor-auto-hide: $enableAnchorAutoHide,
     $footnote-return-link-icon: $footnoteReturnLinkIcon,
     $enable-overflow-y: $enableOverflowY,
-    $max-height: $maxHeight,
     $enable-copy: $enableCopy,
     $enable-copy-auto-hide: $enableCopyAutoHide
 );
@@ -410,10 +251,6 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 // Footer
 
 {{ if .Site.Params.enableFooter }}
-    {{ with .Site.Params.iconColor }}
-        $iconColor: {{ . }};
-    {{ end }}
-
     {{ if .Site.Params.iconAnimation }}
         $iconAnimation: true;
     {{ else }}
@@ -421,8 +258,7 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
     {{ end }}
 
     @include footer.styles(
-        $icon-animation: $iconAnimation{{ with .Site.Params.iconColor }},
-        $icon-color: $iconColor{{ end }}
+        $icon-animation: $iconAnimation
     );
 {{ end }}
 
@@ -469,7 +305,6 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
     {{ end }}
 
     @include postShare.styles(
-        $duration: $duration,
         $display-share-on-text: $displayShareOnText,
         $share-via-qr-code: $shareViaQRCode,
         $share-on-fediverse: $shareOnFediverse
@@ -497,7 +332,7 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 {{ end }}
 
 {{ if or .Site.Params.enableComments .Site.Params.lazyLoadThirdParty }}
-    @include comments.styles($duration: $duration);
+    @include comments.styles();
 {{ end }}
 
 {{ if .Site.Params.enableBackToTop }}
@@ -512,38 +347,27 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 
 {{ if .Site.Params.enableHighlight }}
     @include highlight.styles(
-        $enable-overflow-y: $enableOverflowY,
-        $max-height: $maxHeight
+        $enable-overflow-y: $enableOverflowY
     );
 {{ end }}
 
 {{ if .Site.Params.enableSocials }}
-    @include socials.styles($duration: $duration);
+    @include socials.styles();
 {{ end }}
 
 
 // Homepage Layout
 
 {{ if eq .Site.Params.homeLayout "poetry" }}
-    $homeLinksPadding: {{ .Site.Params.homeLinksPadding }}em;
-
-    @include homePoetry.styles($home-links-padding: $homeLinksPadding);
+    @include homePoetry.styles();
 {{ end }}
 
 {{ if eq .Site.Params.homeLayout "footage" }}
-    // https://github.com/reuixiy/hugo-theme-meme/issues/51
-    {{ $homePoster := .Site.Params.homePoster }}
-    {{ if strings.HasPrefix .Site.Params.homePoster "." }}
-        {{ $homePoster = printf `.%s` .Site.Params.homePoster }}
-    {{ end }}
-
-    $homePoster: url({{ $homePoster }});
-
-    @include homeFootage.styles($home-poster: $homePoster);
+    @include homeFootage.styles();
 {{ end }}
 
 {{ if eq .Site.Params.homeLayout "posts" }}
-    @include homePosts.styles($line-height: $lineHeight);
+    @include homePosts.styles();
 {{ end }}
 
 
@@ -563,15 +387,7 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 
 // 404 Page
 
-// https://github.com/reuixiy/hugo-theme-meme/issues/51
-{{ $fofPoster := .Site.Params.fofPoster }}
-{{ if strings.HasPrefix .Site.Params.fofPoster "." }}
-    {{ $fofPoster = printf `.%s` .Site.Params.fofPoster }}
-{{ end }}
-
-$fofPoster: url({{ $fofPoster }});
-
-@include page404.styles($fof-poster: $fofPoster);
+@include page404.styles();
 
 
 // Third Party
@@ -594,7 +410,7 @@ $fofPoster: url({{ $fofPoster }});
 
 {{ if and (eq .Site.Params.headerLayout "flex") (or .Site.Params.enableLunrSearch .Site.Params.enableAlgoliaSearch) }}
     $enableSearch: true;
-    @include search.styles($duration: $duration);
+    @include search.styles();
 {{ else }}
     $enableSearch: false;
 {{ end }}
@@ -602,26 +418,12 @@ $fofPoster: url({{ $fofPoster }});
 
 // Responsive
 
-$greaterWidth: null;
-
-@if ($postWidth > $listWidth) {
-    $greaterWidth: $postWidth;
-} @else {
-    $greaterWidth: $listWidth;
-}
-
-$maxWidth: maxWidth.value($fontSize, $greaterWidth);
-:root {
-    --max-width: #{$maxWidth};
-}
 @include responsive.styles(
-    $max-width: $maxWidth,
+    $max-width: $responsiveMaxWidth,
     $display-back-to-top-on-mobile: $displayBackToTopOnMobile,
     $header-layout-flex: $headerLayoutFlex,
     $enable-nav-toggle: $enableNavToggle,
-    $duration: $duration,
-    $enable-search: $enableSearch{{ if .Site.Params.enableNavToggle }},
-    $nav-height: $navHeight{{ end }}
+    $enable-search: $enableSearch
 );
 
 
@@ -635,38 +437,141 @@ $maxWidth: maxWidth.value($fontSize, $greaterWidth);
 @include supports.styles($header-layout-flex: $headerLayoutFlex);
 
 
-// Compatibility bridge for existing site overrides. It defines the historical
-// global Sass helpers before the site override content is appended below.
+// Compatibility bridge and site custom override. Historical Sass variables and
+// mixins are only emitted when the site actually provides non-empty SCSS, so
+// the theme stylesheet itself stays independent of style parameter values.
 
-@function alpha($color, $opacity) {
-    @return fn.alpha($color, $opacity);
-}
-@function str-replace($string, $search, $replace: '') {
-    @return fn.str-replace($string, $search, $replace);
-}
-@function strip-unit($number) {
-    @return fn.strip-unit($number);
-}
-@mixin defineColorHSL($color, $hue, $saturation, $lightness) {
-    @include mx.defineColorHSL($color, $hue, $saturation, $lightness);
-}
-@mixin blur {
-    @include mx.blur;
-}
-@mixin tabSize {
-    @include mx.tabSize($tabSize);
-}
-@mixin light-theme {
-    @include light.light-theme($primaryColorLightH, $primaryColorLightS, $primaryColorLightL, $enableHighlight);
-}
-{{ if .Site.Params.enableDarkMode }}
-@mixin dark-theme {
-    @include dark.dark-theme($primaryColorDarkH, $primaryColorDarkS, $primaryColorDarkL, $enableHighlight);
-}
-{{ end }}
+{{ $custom := resources.Get "scss/custom/_custom.scss" }}
+{{ with $custom }}
+{{ if strings.TrimSpace .Content }}
+    $fontSize: {{ printf "%.10gpx" $cfg.fontSize }};
+    $tabSize: {{ printf "%.10g" $cfg.tabSize }};
+    $lineHeight: {{ printf "%.10g" $cfg.lineHeight }};
+    $postWidth: {{ printf "%.10gem" $cfg.postWidth }};
+    $listWidth: {{ printf "%.10gem" $cfg.listWidth }};
+    $duration: {{ printf "%.10gs" $cfg.duration }};
+    $maxHeight: {{ printf "%.10gem" $cfg.maxHeight }};
+    {{- if $p.enableNavToggle }}
+    $navHeight: {{ $p.navHeight | default "10em" }};
+    {{- end }}
 
-// Custom
+    {{- $glyph := "" -}}
+    {{- if $p.enableChinesePunctuationGlyphCorrection -}}
+        {{- $glyph = "'glyph-correction', " -}}
+    {{- end -}}
+    {{- with $p.fontFamilySiteBrand }}
+    $fontFamilySiteBrand: {{ $glyph }}{{ . }};
+    {{- end }}
+    {{- with $p.fontFamilyMenu }}
+    $fontFamilyMenu: {{ $glyph }}{{ . }};
+    {{- end }}
+    {{- with $p.fontFamilyTitle }}
+    $fontFamilyTitle: {{ $glyph }}{{ . }};
+    {{- end }}
+    {{- with $p.fontFamilyHeadings }}
+    $fontFamilyHeadings: {{ $glyph }}{{ . }};
+    {{- end }}
+    {{- with $p.fontFamilyCode }}
+    $fontFamilyCode: {{ $glyph }}{{ . }};
+    {{- end }}
+    {{- with $p.fontFamilyQuote }}
+    $fontFamilyQuote: {{ $glyph }}{{ . }};
+    {{- end }}
+    {{- with $p.fontFamilyTOC }}
+    $fontFamilyTOC: {{ $glyph }}{{ . }};
+    {{- end }}
+    {{- with $p.fontFamilyCaption }}
+    $fontFamilyCaption: {{ $glyph }}{{ . }};
+    {{- end }}
+    {{- with $p.fontFamilyFooter }}
+    $fontFamilyFooter: {{ $glyph }}{{ . }};
+    {{- end }}
+    {{- with $p.fontFamilyBody }}
+    $fontFamilyBody: {{ $glyph }}{{ . }};
+    {{- end }}
 
-{{- with resources.Get "scss/custom/_custom.scss" }}
+    $primaryColorLightH: {{ $cfg.primaryColorLightH }};
+    $primaryColorLightS: {{ $cfg.primaryColorLightS }}%;
+    $primaryColorLightL: {{ $cfg.primaryColorLightL }}%;
+    {{- if $p.enableDarkMode }}
+    $primaryColorDarkH: {{ $cfg.primaryColorDarkH }};
+    $primaryColorDarkS: {{ $cfg.primaryColorDarkS }}%;
+    $primaryColorDarkL: {{ $cfg.primaryColorDarkL }}%;
+    {{- end }}
+
+    {{- if $p.enableHeader }}
+        {{- with $p.headerBackground }}
+    $headerBackground: {{ . }};
+        {{- end }}
+        {{- if $p.siteBrandSVG }}
+    $siteBrandSVGWidth: {{ $p.siteBrandSVGWidth }}px;
+    $siteBrandSVGHeight: {{ $p.siteBrandSVGHeight }}px;
+    $siteBrandSVGFill: {{ $p.siteBrandSVGFill }};
+        {{- else }}
+    $siteBrandFontSize: {{ $p.siteBrandFontSize }}em;
+    $siteBrandFontColor: {{ $p.siteBrandFontColor }};
+        {{- end }}
+    {{- end }}
+
+    {{- if $p.enableFooter }}
+        {{- with $p.iconColor }}
+    $iconColor: {{ . }};
+        {{- end }}
+    {{- end }}
+
+    {{- if eq $p.homeLayout "poetry" }}
+    $homeLinksPadding: {{ $p.homeLinksPadding }}em;
+    {{- end }}
+
+    {{- if eq $p.homeLayout "footage" }}
+        {{- $posterPath := $p.homePoster -}}
+        {{- if strings.HasPrefix $p.homePoster "." -}}
+            {{- $posterPath = printf ".%s" $p.homePoster -}}
+        {{- end -}}
+    $homePoster: url({{ $posterPath }});
+    {{- end }}
+
+    {{- $fofPosterPath := $p.fofPoster -}}
+    {{- if strings.HasPrefix $p.fofPoster "." -}}
+        {{- $fofPosterPath = printf ".%s" $p.fofPoster -}}
+    {{- end -}}
+    $fofPoster: url({{ $fofPosterPath }});
+
+    $greaterWidth: null;
+    @if ($postWidth > $listWidth) {
+        $greaterWidth: $postWidth;
+    } @else {
+        $greaterWidth: $listWidth;
+    }
+    $maxWidth: maxWidth.value($fontSize, $greaterWidth);
+
+    @function alpha($color, $opacity) {
+        @return fn.alpha($color, $opacity);
+    }
+    @function str-replace($string, $search, $replace: '') {
+        @return fn.str-replace($string, $search, $replace);
+    }
+    @function strip-unit($number) {
+        @return fn.strip-unit($number);
+    }
+    @mixin defineColorHSL($color, $hue, $saturation, $lightness) {
+        @include mx.defineColorHSL($color, $hue, $saturation, $lightness);
+    }
+    @mixin blur {
+        @include mx.blur;
+    }
+    @mixin tabSize {
+        @include mx.tabSize($tabSize);
+    }
+    @mixin light-theme {
+        @include light.light-theme($primaryColorLightH, $primaryColorLightS, $primaryColorLightL, $enableHighlight);
+    }
+    {{- if $p.enableDarkMode }}
+    @mixin dark-theme {
+        @include dark.dark-theme($primaryColorDarkH, $primaryColorDarkS, $primaryColorDarkL, $enableHighlight);
+    }
+    {{- end }}
+
 {{ .Content }}
+{{- end -}}
 {{- end }}

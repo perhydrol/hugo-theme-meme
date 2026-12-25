@@ -1,0 +1,37 @@
+{{- $p := .Site.Params -}}
+{{- $fontSize := float ($p.fontSize | default 16) -}}
+{{- $tabSize := float ($p.tabSize | default 4) -}}
+{{- $lineHeight := float ($p.lineHeight | default 2) -}}
+{{- $postWidth := float ($p.postWidth | default 42) -}}
+{{- $listWidth := float ($p.listWidth | default 42) -}}
+{{- $duration := float ($p.duration | default 0.5) -}}
+{{- $maxHeight := float ($p.maxHeight | default 20) -}}
+{{- $greaterWidth := math.Max $postWidth $listWidth -}}
+{{- $maxWidth := mul $fontSize (add $greaterWidth 5) -}}
+{{- $brandHeight := 0.0 -}}
+{{- if $p.siteBrandSVG -}}
+    {{- $brandHeight = float ($p.siteBrandSVGHeight | default 0) -}}
+{{- else -}}
+    {{- $brandHeight = mul (mul $fontSize (float ($p.siteBrandFontSize | default 1))) 1.618 -}}
+{{- end -}}
+{{- $menuHeight := mul (mul $fontSize 0.8) 1.5 -}}
+{{- $headerHeight := add (math.Max $brandHeight $menuHeight) (mul $fontSize 2) -}}
+{{- $lightParts := split (replace ($p.primaryColorLight | default "220, 90%, 56%") "%" "") "," -}}
+{{- $darkParts := split (replace ($p.primaryColorDark | default "201, 65%, 62%") "%" "") "," -}}
+{{- return (dict
+    "fontSize" $fontSize
+    "tabSize" $tabSize
+    "lineHeight" $lineHeight
+    "postWidth" $postWidth
+    "listWidth" $listWidth
+    "duration" $duration
+    "maxHeight" $maxHeight
+    "maxWidth" $maxWidth
+    "headerHeight" $headerHeight
+    "primaryColorLightH" (int (strings.TrimSpace (index $lightParts 0)))
+    "primaryColorLightS" (int (strings.TrimSpace (index $lightParts 1)))
+    "primaryColorLightL" (int (strings.TrimSpace (index $lightParts 2)))
+    "primaryColorDarkH" (int (strings.TrimSpace (index $darkParts 0)))
+    "primaryColorDarkS" (int (strings.TrimSpace (index $darkParts 1)))
+    "primaryColorDarkL" (int (strings.TrimSpace (index $darkParts 2)))
+) -}}

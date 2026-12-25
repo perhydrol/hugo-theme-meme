@@ -1,9 +1,8 @@
-@use "sass:math";
 @use "../utils/functions" as fn;
 
-@mixin styles($font-size, $line-height, $duration, $post-width, $enable-anchor-auto-hide, $footnote-return-link-icon, $enable-overflow-y, $max-height, $enable-copy, $enable-copy-auto-hide) {
+@mixin styles($enable-anchor-auto-hide, $footnote-return-link-icon, $enable-overflow-y, $enable-copy, $enable-copy-auto-hide) {
     .single .main-inner {
-        width: $post-width;
+        width: var(--post-width);
     }
 
     .post-title {
@@ -37,7 +36,7 @@
     .post {
         p {
             margin: 1em 0;
-            line-height: $line-height;
+            line-height: var(--line-height);
         }
         img {
             display: block;
@@ -63,7 +62,7 @@
         ol, ul {
             margin: 0;
             padding-left: 2em;
-            line-height: $line-height;
+            line-height: var(--line-height);
         }
         hr {
             border: none;
@@ -92,10 +91,10 @@
 
     .drop-cap {
         float: left;
-        font-size: $font-size * 3;
-        margin-right: $line-height * $font-size - $font-size;
-        margin-top: math.div($font-size, $line-height);
-        line-height: $line-height * $font-size;
+        font-size: calc(var(--font-size) * 3);
+        margin-right: calc(var(--line-height) * var(--font-size) - var(--font-size));
+        margin-top: calc(var(--font-size) / var(--line-height));
+        line-height: calc(var(--line-height) * var(--font-size));
     }
 
     .caption {
@@ -141,7 +140,7 @@
     @if ($footnote-return-link-icon) {
         .footnote-icon {
             fill: fn.alpha(var(--color-contrast-high), 0.5);
-            transition: fill $duration;
+            transition: fill var(--duration);
             margin-bottom: 0.3em;
             &:hover {
                 fill: var(--color-primary);
@@ -165,7 +164,7 @@
         }
         .anchor-link {
             opacity: var(--anchor-opacity);
-            transition: all math.div($duration, 2);
+            transition: all calc(var(--duration) / 2);
         }
         .post {
             h1, h2, h3, h4, h5, h6, .anchor-link {
@@ -209,7 +208,7 @@
     }
 
     code {
-        padding: math.div($font-size, 8) math.div($font-size, 4);
+        padding: calc(var(--font-size) / 8) calc(var(--font-size) / 4);
         background-color: fn.alpha(var(--color-contrast-lower), 0.5);
         font-size: 80%;
     }
@@ -231,7 +230,7 @@
 
     @if ($enable-overflow-y) {
         pre {
-            max-height: $max-height;
+            max-height: var(--max-height);
         }
     }
 
@@ -244,7 +243,7 @@
             font-size: inherit;
             color: var(--color-bg);
             background-color: fn.alpha(var(--color-contrast-medium), 0.5);
-            transition: all $duration;
+            transition: all var(--duration);
             cursor: pointer;
             &:hover {
                 background-color: fn.alpha(var(--color-primary), 0.5);

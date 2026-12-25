@@ -1,4 +1,4 @@
-@mixin styles($duration) {
+@mixin styles() {
     @keyframes spin {
         100% {
             transform: rotateY(360deg);
@@ -23,7 +23,7 @@
             vertical-align: bottom;
 
             color: var(--color-contrast-medium);
-            transition: color $duration;
+            transition: color var(--duration);
             &:hover {
                 color: var(--color-primary);
             }
@@ -44,7 +44,7 @@
             outline: none;
             background: transparent;
             color: var(--color-contrast-higher);
-            transition: width $duration;
+            transition: width var(--duration);
 
             &:focus
             {

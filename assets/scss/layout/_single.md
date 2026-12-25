@@ -6,7 +6,7 @@
 
 ## 契约
 
-- 接收字号、行高、时长、文章宽度、锚点/脚注/溢出/复制开关；四处算术除法改用 `math.div`，保留复制按钮内边距双值结构。
-- 导出：`@mixin styles($font-size, $line-height, $duration, $post-width, $enable-anchor-auto-hide, $footnote-return-link-icon, $enable-overflow-y, $max-height, $enable-copy, $enable-copy-auto-hide)`。
-- 模块依赖：`sass:math`、`../utils/functions`（命名空间 `fn`）。
+- 只接收锚点、脚注、溢出与复制功能开关；字号、行高、时长、宽度和最大高度读取 `--font-size`、`--line-height`、`--duration`、`--post-width`、`--max-height`，首字下沉、行内代码间距和锚点过渡使用 `calc()` 基于这些变量计算。
+- 导出：`@mixin styles($enable-anchor-auto-hide, $footnote-return-link-icon, $enable-overflow-y, $enable-copy, $enable-copy-auto-hide)`。
+- 模块依赖：`../utils/functions`（命名空间 `fn`）。
 - 由 `assets/scss/main.scss` 在原输出位置显式调用；模块本身不在加载时输出 CSS。
