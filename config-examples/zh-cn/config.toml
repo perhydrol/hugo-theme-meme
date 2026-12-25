@@ -409,8 +409,9 @@ uglyURLs = false
     # 列表页面
 
     # 宽度
-    listWidth = 36
-    # 说明：如果留空（""），则用 42 作为默认值
+    listWidth = 38.3158
+    # 说明：如果留空（""），则用 38.3158 作为默认值
+    #      在默认 19px 字号下等于 728px
     #      单位：em
 
     # 是否显示列表标题
@@ -528,8 +529,8 @@ uglyURLs = false
     #      这意味着某些文件可能已经过时。
     #      如有需要，请提 Issue。
 
-    themeColor = "#fff"
-    themeColorDark = "#16171d"
+    themeColor = "#f8f6f4"
+    themeColorDark = "#1e1c1a"
 
 
     ######################################
@@ -732,15 +733,16 @@ uglyURLs = false
     # 超链接的颜色变化持续时间（单位：秒）
     duration = 0.5
 
-    # 浅色模式的主色
-    primaryColorLight = "220, 90%, 56%"
-    # 深色模式的主色
-    primaryColorDark = "201, 65%, 62%"
+    # 浅色模式的主色（砖红 #b34b42）
+    primaryColorLight = "5, 46%, 48%"
+    # 深色模式的主色（暖纸暗色下的陶土红）
+    primaryColorDark = "6, 51%, 63%"
     # 注意：只支持 HSL 颜色值
 
     # 文章的内容宽度
-    postWidth = 36
-    # 说明：如果留空（""），则用 42 作为默认值
+    postWidth = 38.3158
+    # 说明：如果留空（""），则用 38.3158 作为默认值
+    #      在默认 19px 字号下等于 728px
     #      单位：em
 
     # 文章是否为原创（全局设置）
@@ -959,11 +961,11 @@ uglyURLs = false
     # 菜单栏
     fontFamilyMenu = ""
     # 文章标题、文章副标题、列表标题、列表的年份和月份标题、相关文章标题、文章上下篇标题、表格的表头、定义列表中的术语
-    fontFamilyTitle = "'Noto Serif SC', serif"
+    fontFamilyTitle = "'Roboto Slab', 'Noto Sans SC', sans-serif"
     # 分节标题、目录标题
-    fontFamilyHeadings = "'Noto Serif SC', serif"
+    fontFamilyHeadings = "'Roboto Slab', 'Noto Sans SC', sans-serif"
     # 代码、上标、文章元信息、文章更新徽章、文章的 Git 版本信息、极简页脚、不蒜子站点浏览计数
-    fontFamilyCode = "'Google Sans Code', 'Noto Serif SC', monospace"
+    fontFamilyCode = "'Google Sans Code', 'Noto Sans SC', monospace"
     # 引用
     fontFamilyQuote = ""
     # 文章目录
@@ -973,10 +975,10 @@ uglyURLs = false
     # 页脚
     fontFamilyFooter = ""
     # 主体
-    fontFamilyBody = "'Noto Serif SC', serif"
+    fontFamilyBody = "'Noto Sans SC', 'Noto Sans', sans-serif"
 
     # 网络字体链接
-    fontsLink = "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Google+Sans+Code:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap"
+    fontsLink = "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Roboto+Slab:wght@400;700&family=Google+Sans+Code:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap"
     # 说明：要想读者一定体验到你设置的字体，最好
     #      采用网络字体。MemE 主题目前仅支持
     #      Google Fonts 的链接，请前往
@@ -986,7 +988,7 @@ uglyURLs = false
     ######################################
     ## 字号（单位：px）
 
-    fontSize = 18
+    fontSize = 19
 
     ######################################
     ## 制表符的宽度
@@ -996,7 +998,7 @@ uglyURLs = false
     ######################################
     ## 行间距
 
-    lineHeight = 2
+    lineHeight = 1.6
     # 说明：只会应用到文章的段落和目录
 
     ######################################
@@ -1020,7 +1022,7 @@ uglyURLs = false
     ## 两端对齐
 
     # 是否开启（全局设置）
-    enableJustify = true
+    enableJustify = false
     # 说明：文章的 Front Matter 中的 `align`
     #      的优先级高于此处
 

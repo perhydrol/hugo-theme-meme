@@ -4,13 +4,17 @@
 
 @mixin light-theme($primary-h, $primary-s, $primary-l, $enable-highlight) {
     --theme-name: "light";
+    // Warm paper palette copied from the reference publication:
+    // paper #f8f6f4, surface #e9e7e5, border #d6d5d3, hairline #dfdddc,
+    // muted #848383, ink #363737. Decimals keep the sRGB values exact.
     @include mx.defineColorHSL(--color-primary, $primary-h, $primary-s, $primary-l);
-    @include mx.defineColorHSL(--color-bg, 0, 0%, 100%);
-    @include mx.defineColorHSL(--color-contrast-lower, 0, 0%, 95%);
-    @include mx.defineColorHSL(--color-contrast-low, 240, 1%, 83%);
-    @include mx.defineColorHSL(--color-contrast-medium, 240, 1%, 48%);
-    @include mx.defineColorHSL(--color-contrast-high, 240, 4%, 20%);
-    @include mx.defineColorHSL(--color-contrast-higher, 240, 8%, 12%);
+    @include mx.defineColorHSL(--color-bg, 30, 22.22%, 96.47%);
+    @include mx.defineColorHSL(--color-contrast-lower, 30, 8.33%, 90.59%);
+    @include mx.defineColorHSL(--color-contrast-low, 40, 3.53%, 83.33%);
+    @include mx.defineColorHSL(--color-detail, 20, 4.48%, 86.86%);
+    @include mx.defineColorHSL(--color-contrast-medium, 0, 0.4%, 51.57%);
+    @include mx.defineColorHSL(--color-contrast-high, 180, 0.92%, 21.37%);
+    @include mx.defineColorHSL(--color-contrast-higher, 180, 0.92%, 21.37%);
     .theme-icon-system {
         display: none;
     }

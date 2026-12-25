@@ -5,13 +5,17 @@
 
 @mixin dark-theme($primary-h, $primary-s, $primary-l, $enable-highlight) {
     --theme-name: "dark";
+    // Warm dark counterpart derived from the paper palette instead of cold
+    // blue-grey: #1e1c1a paper, #272321 surface, #38332f border,
+    // #2f2b28 hairline, #a39d96 muted, #e8e3dd ink, #f2ede7 heading.
     @include mx.defineColorHSL(--color-primary, $primary-h, $primary-s, $primary-l);
-    @include mx.defineColorHSL(--color-bg, 231, 14%, 10%);
-    @include mx.defineColorHSL(--color-contrast-lower, 230, 12%, 18%);
-    @include mx.defineColorHSL(--color-contrast-low, 240, 2%, 37%);
-    @include mx.defineColorHSL(--color-contrast-medium, 80, 2%, 69%);
-    @include mx.defineColorHSL(--color-contrast-high, 69, 9%, 84%);
-    @include mx.defineColorHSL(--color-contrast-higher, 60, 6%, 90%);
+    @include mx.defineColorHSL(--color-bg, 30, 7.14%, 10.98%);
+    @include mx.defineColorHSL(--color-contrast-lower, 20, 8.33%, 14.12%);
+    @include mx.defineColorHSL(--color-contrast-low, 26.67, 8.74%, 20.2%);
+    @include mx.defineColorHSL(--color-detail, 25.71, 8.05%, 17.06%);
+    @include mx.defineColorHSL(--color-contrast-medium, 32.31, 6.6%, 61.37%);
+    @include mx.defineColorHSL(--color-contrast-high, 32.73, 19.3%, 88.82%);
+    @include mx.defineColorHSL(--color-contrast-higher, 32.73, 29.73%, 92.75%);
     .theme-icon-system {
         display: none;
     }

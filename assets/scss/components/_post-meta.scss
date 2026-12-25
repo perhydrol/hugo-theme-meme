@@ -3,7 +3,8 @@
 @mixin styles() {
     .post-meta {
         color: var(--color-contrast-medium);
-        font-size: 80%;
+        font-size: 0.7368em;
+        line-height: 1.4286;
         text-align: center;
         margin: 1rem 0;
         a {

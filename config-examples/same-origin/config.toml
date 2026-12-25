@@ -445,9 +445,10 @@ uglyURLs = false
     ######################################
     # List Page
 
-    listWidth = 36
+    listWidth = 38.3158
     # Note: you can leave it empty("") to
-    #       fallback to the default value: 42
+    #       fallback to the default value: 38.3158
+    #       (728px at the 19px default font size)
     #       Unit: em
 
     displayListTitle = true
@@ -588,8 +589,8 @@ uglyURLs = false
     #            it means some files may be outdated.
     #            Please create an issue if necessary.
 
-    themeColor = "#fff"
-    themeColorDark = "#16171d"
+    themeColor = "#f8f6f4"
+    themeColorDark = "#1e1c1a"
 
 
     ######################################
@@ -803,17 +804,18 @@ uglyURLs = false
     # hyperlink (in seconds)
     duration = 0.5
 
-    # Primary color of light mode
-    primaryColorLight = "220, 90%, 56%"
-    # Primary color of dark mode
-    primaryColorDark = "201, 65%, 62%"
+    # Primary color of light mode (brick red #b34b42)
+    primaryColorLight = "5, 46%, 48%"
+    # Primary color of dark mode (warm terracotta for the dark paper)
+    primaryColorDark = "6, 51%, 63%"
     # ATTENTION: only HSL color values ​​are
     #            supported
 
     # The content width of the post
-    postWidth = 36
+    postWidth = 38.3158
     # Note: you can leave it empty("") to
-    #       fallback to the default value: 42
+    #       fallback to the default value: 38.3158
+    #       (728px at the 19px default font size)
     #       Unit: em
 
     # Is the post original?
@@ -1059,7 +1061,7 @@ uglyURLs = false
     ######################################
     ## Font Size (unit: px)
 
-    fontSize = 18
+    fontSize = 19
 
     ######################################
     ## Tab Size
@@ -1069,7 +1071,7 @@ uglyURLs = false
     ######################################
     ## Line Height
 
-    lineHeight = 1.618
+    lineHeight = 1.6
     # Note: apply to post paragraph & toc
     #       only
 

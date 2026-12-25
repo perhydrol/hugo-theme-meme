@@ -5,45 +5,57 @@
         width: var(--post-width);
     }
 
+    // Article header follows the reference publication: left-aligned title
+    // (40px / 1.1), 4px gap, 19px regular subtitle at 28px line height.
     .post-title {
-        text-align: center;
+        margin: 0.378em 0 0;
+        line-height: 1.1;
+        text-align: start;
     }
 
     .post-subtitle {
-        font-size: 1.8em;
-        text-align: center;
-        font-weight: 700;
-        margin-top: -0.618em;
+        margin: 0.2105em 0 0;
+        font-size: 1em;
+        line-height: 1.4737;
+        font-weight: 400;
+        color: var(--color-contrast-medium);
+        text-align: start;
     }
 
     .post-description {
-        text-align: center;
-        margin: 1rem 0;
-        font-size: 90%;
+        margin: 0.5rem 0;
+        font-size: 0.9em;
+        color: var(--color-contrast-medium);
+        text-align: start;
+    }
+
+    .post .post-meta {
+        text-align: start;
     }
 
     .post-body {
-        margin-top: 5em !important;
-        font-weight: 500;
+        margin-top: 1.6842em !important;
+        font-weight: 400;
         a {
-            text-decoration: underline;
-            text-decoration-color: var(--color-contrast-low);
+            color: var(--color-primary);
+            text-decoration: none;
             &:hover {
-                text-decoration-color: fn.alpha(var(--color-primary), 0.5);
+                text-decoration: underline;
             }
         }
     }
 
     .post {
+        // Reference body rhythm: paragraphs have 20px bottom spacing at the
+        // 19px default size (20 / 19 = 1.0526em) and use --line-height.
         p {
-            margin: 1em 0;
+            margin: 0 0 1.0526em;
             line-height: var(--line-height);
         }
         img {
             display: block;
             margin: 2em auto;
             max-width: 100%;
-            border: 1px solid var(--color-contrast-lower);
             clear: both;
         }
         video {
@@ -77,18 +89,15 @@
         }
     }
 
+    // Reference quote: 4px brick-red rule, 20px outer spacing and indent,
+    // regular weight with body-coloured text. Links inside inherit the
+    // post-body accent link treatment.
     blockquote {
-        margin: 2em 0;
-        padding-left: 1em;
+        margin: 1.0526em 0;
+        padding-left: 1.0526em;
         color: var(--color-contrast-high);
         font-weight: 400;
-        border-left: 3px solid var(--color-contrast-low);
-        a {
-            color: var(--color-contrast-high);
-            &:hover {
-                color: var(--color-primary);
-            }
-        }
+        border-left: 4px solid var(--color-primary);
     }
 
     .drop-cap {
@@ -99,11 +108,18 @@
         line-height: calc(var(--line-height) * var(--font-size));
     }
 
+    // Reference caption: 14px / 20px centred in a 70% box with 15% side
+    // padding. The negative top margin offsets the image's 2em bottom gap
+    // so the visual gap stays 8px (2em - 1.5789em = 0.4211em).
     .caption {
         display: block;
+        width: 70%;
+        margin: -1.5789em auto 0;
+        padding-left: 15%;
+        padding-right: 15%;
         text-align: center;
-        margin: -1em 0 0;
-        font-size: 90%;
+        font-size: 0.7368em;
+        line-height: 1.4286;
         color: var(--color-contrast-medium);
     }
 

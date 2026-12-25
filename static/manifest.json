@@ -15,8 +15,8 @@
             "purpose": "any"
         }
     ],
-    "theme_color": "#fff",
-    "background_color": "#fff",
+    "theme_color": "#f8f6f4",
+    "background_color": "#f8f6f4",
     "display": "standalone",
     "orientation": "portrait-primary",
     "start_url": "./"

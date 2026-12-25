@@ -1,9 +1,9 @@
 {{- $p := .Site.Params -}}
-{{- $fontSize := float ($p.fontSize | default 16) -}}
+{{- $fontSize := float ($p.fontSize | default 19) -}}
 {{- $tabSize := float ($p.tabSize | default 4) -}}
-{{- $lineHeight := float ($p.lineHeight | default 2) -}}
-{{- $postWidth := float ($p.postWidth | default 42) -}}
-{{- $listWidth := float ($p.listWidth | default 42) -}}
+{{- $lineHeight := float ($p.lineHeight | default 1.6) -}}
+{{- $postWidth := float ($p.postWidth | default 38.3158) -}}
+{{- $listWidth := float ($p.listWidth | default 38.3158) -}}
 {{- $duration := float ($p.duration | default 0.5) -}}
 {{- $maxHeight := float ($p.maxHeight | default 20) -}}
 {{- $greaterWidth := math.Max $postWidth $listWidth -}}
@@ -16,8 +16,8 @@
 {{- end -}}
 {{- $menuHeight := mul (mul $fontSize 0.8) 1.5 -}}
 {{- $headerHeight := add (math.Max $brandHeight $menuHeight) (mul $fontSize 2) -}}
-{{- $lightParts := split (replace ($p.primaryColorLight | default "220, 90%, 56%") "%" "") "," -}}
-{{- $darkParts := split (replace ($p.primaryColorDark | default "201, 65%, 62%") "%" "") "," -}}
+{{- $lightParts := split (replace ($p.primaryColorLight | default "5, 46%, 48%") "%" "") "," -}}
+{{- $darkParts := split (replace ($p.primaryColorDark | default "6, 51%, 63%") "%" "") "," -}}
 {{- return (dict
     "fontSize" $fontSize
     "tabSize" $tabSize

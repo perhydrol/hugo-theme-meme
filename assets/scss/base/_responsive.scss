@@ -8,6 +8,10 @@
             transform: none;
             float: right;
         }
+        // Reference mobile body size: 17px when desktop is 19px.
+        html, body {
+            font-size: calc(var(--font-size) * 0.894736842);
+        }
         @if (not $display-back-to-top-on-mobile) {
             #back-to-top {
                 display: none;

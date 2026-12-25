@@ -96,11 +96,18 @@ listWidth = 42
       css,
       /\.anchor-link\{opacity:var\(--anchor-opacity\);transition:all calc\(var\(--duration\)\/2\)\}/,
     );
-    assert.match(css, /\.post-body\{margin-top:5em !important;font-weight:500\}/);
+    assert.match(css, /\.post-body\{margin-top:1\.6842em !important;font-weight:400\}/);
+    assert.match(css, /\.post-body a\{color:var\(--color-primary\);text-decoration:none\}/);
     assert.match(
       css,
-      /blockquote\{margin:2em 0;padding-left:1em;color:var\(--color-contrast-high\);font-weight:400;border-left:3px solid var\(--color-contrast-low\)\}/,
+      /blockquote\{margin:1\.0526em 0;padding-left:1\.0526em;color:var\(--color-contrast-high\);font-weight:400;border-left:4px solid var\(--color-primary\)\}/,
     );
+    assert.match(
+      css,
+      /h1\{font-size:2\.1053em\}h2\{font-size:1\.625em\}h3\{font-size:1\.375em\}h4\{font-size:1\.125em\}/,
+    );
+    assert.match(css, /body\{[^}]*line-height:1\.6;font-weight:400/);
+    assert.match(css, /\.post-title\{margin:\.378em 0 0;line-height:1\.1;text-align:start\}/);
     assert.match(
       css,
       /(?:^|})code\{padding:calc\(var\(--font-size\)\/8\) calc\(var\(--font-size\)\/4\);/,
@@ -137,6 +144,61 @@ listWidth = 44
     assert.doesNotMatch(css, /\.drop-cap\{float:left;font-size:60px/);
   } finally {
     custom.cleanup();
+  }
+});
+
+test("paper palette and reference typography defaults are emitted", () => {
+  const site = buildSite({ config: readExampleConfig("zh-cn") });
+  try {
+    assertNoDeprecations(site.stderr);
+    const css = soleCss(site).text;
+    assert.match(
+      css,
+      /^:root\{--font-size:19px;--tab-size:4;--line-height:1\.6;--post-width:38\.3158em;--list-width:38\.3158em;--duration:0\.5s;--max-height:20em;--max-width:823\.0002px;/,
+    );
+    assert.match(
+      css,
+      /--primary-color-light-h:5;--primary-color-light-s:46%;--primary-color-light-l:48%/,
+    );
+    assert.match(
+      css,
+      /--font-family-body:(?:'glyph-correction', )?'Noto Sans SC', 'Noto Sans', sans-serif/,
+    );
+    assert.match(
+      css,
+      /--font-family-title:(?:'glyph-correction', )?'Roboto Slab', 'Noto Sans SC', sans-serif/,
+    );
+    assert.ok(css.includes("--color-bg:hsl(30, 22.22%, 96.47%)"));
+    assert.ok(css.includes("--color-contrast-lower:hsl(30, 8.33%, 90.59%)"));
+    assert.ok(css.includes("--color-contrast-low:hsl(40, 3.53%, 83.33%)"));
+    assert.ok(css.includes("--color-detail:hsl(20, 4.48%, 86.86%)"));
+    assert.ok(css.includes("--color-contrast-medium:hsl(0, 0.4%, 51.57%)"));
+    assert.ok(css.includes("--color-contrast-high:hsl(180, 0.92%, 21.37%)"));
+    assert.ok(css.includes("--color-bg:hsl(30, 7.14%, 10.98%)"));
+    assert.ok(
+      css.includes(
+        "h1{font-size:2.1053em}h2{font-size:1.625em}h3{font-size:1.375em}h4{font-size:1.125em}h5{font-size:1em}h6{font-size:.875em}",
+      ),
+    );
+    assert.ok(
+      css.includes(
+        ".post-subtitle{margin:.2105em 0 0;font-size:1em;line-height:1.4737;font-weight:400;color:var(--color-contrast-medium);text-align:start}",
+      ),
+    );
+    assert.ok(css.includes(".post p{margin:0 0 1.0526em;line-height:var(--line-height)}"));
+    assert.ok(
+      css.includes(
+        ".caption{display:block;width:70%;margin:-1.5789em auto 0;padding-left:15%;padding-right:15%;text-align:center;font-size:.7368em;line-height:1.4286;color:var(--color-contrast-medium)}",
+      ),
+    );
+    assert.ok(
+      css.includes(
+        ".post-meta{color:var(--color-contrast-medium);font-size:.7368em;line-height:1.4286;text-align:center;margin:1rem 0}",
+      ),
+    );
+    assert.ok(css.includes("html,body{font-size:calc(var(--font-size)*.894736842)}"));
+  } finally {
+    site.cleanup();
   }
 });
 
@@ -268,7 +330,7 @@ primaryColorDark = "210, 50%, 40%"
     const css = soleCss(darkDefault).text;
     assert.match(
       css,
-      /:root\{--font-size:18px;[^}]*--primary-color-light-h:123;[^}]*--primary-color-dark-h:210;[^}]*--primary-color-dark-s:50%;--primary-color-dark-l:40%/,
+      /:root\{--font-size:19px;[^}]*--primary-color-light-h:123;[^}]*--primary-color-dark-h:210;[^}]*--primary-color-dark-s:50%;--primary-color-dark-l:40%/,
     );
     assert.match(
       css,
@@ -356,11 +418,11 @@ test("compatibility bridge exposes historical functions and mixins to site overr
       "defineColorHSL should remain available",
     );
     assert.ok(
-      css.includes('.bridge-light{--theme-name: "light";--color-primary:hsl(220, 90%, 56%);'),
+      css.includes('.bridge-light{--theme-name: "light";--color-primary:hsl(5, 46%, 48%);'),
       "light-theme should remain available",
     );
     assert.ok(
-      css.includes('.bridge-dark{--theme-name: "dark";--color-primary:hsl(201, 65%, 62%);'),
+      css.includes('.bridge-dark{--theme-name: "dark";--color-primary:hsl(6, 51%, 63%);'),
       "dark-theme should remain available",
     );
   } finally {
@@ -449,7 +511,7 @@ test("site custom SCSS can override CSS custom properties after the variable blo
   try {
     assertNoDeprecations(site.stderr);
     const css = soleCss(site).text;
-    assert.match(css, /^:root\{--font-size:18px;/);
+    assert.match(css, /^:root\{--font-size:19px;/);
     assert.match(css, /:root\{--font-size:\s*20px;--duration:\s*1s\}\s*$/);
   } finally {
     site.cleanup();

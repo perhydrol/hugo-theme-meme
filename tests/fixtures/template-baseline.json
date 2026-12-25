@@ -9,7 +9,7 @@
     "categories/index.html",
     "categories/other/index.html",
     "categories/parent/index.html",
-    "css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css",
+    "css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css",
     "empty/index.html",
     "favicon.ico",
     "fedishare.html",
@@ -21,7 +21,7 @@
     "icons/web-app-manifest-512x512.png",
     "index.html",
     "js/fedishare.min.d597a7d6fab929b9ecccd14dae521e5caa033e3cc450973cf0f5e667789a7076.js",
-    "js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js",
+    "js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js",
     "legacy/alpha/index.html",
     "manifest.json",
     "page/1/index.html",
@@ -50,7 +50,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -78,7 +78,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -86,12 +90,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -153,7 +157,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -181,7 +185,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -189,12 +197,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -240,7 +248,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -576,7 +584,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -604,7 +612,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -612,12 +624,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -663,7 +675,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -941,7 +953,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -969,7 +981,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -977,12 +993,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -1028,7 +1044,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -1242,7 +1258,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -1270,7 +1286,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -1278,12 +1298,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -1329,7 +1349,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -1577,7 +1597,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -1605,7 +1625,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -1613,12 +1637,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -1664,7 +1688,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -1882,7 +1906,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -1910,7 +1934,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -1918,12 +1946,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -1969,7 +1997,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -2217,7 +2245,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -2245,7 +2273,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -2253,12 +2285,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -2304,7 +2336,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -2488,7 +2520,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -2516,7 +2548,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -2524,12 +2560,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -2674,7 +2710,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -2702,7 +2738,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -2710,12 +2750,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -2773,7 +2813,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -3218,7 +3258,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -3246,7 +3286,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -3254,12 +3298,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -3317,7 +3361,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -3603,7 +3647,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -3634,7 +3678,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -3642,12 +3690,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -3693,7 +3741,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -4231,7 +4279,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -4262,7 +4310,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -4270,12 +4322,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -4321,7 +4373,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -4733,7 +4785,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -4764,7 +4816,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -4772,12 +4828,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -4823,7 +4879,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -5207,7 +5263,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -5238,7 +5294,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -5246,12 +5306,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -5297,7 +5357,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -5681,7 +5741,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -5712,7 +5772,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -5720,12 +5784,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -5771,7 +5835,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -6161,7 +6225,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -6189,7 +6253,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -6197,12 +6265,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -6248,7 +6316,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -6449,7 +6517,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -6477,7 +6545,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -6485,12 +6557,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -6536,7 +6608,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -6737,7 +6809,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -6768,7 +6840,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -6776,12 +6852,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -6827,7 +6903,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -7206,7 +7282,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -7234,7 +7310,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -7242,12 +7322,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -7293,7 +7373,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -7571,7 +7651,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -7599,7 +7679,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -7607,12 +7691,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -7658,7 +7742,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -7902,7 +7986,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -7930,7 +8014,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -7938,12 +8026,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -7989,7 +8077,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -8179,7 +8267,7 @@
       "metas": [
         "?=",
         "generator=Hugo 0.173.0",
-        "theme-color=#fff",
+        "theme-color=#f8f6f4",
         "color-scheme=light dark",
         "viewport=width=device-width, initial-scale=1.0",
         "format-detection=telephone=no, date=no, address=no, email=no",
@@ -8207,7 +8295,11 @@
       "links": [
         {
           "rel": "stylesheet",
-          "href": "/css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css"
+          "href": "/css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css"
+        },
+        {
+          "rel": "preconnect",
+          "href": "https://fonts.googleapis.com"
         },
         {
           "rel": "preconnect",
@@ -8215,12 +8307,12 @@
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap",
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap",
           "media": "print"
         },
         {
           "rel": "stylesheet",
-          "href": "https://fonts.googleapis.com/css2?family=IBM&#43;Plex&#43;Serif:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;family=Comfortaa:wght@700&amp;display=swap"
+          "href": "https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;SC:wght@400;500;700&amp;family=Roboto&#43;Slab:wght@400;700&amp;family=Google&#43;Sans&#43;Code:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap"
         },
         {
           "rel": "shortcut icon",
@@ -8266,7 +8358,7 @@
           "defer": true
         },
         {
-          "src": "/js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js"
+          "src": "/js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js"
         },
         {
           "type": "application/ld+json",
@@ -8657,8 +8749,8 @@
           "purpose": "any"
         }
       ],
-      "theme_color": "#fff",
-      "background_color": "#fff",
+      "theme_color": "#f8f6f4",
+      "background_color": "#f8f6f4",
       "display": "standalone",
       "orientation": "portrait-primary",
       "start_url": "./"
@@ -10005,17 +10097,17 @@
     ]
   },
   "assets": {
-    "css/meme.min.9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022.css": {
-      "bytes": 32444,
-      "sha256": "9f4dc0891048f9b0e82dc1eee0cbbf3e4c565dce61133530ca7b3332ce7b3022"
+    "css/meme.min.647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151.css": {
+      "bytes": 33430,
+      "sha256": "647a0446b04477c2919dd53d08103b12b0f85ddf580610308d6bb64ecab97151"
     },
     "js/fedishare.min.d597a7d6fab929b9ecccd14dae521e5caa033e3cc450973cf0f5e667789a7076.js": {
       "bytes": 3677,
       "sha256": "d597a7d6fab929b9ecccd14dae521e5caa033e3cc450973cf0f5e667789a7076"
     },
-    "js/meme.min.e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c.js": {
-      "bytes": 16512,
-      "sha256": "e3ad9adea4da4c7ebe341319ce8e4baf6c9e1710e50b2768da45707aba446d6c"
+    "js/meme.min.fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83.js": {
+      "bytes": 16515,
+      "sha256": "fb2ba78a34a31fce744a7fbc8862862b671f8c41b46ba1e9aab570f86e5f9d83"
     }
   }
 }
