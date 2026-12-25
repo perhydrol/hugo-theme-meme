@@ -79,10 +79,11 @@
     blockquote {
         margin: 2em 0;
         padding-left: 1em;
-        color: var(--color-contrast-medium);
+        color: var(--color-contrast-high);
+        font-weight: 500;
         border-left: 3px solid var(--color-contrast-low);
         a {
-            color: var(--color-contrast-medium);
+            color: var(--color-contrast-high);
             &:hover {
                 color: var(--color-primary);
             }

@@ -98,6 +98,10 @@ listWidth = 42
     );
     assert.match(
       css,
+      /blockquote\{margin:2em 0;padding-left:1em;color:var\(--color-contrast-high\);font-weight:500;border-left:3px solid var\(--color-contrast-low\)\}/,
+    );
+    assert.match(
+      css,
       /(?:^|})code\{padding:calc\(var\(--font-size\)\/8\) calc\(var\(--font-size\)\/4\);/,
     );
     assert.match(css, /@media\(max-width: 752px\)/);
